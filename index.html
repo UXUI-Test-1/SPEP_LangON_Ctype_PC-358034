@@ -439,9 +439,16 @@
   .ph-ic img{width:35.701px;height:35.701px}
   .ph-day{display:flex;flex-direction:column;gap:26px;width:100%}
   .ph-day h4{margin:0;font-weight:700;font-size:30.209px;line-height:normal;letter-spacing:-.6042px;color:var(--ink)}
-  .ph-ins{height:260px;padding:28px 30px;border-radius:32.955px;background:linear-gradient(140.43deg,#2f6bff 0%,#3b86f7 60%,#7dcb78 100%)}
-  .ph-ins p{font-weight:600;font-size:23.343px;line-height:1.5;letter-spacing:-.467px;color:#fff;white-space:nowrap}
-  .ph-ins b{font-weight:600;color:#d8f06a}
+  .ph-ins{position:relative;width:472px;height:237.523px;overflow:hidden;border-radius:30.452px;background:linear-gradient(153.287deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%)}
+  .ph-ins>*{position:absolute}
+  .ph-ins .bg-glow{left:243.61px;top:-121.81px;width:304.516px;height:304.516px}
+  .ph-ins .bg-ic{left:289.29px;top:15.23px;width:170.529px;height:170.529px;object-fit:contain}
+  .ph-ins .tag{left:24.36px;top:24.36px;padding:6.09px 15.226px;background:#d8f06a;border-radius:1521px;font-weight:700;font-size:18.271px;line-height:1.6;letter-spacing:-.3654px;color:#2f6bff;white-space:nowrap}
+  .ph-ins .tt{left:27.41px;top:73.08px;margin:0;font-weight:700;font-size:30.452px;line-height:1.35;letter-spacing:-.609px;color:#fff;white-space:nowrap}
+  .ph-ins .pg{left:27.41px;top:176.62px;width:417.187px;display:flex;align-items:center;gap:15.226px}
+  .ph-ins .pg i{flex:1 0 0;min-width:1px;height:9.135px;border-radius:1521px;background:rgba(255,255,255,.3);display:flex}
+  .ph-ins .pg i b{width:127.897px;height:9.135px;border-radius:1521px;background:#d8f06a}
+  .ph-ins .pg span{font-weight:600;font-size:21.316px;line-height:1.6;letter-spacing:-.4263px;color:#fff;white-space:nowrap}
   .ph-cards{display:flex;gap:12px;width:100%}
   .ph-c{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:12px;padding:20px;background:#f4f6fa;border-radius:26px}
   .ph-c img{width:100px;height:100px;object-fit:cover}
@@ -996,11 +1003,17 @@
         </div>
         <div class="ph-day">
           <h4>오늘의 말하기</h4>
-          <div class="ph-ins"><p>최근 대화 데이터를 보니<br />연습할 표현이 <b>6개</b> 있어요!</p></div>
+          <div class="ph-ins">
+            <img class="bg-glow" src="assets/langon/ph-banner-glow.svg" alt="" />
+            <img class="bg-ic" src="assets/langon/ph-banner-icon.png" alt="" />
+            <div class="tag">비즈니스</div>
+            <p class="tt">사회생활 센스를<br />키워주는 표현</p>
+            <div class="pg"><i><b></b></i><span>30%</span></div>
+          </div>
         </div>
         <div class="ph-cards">
-          <div class="ph-c"><img src="assets/langon/h2-9822.png" alt="" /><p>어떤 표현을<br />먼저 연습할까?</p></div>
-          <div class="ph-c"><img src="assets/langon/h2-9823.png" alt="" /><p>이렇게 말해도<br />괜찮을까?</p></div>
+          <div class="ph-c"><img src="assets/langon/ph-card1.png" alt="" /><p>어떤 표현을<br />먼저 연습할까?</p></div>
+          <div class="ph-c"><img src="assets/langon/ph-card2.png" alt="" /><p>이렇게 말해도<br />괜찮을까?</p></div>
         </div>
       </div>
     </div>
