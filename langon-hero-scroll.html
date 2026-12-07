@@ -1442,7 +1442,7 @@
       const typedSp = SplitText.create(typedEl, { type: 'chars' });
       gsap.set(typedSp.chars, { color: 'rgba(255,255,255,.28)' });   // 처음엔 전부 옅게
       ScrollTrigger.create({ trigger: '#ft', start: 'top top', end: '+=450', pin: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 3.5 });   // 폰 목업이 올라올 때까지 화면 고정
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '#ft', start: 'top 30%', once: true } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '#ft', start: 'top 65%', once: true } });
       tl.to(lines, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' }, 0)
         .to(chip, { width: chipW, paddingLeft: 14, paddingRight: 14, marginLeft: 0, duration: 0.8, ease: 'power3.inOut' }, 0.7)
         .to(chipP, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, 1.3)
@@ -1490,7 +1490,7 @@
     /* ===== 단계 : 중앙에 타이틀+설명이 등장한 뒤 고정, 카드들이 그 위로 지나감 ===== */
     const stT = SplitText.create('.st-t', { type: 'lines,chars', mask: 'lines' });
     gsap.set('.st-hd .hd-p', { opacity: 0, y: 26 });
-    gsap.timeline({ scrollTrigger: { trigger: '.st-hd', start: 'top 62%', toggleActions: 'play none none none' } })
+    gsap.timeline({ scrollTrigger: { trigger: '.st-hd', start: 'top 90%', toggleActions: 'play none none none' } })
       .from(stT.chars, { yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out' })
       .to('.st-hd .hd-p', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.55);
     ScrollTrigger.create({
