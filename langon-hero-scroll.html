@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LangON 히어로 스크롤 모션</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap" />
+<script>document.documentElement.classList.add('js'); try { history.scrollRestoration = 'manual'; } catch (e) {}</script>
+<style>
+  :root{
+    --ink:#1e2a44;       /* neutral/ink */
+    --blue:#2f6bff;      /* brand/electric-blue */
+    --s:1;               /* 1920x1080 캔버스 → 뷰포트 맞춤 배율 (JS 가 갱신) */
+  }
+  *{box-sizing:border-box}
+  html{background:#fff}
+  body{
+    margin:0;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:none}
+
+  /* ===== 고정(pin) 스테이지 : hero → section 2 ===== */
+  .stage{position:relative;height:100vh;overflow:hidden;background:#fff}
+  .layer{position:absolute;inset:0}
+  /* Figma 프레임(1920 x 1080) 좌표를 그대로 쓰는 캔버스 */
+  .canvas{
+    position:absolute;left:50%;top:50%;
+    width:1920px;height:1080px;margin:-540px 0 0 -960px;
+    transform:scale(var(--s));
+  }
+  .abs{position:absolute}
+
+  /* ===== HERO (Figma 58710:44969) ===== */
+  .hero{z-index:2;overflow:hidden}
+  /* 다크 면 : 전체 화면 → 1440x505 밴드 → 좌우로 좁아지는 창. 위치·크기는 JS(applyHero)가 캔버스 단위로 지정 */
+  .hero-bg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(180deg,#0b0f1e 0%,#14214d 100%)}
+  .hb-in{position:absolute;left:0;top:0;width:1920px;height:1080px}
+  .hb-card{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#122a9e 0%,#0d0a2b 100%)}   /* 창이 카드로 바뀔 때 카드 색으로 덮임 */
+  .glow-a{left:1033.37px;top:-775.95px;width:2024.203px;height:2024.203px}
+  .glow-a .in{position:absolute;inset:-29.64%}
+  .glow-b{left:696px;top:574px;width:1330px;height:1225px}
+  .glow-b .in{position:absolute;inset:-56.33% -51.88%}
+  .glow-a img,.glow-b img{width:100%;height:100%}
+
+  /* 심벌 마스크 공통 */
+  .mk{
+    position:absolute;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-composite:source-in;mask-composite:intersect;   /* Figma clip 은 두 마스크의 교집합 */
+  }
+  .mk img{position:absolute;inset:0;width:100%;height:100%}
+
+  /* 배경 큰 심벌 (opacity .1) */
+  .sym-big{left:1033px;top:-212px;width:1626.225px;height:1355.188px;opacity:.1}
+  .sym-big .clip{position:absolute;left:170.27px;top:0;width:1285.691px;height:1355.188px;overflow:hidden}
+  .sym-big .m1{
+    inset:5.38% 1.89% 36.67% 2.43%;
+    -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEyMTYuMTkiIGhlaWdodD0iNzk5LjIxMyIgdmlld0JveD0iMCAwIDEyMTYuMTkgNzk5LjIxMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMTIxNi4xOVY3OTkuMjEzSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExODEuMzMiIGhlaWdodD0iNzg1LjMxNCIgdmlld0JveD0iMCAwIDExODEuMzMgNzg1LjMxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik04NzMuODQ4IDYuOTQ5NjhMMjUxLjg1MiAxMzguOTk0QzEyNi43NTggMTYzLjMxNyAyNS45ODc1IDI2NC4wODggNS4xMzg0MiAzOTIuNjU3Qy0yNi4xMzUxIDU2Ni4zOTkgODguNTM0NiA3MjkuNzE2IDI2Mi4yNzcgNzYwLjk5TDM4Ny4zNzEgNzg1LjMxNEMyMzcuOTUzIDY0Ni4zMiAzMTQuMzk5IDY0Mi44NDUgNzE0LjAwNiA1NTkuNDQ5TDk3OC4wOTMgNTAwLjM3N0MxMTE3LjA5IDQ3Mi41NzggMTIwMy45NiAzMzcuMDU5IDExNzYuMTYgMjAxLjU0MUMxMTQ4LjM2IDgzLjM5NjIgMTA0NC4xMiAwIDkyNS45NzEgMEM5MDguNTk3IDAgODkxLjIyMiAzLjQ3NDg0IDg3My44NDggNi45NDk2OFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==");
+    mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEyMTYuMTkiIGhlaWdodD0iNzk5LjIxMyIgdmlld0JveD0iMCAwIDEyMTYuMTkgNzk5LjIxMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMTIxNi4xOVY3OTkuMjEzSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExODEuMzMiIGhlaWdodD0iNzg1LjMxNCIgdmlld0JveD0iMCAwIDExODEuMzMgNzg1LjMxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik04NzMuODQ4IDYuOTQ5NjhMMjUxLjg1MiAxMzguOTk0QzEyNi43NTggMTYzLjMxNyAyNS45ODc1IDI2NC4wODggNS4xMzg0MiAzOTIuNjU3Qy0yNi4xMzUxIDU2Ni4zOTkgODguNTM0NiA3MjkuNzE2IDI2Mi4yNzcgNzYwLjk5TDM4Ny4zNzEgNzg1LjMxNEMyMzcuOTUzIDY0Ni4zMiAzMTQuMzk5IDY0Mi44NDUgNzE0LjAwNiA1NTkuNDQ5TDk3OC4wOTMgNTAwLjM3N0MxMTE3LjA5IDQ3Mi41NzggMTIwMy45NiAzMzcuMDU5IDExNzYuMTYgMjAxLjU0MUMxMTQ4LjM2IDgzLjM5NjIgMTA0NC4xMiAwIDkyNS45NzEgMEM5MDguNTk3IDAgODkxLjIyMiAzLjQ3NDg0IDg3My44NDggNi45NDk2OFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==");
+    -webkit-mask-position:3.461px -3.473px,26.129px 0px;mask-position:3.461px -3.473px,26.129px 0px;
+    -webkit-mask-size:1216.195px 799.215px,1181.332px 785.314px;mask-size:1216.195px 799.215px,1181.332px 785.314px;
+  }
+  .sym-big .m2{
+    inset:46.67% 8.65% 34.62% 10.81%;
+    -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc5OS4yMTMiIGhlaWdodD0iMjc3Ljk4NyIgdmlld0JveD0iMCAwIDc5OS4yMTMgMjc3Ljk4NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBINzk5LjIxM1YyNzcuOTg3SDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc1My4xNTgiIGhlaWdodD0iMjUzLjY2MyIgdmlld0JveD0iMCAwIDc1My4xNTggMjUzLjY2MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNDAuMjgxIDIyNS44NjVMMjYxLjkgMjUzLjY2M0M2MjMuMjg0IDIwOC40OSA4NjkuOTk3IDE4MC42OTIgNjk2LjI1NSA2Ni4wMjE5TDQ2Ni45MTYgMEM2Ny4zMDk1IDgzLjM5NjIgLTE2NS41MDUgMTI4LjU2OSAxNDAuMjgxIDIyNS44NjVaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=");
+    mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc5OS4yMTMiIGhlaWdodD0iMjc3Ljk4NyIgdmlld0JveD0iMCAwIDc5OS4yMTMgMjc3Ljk4NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBINzk5LjIxM1YyNzcuOTg3SDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijc1My4xNTgiIGhlaWdodD0iMjUzLjY2MyIgdmlld0JveD0iMCAwIDc1My4xNTggMjUzLjY2MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNDAuMjgxIDIyNS44NjVMMjYxLjkgMjUzLjY2M0M2MjMuMjg0IDIwOC40OSA4NjkuOTk3IDE4MC42OTIgNjk2LjI1NSA2Ni4wMjE5TDQ2Ni45MTYgMEM2Ny4zMDk1IDgzLjM5NjIgLTE2NS41MDUgMTI4LjU2OSAxNDAuMjgxIDIyNS44NjVaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=");
+    -webkit-mask-position:138.992px -6.949px,165.496px 0px;mask-position:138.992px -6.949px,165.496px 0px;
+    -webkit-mask-size:799.215px 277.988px,753.158px 253.664px;mask-size:799.215px 277.988px,753.158px 253.664px;
+  }
+  .sym-big .m3{
+    inset:15.64% -11.89% -31.03% -15.13%;
+    -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExMTEuOTUiIGhlaWdodD0iNjI1LjQ3MSIgdmlld0JveD0iMCAwIDExMTEuOTUgNjI1LjQ3MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMTExMS45NVY2MjUuNDcxSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEwOTYuOTkiIGhlaWdodD0iNTkwLjcyMyIgdmlld0JveD0iMCAwIDEwOTYuOTkgNTkwLjcyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00MjAuMzE3IDE5MS4xMTZMMTIxLjQ4MSAyNTcuMTM4QzM4LjA4NDkgMjc0LjUxMiAtMTQuMDM3NyAzNTQuNDM0IDMuMzM2NDUgNDM0LjM1NUMyMC43MTA3IDUxNy43NTEgMTA0LjEwNyA1NjkuODc0IDE4NC4wMjggNTUyLjQ5OUw1OTcuNTM0IDQ2NS42MjhMODk5Ljg0NSA1OTAuNzIzTDg1OC4xNDcgNDEwLjAzMUw5MzguMDY4IDM5Mi42NTdDMTAxNC41MSAzNzUuMjgzIDEwNzcuMDYgMzE2LjIxIDEwOTQuNDQgMjMyLjgxNEMxMTExLjgxIDEyNS4wOTQgMTAzOC44NCAyMC44NDkgOTMxLjExOSAwQzEwNTYuMjEgOTAuMzQ1OCA4NDcuNzIzIDEwMC43NyA0MjAuMzE3IDE5MS4xMTZaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=");
+    mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExMTEuOTUiIGhlaWdodD0iNjI1LjQ3MSIgdmlld0JveD0iMCAwIDExMTEuOTUgNjI1LjQ3MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMTExMS45NVY2MjUuNDcxSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEwOTYuOTkiIGhlaWdodD0iNTkwLjcyMyIgdmlld0JveD0iMCAwIDEwOTYuOTkgNTkwLjcyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00MjAuMzE3IDE5MS4xMTZMMTIxLjQ4MSAyNTcuMTM4QzM4LjA4NDkgMjc0LjUxMiAtMTQuMDM3NyAzNTQuNDM0IDMuMzM2NDUgNDM0LjM1NUMyMC43MTA3IDUxNy43NTEgMTA0LjEwNyA1NjkuODc0IDE4NC4wMjggNTUyLjQ5OUw1OTcuNTM0IDQ2NS42MjhMODk5Ljg0NSA1OTAuNzIzTDg1OC4xNDcgNDEwLjAzMUw5MzguMDY4IDM5Mi42NTdDMTAxNC41MSAzNzUuMjgzIDEwNzcuMDYgMzE2LjIxIDEwOTQuNDQgMjMyLjgxNEMxMTExLjgxIDEyNS4wOTQgMTAzOC44NCAyMC44NDkgOTMxLjExOSAwQzEwNTYuMjEgOTAuMzQ1OCA4NDcuNzIzIDEwMC43NyA0MjAuMzE3IDE5MS4xMTZaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=");
+    -webkit-mask-position:264.074px 483.004px,264.211px 486.477px;mask-position:264.074px 483.004px,264.211px 486.477px;
+    -webkit-mask-size:1111.949px 625.473px,1096.994px 590.723px;mask-size:1111.949px 625.473px,1096.994px 590.723px;
+  }
+
+  /* GNB : 실제 뷰포트 폭 기준 (캔버스 밖) */
+  .gnb-in{position:absolute;left:0;top:0;width:1920px;height:96px;transform:scale(var(--s));transform-origin:0 0}
+  .gnb-layer{z-index:6;pointer-events:none}
+  .symG{position:absolute;left:100px;top:22px;width:49.333px;height:52px}
+  .symG .clip{left:0;transform:scale(1.5294);transform-origin:0 0}
+  .gnb-wm{position:absolute;left:172.43px;top:37.71px;width:166.248px;height:34.996px}
+  .gnb a{position:absolute;top:46px;color:#fff;text-decoration:none;white-space:nowrap;font-weight:600;font-size:16px;line-height:normal;letter-spacing:-.32px}
+  .logo{display:flex;align-items:center;gap:8.5px}
+  .sym-nav{position:relative;width:40.8px;height:34px;flex:none}
+  .sym-nav .clip{position:absolute;left:4.27px;top:0;width:32.256px;height:34px;overflow:hidden}
+  .sym-nav .m1{
+    inset:5.38% 1.89% 36.67% 2.43%;
+    -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwLjUxMjgiIGhlaWdodD0iMjAuMDUxMyIgdmlld0JveD0iMCAwIDMwLjUxMjggMjAuMDUxMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMzAuNTEyOFYyMC4wNTEzSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI5LjYzODIiIGhlaWdodD0iMTkuNzAyNiIgdmlld0JveD0iMCAwIDI5LjYzODIgMTkuNzAyNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMS45MjM4IDAuMTc0MzU5TDYuMzE4NjYgMy40ODcxOEMzLjE4MDIgNC4wOTc0NCAwLjY1MTk5NCA2LjYyNTY0IDAuMTI4OTE3IDkuODUxMjhDLTAuNjU1Njk5IDE0LjIxMDMgMi4yMjEyMiAxOC4zMDc3IDYuNTgwMiAxOS4wOTIzTDkuNzE4NjYgMTkuNzAyNkM1Ljk2OTk0IDE2LjIxNTQgNy44ODc4OSAxNi4xMjgyIDE3LjkxMzUgMTQuMDM1OUwyNC41MzkyIDEyLjU1MzhDMjguMDI2NCAxMS44NTY0IDMwLjIwNTggOC40NTY0MSAyOS41MDg0IDUuMDU2NDFDMjguODExIDIuMDkyMzEgMjYuMTk1NiAwIDIzLjIzMTUgMEMyMi43OTU2IDAgMjIuMzU5NyAwLjA4NzE3OTUgMjEuOTIzOCAwLjE3NDM1OVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==");
+    mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjMwLjUxMjgiIGhlaWdodD0iMjAuMDUxMyIgdmlld0JveD0iMCAwIDMwLjUxMjggMjAuMDUxMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMzAuNTEyOFYyMC4wNTEzSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI5LjYzODIiIGhlaWdodD0iMTkuNzAyNiIgdmlld0JveD0iMCAwIDI5LjYzODIgMTkuNzAyNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMS45MjM4IDAuMTc0MzU5TDYuMzE4NjYgMy40ODcxOEMzLjE4MDIgNC4wOTc0NCAwLjY1MTk5NCA2LjYyNTY0IDAuMTI4OTE3IDkuODUxMjhDLTAuNjU1Njk5IDE0LjIxMDMgMi4yMjEyMiAxOC4zMDc3IDYuNTgwMiAxOS4wOTIzTDkuNzE4NjYgMTkuNzAyNkM1Ljk2OTk0IDE2LjIxNTQgNy44ODc4OSAxNi4xMjgyIDE3LjkxMzUgMTQuMDM1OUwyNC41MzkyIDEyLjU1MzhDMjguMDI2NCAxMS44NTY0IDMwLjIwNTggOC40NTY0MSAyOS41MDg0IDUuMDU2NDFDMjguODExIDIuMDkyMzEgMjYuMTk1NiAwIDIzLjIzMTUgMEMyMi43OTU2IDAgMjIuMzU5NyAwLjA4NzE3OTUgMjEuOTIzOCAwLjE3NDM1OVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==");
+    -webkit-mask-position:0.086px -0.086px,0.656px 0px;mask-position:0.086px -0.086px,0.656px 0px;
+    -webkit-mask-size:30.513px 20.051px,29.638px 19.703px;mask-size:30.513px 20.051px,29.638px 19.703px;
+  }
+  .sym-nav .m2{
+    inset:46.67% 8.65% 34.62% 10.81%;
+    -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwLjA1MTMiIGhlaWdodD0iNi45NzQzNiIgdmlld0JveD0iMCAwIDIwLjA1MTMgNi45NzQzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMjAuMDUxM1Y2Ljk3NDM2SDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4Ljg5NTgiIGhlaWdodD0iNi4zNjQxIiB2aWV3Qm94PSIwIDAgMTguODk1OCA2LjM2NDEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJjbGlwLTQiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMy41MTk0OCA1LjY2NjY3TDYuNTcwNzYgNi4zNjQxQzE1LjYzNzQgNS4yMzA3NyAyMS44MjcyIDQuNTMzMzMgMTcuNDY4MiAxLjY1NjQxTDExLjcxNDQgMEMxLjY4ODcxIDIuMDkyMzEgLTQuMTUyMzEgMy4yMjU2NCAzLjUxOTQ4IDUuNjY2NjdaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=");
+    mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwLjA1MTMiIGhlaWdodD0iNi45NzQzNiIgdmlld0JveD0iMCAwIDIwLjA1MTMgNi45NzQzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtMyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMjAuMDUxM1Y2Ljk3NDM2SDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4Ljg5NTgiIGhlaWdodD0iNi4zNjQxIiB2aWV3Qm94PSIwIDAgMTguODk1OCA2LjM2NDEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJjbGlwLTQiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMy41MTk0OCA1LjY2NjY3TDYuNTcwNzYgNi4zNjQxQzE1LjYzNzQgNS4yMzA3NyAyMS44MjcyIDQuNTMzMzMgMTcuNDY4MiAxLjY1NjQxTDExLjcxNDQgMEMxLjY4ODcxIDIuMDkyMzEgLTQuMTUyMzEgMy4yMjU2NCAzLjUxOTQ4IDUuNjY2NjdaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=");
+    -webkit-mask-position:3.488px -0.176px,4.152px 0px;mask-position:3.488px -0.176px,4.152px 0px;
+    -webkit-mask-size:20.051px 6.974px,18.896px 6.364px;mask-size:20.051px 6.974px,18.896px 6.364px;
+  }
+  .sym-nav .m3{
+    inset:15.64% -11.89% -31.03% -15.13%;
+    -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3Ljg5NzQiIGhlaWdodD0iMTUuNjkyMyIgdmlld0JveD0iMCAwIDI3Ljg5NzQgMTUuNjkyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMjcuODk3NFYxNS42OTIzSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjUyMjIiIGhlaWdodD0iMTQuODIwNSIgdmlld0JveD0iMCAwIDI3LjUyMjIgMTQuODIwNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC41NDUyIDQuNzk0ODdMMy4wNDc4MSA2LjQ1MTI4QzAuOTU1NTAzIDYuODg3MTggLTAuMzUyMTkgOC44OTIzMSAwLjA4MzcwNzYgMTAuODk3NEMwLjUxOTYwNSAxMi45ODk3IDIuNjExOTEgMTQuMjk3NCA0LjYxNzA0IDEzLjg2MTVMMTQuOTkxNCAxMS42ODIxTDIyLjU3NiAxNC44MjA1TDIxLjUyOTkgMTAuMjg3MkwyMy41MzUgOS44NTEyOEMyNS40NTI5IDkuNDE1MzggMjcuMDIyMiA3LjkzMzMzIDI3LjQ1ODEgNS44NDEwMkMyNy44OTQgMy4xMzg0NiAyNi4wNjMyIDAuNTIzMDc3IDIzLjM2MDYgMEMyNi40OTkxIDIuMjY2NjcgMjEuMjY4MyAyLjUyODIxIDEwLjU0NTIgNC43OTQ4N1oiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==");
+    mask-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3Ljg5NzQiIGhlaWdodD0iMTUuNjkyMyIgdmlld0JveD0iMCAwIDI3Ljg5NzQgMTUuNjkyMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0wIDBIMjcuODk3NFYxNS42OTIzSDBWMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg=="),url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI3LjUyMjIiIGhlaWdodD0iMTQuODIwNSIgdmlld0JveD0iMCAwIDI3LjUyMjIgMTQuODIwNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImNsaXAtNiI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMC41NDUyIDQuNzk0ODdMMy4wNDc4MSA2LjQ1MTI4QzAuOTU1NTAzIDYuODg3MTggLTAuMzUyMTkgOC44OTIzMSAwLjA4MzcwNzYgMTAuODk3NEMwLjUxOTYwNSAxMi45ODk3IDIuNjExOTEgMTQuMjk3NCA0LjYxNzA0IDEzLjg2MTVMMTQuOTkxNCAxMS42ODIxTDIyLjU3NiAxNC44MjA1TDIxLjUyOTkgMTAuMjg3MkwyMy41MzUgOS44NTEyOEMyNS40NTI5IDkuNDE1MzggMjcuMDIyMiA3LjkzMzMzIDI3LjQ1ODEgNS44NDEwMkMyNy44OTQgMy4xMzg0NiAyNi4wNjMyIDAuNTIzMDc3IDIzLjM2MDYgMEMyNi40OTkxIDIuMjY2NjcgMjEuMjY4MyAyLjUyODIxIDEwLjU0NTIgNC43OTQ4N1oiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==");
+    -webkit-mask-position:6.625px 12.121px,6.629px 12.207px;mask-position:6.625px 12.121px,6.629px 12.207px;
+    -webkit-mask-size:27.898px 15.692px,27.523px 14.821px;mask-size:27.898px 15.692px,27.523px 14.821px;
+  }
+  .wordmark-nav{position:relative;width:150.131px;height:38px;flex:none}
+  .wordmark-nav img{position:absolute;inset:0 0 0 -0.19%;width:100%;height:100%}
+  .btn-trial{
+    position:absolute;left:1690px;top:34px;
+    background:var(--blue);color:#fff;border-radius:999px;white-space:nowrap;
+    padding:12px 22px;font-weight:700;font-size:15px;letter-spacing:-.3px;
+  }
+
+  /* 로고 락업 + 헤드라인 */
+  .hero-copy{
+    left:0;top:185px;width:1920px;padding:0 200px;
+    display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center;color:#fff;
+  }
+  .lock2{position:relative;flex:none;width:293.764px;height:64px}
+  .lock2 .symB{position:absolute;left:0;top:0;width:60.718px;height:64px}
+  .lock2 .symB .clip{left:0;transform:scale(1.8824);transform-origin:0 0}
+  .lock2 > img{position:absolute;left:89.15px;top:19.34px;width:204.616px;height:43.071px}
+  .lock2 .wm-d{opacity:0}
+  .lockup{display:flex;gap:25.2px;align-items:flex-start}
+  .lockup .sym{width:49.431px;height:49.602px}
+  .lockup .sym img,.lockup .wm img{width:100%;height:100%}
+  .lockup .wm{position:relative;width:241px;height:61px}
+  .lockup .wm img{position:absolute;inset:0 0 0 -0.19%}
+  .hero-copy .txt{display:flex;flex-direction:column;gap:34px;width:100%}
+  .hero-copy h1{margin:0;font-weight:700;font-size:60px;line-height:1.3;letter-spacing:-1.8px}
+  .hero-copy p{margin:0;font-weight:400;font-size:22px;letter-spacing:-.44px;color:rgba(255,255,255,.9)}
+
+  /* 아이콘 카드 3장 */
+  .hero-cards{left:673px;top:483px;width:575px;height:731.623px}
+  .tile{
+    background:#fff;border-radius:60px;padding:14px;overflow:hidden;
+    box-shadow:0 16.856px 33.711px rgba(26,51,128,.2);
+  }
+  .tile img{width:259px;height:259px;object-fit:cover}
+  .tile.wide{display:flex;gap:10px;left:288px;top:203px;position:absolute}
+  .tile-rot{position:absolute;display:flex;align-items:center;justify-content:center}
+  .tile-rot.a{left:0;top:0;width:363.362px;height:363.362px}
+  .tile-rot.a .tile{transform:rotate(-18.54deg)}
+  .tile-rot.b{left:84px;top:385px;width:346.624px;height:346.624px}
+  .tile-rot.b .tile{transform:rotate(13.65deg)}
+  /* 아래 카드의 퍼즐은 마지막에 .fly 가 이어받아 섹션2 카드로 떨어짐 */
+
+  /* ===== 낙하하는 퍼즐 (hero 안 카드 자리에서 출발) ===== */
+  .fly-layer{z-index:4;pointer-events:none}
+  .fly{position:absolute;left:800.8px;top:526.8px;width:259px;height:259px;opacity:0;will-change:transform;transform:rotate(13.65deg)}   /* 프레임3 에서 아래 카드가 머무는 자리 */
+  .fly img{width:100%;height:100%;object-fit:cover}
+
+  /* ===== SECTION 2 (Figma 58710:44994) ===== */
+  /* section 2 = Figma 높이 1210 : 히어로와 같은 1080 캔버스 기준으로 위에서 정렬 (스토리보드: 타이틀 y=140, 카드 y=394) */
+  .s2{z-index:1;background:#fff;inset:calc((100vh - 1080px * var(--s)) / 2) 0 auto 0;height:calc(1210px * var(--s))}
+  .s2 .canvas{top:0;margin:0 0 0 -960px;height:1210px;transform-origin:top center}
+  .s2-mark{left:-489px;top:974px;width:1936px;height:495px}
+  .s2-title{
+    position:absolute;left:0;top:140px;width:1920px;margin:0;text-align:center;
+    font-weight:700;font-size:62px;line-height:1.4;letter-spacing:-1.86px;
+  }
+  .s2-title em{font-style:normal;color:var(--blue)}
+
+  .card{
+    position:absolute;display:flex;flex-direction:column;overflow:hidden;
+    color:#fff;font-weight:700;text-align:center;will-change:transform;
+  }
+  .card .img{position:relative;width:100%}
+  .card .img img{position:absolute}
+  .card .copy{display:flex;justify-content:center}
+  .card .copy p{margin:0;line-height:1.35;white-space:nowrap}
+
+  .card-big{
+    --veil:0;   /* 뒤로 빠질 때 카드 배경에 얹히는 흰 막 (Figma 뒤 카드 .4 / .6) */
+    left:684px;top:394.2px;width:552px;height:675.6px;padding:60px;gap:28px;border-radius:72px;
+    background:
+      linear-gradient(90deg,rgba(255,255,255,var(--veil)),rgba(255,255,255,var(--veil))),
+      linear-gradient(180deg,#122a9e 0%,#0d0a2b 100%);
+  }
+  .card-big .img{height:398px}
+  .card-big .img img{width:420px;height:420px;left:50%;top:50%;margin:-210px 0 0 -210px;object-fit:cover}
+  .card-big .fade{
+    position:absolute;left:-58.5px;bottom:0;width:546px;height:189px;
+    background:linear-gradient(180deg,rgba(16,26,101,0) 6.727%,#0d0a2b 237.83%);
+  }   /* Figma 의 흐림 1.5px 은 회전된 카드에서 경계선이 생겨 제외 */
+  .card-big .copy{width:432px;padding:0 16px}
+  .card-big .copy p{font-size:48px;letter-spacing:-.96px}
+
+
+
+  /* ===== SERVICE 소개 (Figma 58710:45023 / 58741:8341) ===== */
+  .sec{position:relative;overflow:hidden}
+  /* Figma 높이 1267. 하단이 뷰포트 하단에 닿으면 고정(pin) */
+  .svc{height:max(calc(1267px * var(--s)), 100vh);background:linear-gradient(180deg,#0b0f1e 0%,#14214d 100%)}
+  .svc .canvas{top:0;margin:0 0 0 -960px;height:1267px;transform-origin:top center}
+  .svc-orbit{left:753px;top:-522.92px;width:1500px;height:1500px}
+  .svc-orbit .in{position:absolute;inset:-13.33% -10.67% -4% -13.33%}
+  .svc-orbit img{width:100%;height:100%}
+  .svc-title{
+    position:absolute;left:0;top:140px;width:1920px;margin:0;text-align:center;
+    color:#fff;font-weight:700;font-size:76px;line-height:1.32;letter-spacing:-1.52px;
+  }
+  .svc-stack{position:absolute;left:340px;top:420px;width:1240px;height:707px}
+  /* 카드 껍데기(크기·색 변화) 와 내용(.svc-body) 을 분리: 뒤로 빠질 때 내용이 리플로우되지 않게 */
+  .svc-card{
+    position:absolute;left:50%;top:0;width:1200px;height:600px;border-radius:64px;
+    background:#fff;box-shadow:0 32px 40px rgba(26,51,128,.1);will-change:transform;
+  }
+  .svc-body{
+    position:absolute;left:50%;top:0;width:1200px;height:600px;margin-left:-600px;
+    display:flex;align-items:center;gap:120px;padding:30px 44px;
+  }
+  .svc-glow{position:absolute;left:111px;top:170px;width:290px;height:184px}
+  .svc-glow .in{position:absolute;inset:-92.39% -58.62%}
+  .svc-glow img,.dash img{width:100%;height:100%}
+  .svc-art{position:relative;flex:none;width:443px;height:540px}
+  .svc-text{flex:none;width:570px;display:flex;flex-direction:column;gap:30px}
+  .svc-text h3{margin:0;font-weight:700;font-size:46px;line-height:normal;letter-spacing:-.92px;color:var(--blue)}
+  .svc-text p{margin:0;font-weight:400;font-size:24px;line-height:1.65;letter-spacing:-.48px;color:#5b6478}
+  .wrap{position:absolute;display:flex;align-items:center;justify-content:center}
+
+  /* card 1 : 힌트 */
+  .hint-card{
+    width:420px;display:flex;flex-direction:column;gap:18.846px;padding:26.923px;background:#fff;
+    border:2.692px solid #e3eaf2;border-radius:32.308px 32.308px 32.308px 8.077px;
+    filter:drop-shadow(0 13.462px 16.154px rgba(47,107,255,.12));transform:rotate(2.91deg);
+  }
+  .hint-card .q{margin:0;font-weight:700;font-size:29.615px;line-height:1.25;letter-spacing:-.592px;color:#0e1a2b}
+  .hint-card .blank{
+    height:64.615px;display:flex;align-items:center;justify-content:center;background:#fff;
+    border:2.019px solid #3070f5;border-radius:16.154px;
+    font-weight:700;font-size:26.923px;line-height:1.5;letter-spacing:-.538px;color:#4d5770;
+  }
+  .hint-card .ko{margin:0;font-weight:400;font-size:20.192px;line-height:1.5;letter-spacing:-.606px;color:#4d5770}
+  .dash{position:absolute}
+  .dash .in{position:absolute}
+  .pill{
+    position:absolute;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:20px;white-space:nowrap;filter:drop-shadow(0 6px 7px rgba(26,51,153,.25));
+  }
+
+  /* card 2 : 대화 말풍선 */
+  .bub{
+    display:flex;flex-direction:column;justify-content:center;padding:17.205px 22.94px;
+    filter:drop-shadow(0 5.735px 11.47px rgba(20,46,102,.06));
+  }
+  .bub p{margin:0;font-weight:400;font-size:21.506px;line-height:1.5;letter-spacing:-.645px;white-space:nowrap}
+  .bub.ai{
+    background:rgba(255,255,255,.82);border:1.434px solid #e3eaf2;
+    border-radius:33.59px 33.59px 33.59px 11.197px;
+  }
+  .bub.ai p{color:#0e1a2b}
+  .bub.me{
+    background:linear-gradient(163.38deg,#2f6bff 3.8651%,#6c9bff 103.21%);
+    border-radius:33.59px 33.59px 11.197px 33.59px;
+  }
+  .bub.me p{color:#fff}
+
+  /* card 3 : 상황별 표현 카드 */
+  .art-box{position:absolute;left:50%;top:50%;width:422px;height:394px;margin:-197px 0 0 -210.5px}
+  .phrase{
+    display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 18px 18px;
+    background:rgba(255,255,255,.72);border:1.5px solid #fff;border-radius:26px;
+    -webkit-backdrop-filter:blur(9.477px);backdrop-filter:blur(9.477px);
+    filter:drop-shadow(0 18.955px 21.324px rgba(13,26,89,.16));
+  }
+  .phrase .tag{padding:4px 14px;border-radius:12.637px;color:#fff;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap}
+  .phrase p{margin:0;font-weight:500;font-size:20px;line-height:1.35;color:#15233d}
+  .folder{
+    position:absolute;left:58px;top:232px;width:313px;height:181px;border:1.5px solid rgba(166,192,255,.94);border-radius:32px;
+    background:
+      linear-gradient(150.7deg,#2f6bff 3.8651%,#6c9bff 103.21%),
+      linear-gradient(154.17deg,#1b8bfe 15.382%,#5b6cf0 46.269%,#3b49d6 115.21%),
+      linear-gradient(180deg,#e4eeff 0%,#cfe0ff 100%);
+  }
+  .folder .ico{position:absolute;inset:calc(76.1% + .78px) calc(85.12% + 1.05px) calc(10.88% - 1.17px) calc(7.35% - 1.28px)}
+  .folder .ico .in{position:absolute;inset:-.43% -.43% -.71% -.43%}
+  .folder .ico img{width:100%;height:100%}
+
+  /* ===== 비교 (Figma 58741:8345 / 58684:26099) ===== */
+  .pin-spacer:has(> #svc){background:#14214d}
+  .pin-spacer:has(> #cmp){background:#f3f3f4}   /* 카드를 정중앙에 두고 고정할 때 섹션 아래로 비치는 흰 띠 방지 */
+  .cmp{position:relative;height:max(calc(1428px * var(--s)), 100vh);background:#f3f3f4;overflow:hidden}   /* Figma 높이 1428 */
+  .flow{
+    position:absolute;left:50%;top:0;width:1920px;height:1428px;margin-left:-960px;
+    transform:scale(var(--s));transform-origin:top center;
+  }
+  .cmp-inner{height:1428px;padding:150px 0;display:flex;flex-direction:column;align-items:center;gap:72px}
+  .cmp-head{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+  .cmp-title{margin:0;width:1920px;font-weight:700;font-size:62px;line-height:1.4;letter-spacing:-1.86px;color:var(--ink)}
+  .cmp-title em{font-style:normal;color:var(--blue)}
+  .cmp-sub{margin:0;font-size:19px;line-height:1.65;color:#5b6488;white-space:nowrap}
+  .cmp-card{
+    width:1200px;display:flex;flex-direction:column;gap:48px;padding:32px 32px 32px 48px;
+    background:#fff;border-radius:60px;
+  }
+  .cmp-row{display:flex;align-items:center;justify-content:space-between}
+  .cmp-label{position:relative;margin:0;width:300px;height:31.2px;font-weight:700;font-size:24px;line-height:1.3;white-space:nowrap}
+  .cmp-label span{position:absolute;left:0;top:0}
+  .cmp-label .l-on{color:var(--blue)}
+  .cmp-label .l-off{color:#767c8c;opacity:0}   /* OFF 문구 : 기본(정적)에서는 숨김, 스크롤 시작 시 보였다가 ON 문구로 교체 */
+  .tgl{position:relative;width:90px;height:52px;border-radius:26px;background:#2f6bff}   /* 기본 = ON */
+  .tgl i{position:absolute;left:44.8px;top:6px;width:40px;height:40px;border-radius:50%;background:#fff}
+  .cmp-panel{position:relative;width:1120px;height:667px;border-radius:60px;overflow:hidden}
+  .on,.off{
+    position:absolute;left:0;top:0;width:1120px;height:667px;
+    display:flex;flex-direction:column;gap:80px;padding:52px 48px;
+  }
+  .on{
+    background:
+      linear-gradient(149.22deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%),
+      linear-gradient(139.43deg,#a8d9f2 1.432%,#d6f2e8 55.644%,#f5f0c2 100%),
+      linear-gradient(149.22deg,#dce7ff 14.645%,#b8f0e3 85.355%),
+      #e9eaee;
+  }
+  .on-title{margin:0;font-weight:700;font-size:36px;line-height:1.4;color:#fff;white-space:nowrap}
+  .msgs{display:flex;flex-direction:column;gap:24px;width:100%}
+  .msg-in{display:flex;gap:12px;align-items:flex-start}
+  .avatar{position:relative;flex:none;width:60px;height:60px;border-radius:999px;background:#fff;overflow:hidden}
+  .avatar .sym-nav{position:absolute;left:50%;top:50%;margin:-17px 0 0 -20.4px;transform:scale(.941)}
+  .bw{display:flex;flex-direction:column;gap:8px;padding:26px 28px;background:#fff;border-radius:28.865px;font-size:28px;line-height:1.4}
+  .bw .who{margin:0;font-weight:700;color:#e06100}
+  .bw .txt{margin:0;font-weight:500;color:#000}
+  .msg-out{display:flex;justify-content:flex-end;width:100%}
+  .bb{
+    padding:26px 28px;border-radius:28.865px;box-shadow:0 0 30px rgba(0,0,0,.08);
+    background:linear-gradient(170.91deg,#2f6bff 14.645%,#5b8cff 85.355%),#fff;
+  }
+  .bb p{margin:0;font-weight:700;font-size:28px;line-height:1.4;color:#fff;white-space:nowrap}
+  .wave{height:100px;width:100%;display:flex;align-items:center;justify-content:center}
+  .wave img{width:286.111px;height:83.333px}
+
+  /* OFF 패널은 ON 위에 올라가 있고, --x 만큼 왼쪽부터 잘려 나가며 컬러 카드가 드러난다 */
+  .off{background:#e9eaee;--x:1120px;clip-path:inset(0 0 0 var(--x))}
+  .off-title{margin:0;font-weight:700;font-size:36px;line-height:1.4;color:#8a90a0;white-space:nowrap}
+  .fc-area{position:relative;width:100%;height:432.6px}
+  .fc{position:absolute;box-shadow:0 8.129px 21.676px rgba(28,33,56,.05);border-radius:27.096px}
+  .fc.b2{left:98.33px;top:0;width:828.952px;height:292.355px;background:#f8f8fa}
+  .fc.b1{left:49.17px;top:44px;width:926.476px;height:315.744px;background:#fbfbfc}
+  .fc.main{
+    left:0;bottom:0;width:1024px;height:345px;padding:36px;background:#fff;border-radius:29.805px;
+    display:flex;flex-direction:column;gap:44px;line-height:1.4;
+  }
+  .fc .kl{margin:0;font-family:"Outfit","Pretendard",sans-serif;font-weight:700;font-size:16px;letter-spacing:1.28px;color:#8a91a8}
+  .fc .k1{margin:12px 0 0;font-weight:800;font-size:34px;letter-spacing:-.34px;color:#4e5675}
+  .fc .k2{margin:12px 0 0;font-weight:400;font-size:20px;color:#8a91a8}
+  .fc .ex{margin:12.193px 0 0;display:flex;flex-direction:column;gap:8px;font-weight:400;font-size:18px;color:#8a91a8}
+  .fc .ex p{margin:0}
+  .beam,.core{position:absolute;top:0;height:667px;pointer-events:none;opacity:0}
+  .beam{left:-198px;width:220px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 62%,rgba(153,255,229,.9) 90%,rgba(255,255,255,0) 100%)}
+  .core{left:-2px;width:4px;background:#fff;box-shadow:0 0 30px 6px rgba(61,229,194,.9)}
+
+
+  /* ===== 아래쪽 섹션 공통 : Figma 높이(--h) × --s ===== */
+  .fs{position:relative;overflow:hidden;height:calc(var(--h) * 1px * var(--s))}
+  .fs .flow{height:calc(var(--h) * 1px)}
+  .fs p,.fs h2,.fs h3{margin:0}
+  .nw{white-space:nowrap}
+  /* 타이틀은 JS 가 분리·숨김 처리를 끝내기 전에는 보이지 않게 (보였다가 사라지고 다시 나오는 현상 방지) */
+  .js .pill-a,.js .pill-b,.js .dash-a,.js .dash-b,.js .sb1,.js .sb2,.js .sb3,.js .ph1,.js .ph2,.js .ph3{visibility:hidden}
+  .js .ap-d,.js .ap-cp{visibility:hidden}
+  .js .hero-copy h1,.js .hero-copy .txt p,.js .rv,.js .svc-title,.js .cmp-title,.js .cmp-sub,.js .s2-title,.js .st-t,.js .st-hd .hd-p,.js .h2-t,.js .h2-cta{visibility:hidden}
+  .hd{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+  .hd-t{width:1920px;font-weight:700;font-size:62px;line-height:1.4;letter-spacing:-1.86px;color:var(--ink)}
+  .hd-t em{font-style:normal;color:var(--blue)}
+  .hd-p{font-size:19px;line-height:1.65;color:#5b6488;white-space:nowrap}
+
+  /* ----- 단계 Steps (58710:45087, 2312) ----- */
+  .st{position:relative;background:#f3f3f4}
+  .st-title{position:relative;z-index:1;height:max(calc(1080px * var(--s)), 100vh)}
+  .st-hd{position:absolute;left:50%;top:50%;width:1920px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center center}
+  .st-hd h2,.st-hd p{margin:0}
+  .st-gap{height:55vh}   /* 타이틀이 다 나온 뒤에 카드가 올라오도록 머무는 구간 */
+  .st-cards{z-index:2;background:transparent;overflow:visible}
+  .st-in{height:1826px;padding:0 0 180px;display:flex;flex-direction:column;align-items:center}
+  .steps{display:flex;flex-direction:column;gap:28px}
+  .sc{display:flex;align-items:center;gap:48px;width:1200px;padding:32px 32px 32px 48px;background:#fff;border-radius:36px;overflow:hidden}
+  .sc-copy{display:flex;flex-direction:column;justify-content:space-between;flex:none;width:500px;height:466px}
+  .sc-head{display:flex;flex-direction:column;gap:22px;padding-top:8px}
+  .sc-tag{align-self:flex-start;padding:8px 4px;font-weight:700;font-size:15px;line-height:normal;color:#2f6bff;white-space:nowrap}
+  .sc-h{font-weight:700;font-size:44px;line-height:60px;color:#1e2a44;white-space:nowrap}
+  .sc-li{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 0}
+  .sc-li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(30,42,68,.12);transform:scaleX(var(--ln,1));transform-origin:left center}
+  .sc-li b{font-weight:600;font-size:21px;line-height:normal;color:#1e2a44}
+  .sc-li span{font-size:16px;line-height:normal;color:rgba(30,42,68,.6)}
+  .sc-vis{position:relative;flex:none;width:560px;height:466px;border-radius:24px;overflow:hidden;background:linear-gradient(129.75deg,#c7dbff 2.6979%,#e0deff 55.18%,#fce5f0 98.12%)}
+  .t3{display:flex;align-items:center;padding:14px;background:#fff;border-radius:32px;overflow:hidden}
+  .t3 img{width:120px;height:120px;object-fit:cover}
+  .sc-track{position:absolute;left:-1016px;top:159px;display:flex;gap:16px;align-items:center;will-change:transform}   /* 3세트 = 한 세트 폭(820) 만큼 오른쪽으로 흐르면 이음새 없이 반복 */
+  .sc-track .set{display:flex;gap:16px;flex:none}
+  .sc-stack{
+    position:absolute;left:calc(50% + .5px);top:calc(50% + .5px);transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;gap:24px;padding:32px;border-radius:32px;overflow:hidden;
+  }
+  .sc-stack.blue{background:#2f6bff}
+  .sc-stack.white{background:#fff}
+  .sc-line{display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:flex-start}
+  .tcar{position:absolute;top:4px;width:3px;height:calc(100% - 8px);background:#2f6bff;border-radius:2px;opacity:0;left:0}
+  .xb{font-weight:800;font-size:34px;line-height:1.2;letter-spacing:-.34px;white-space:nowrap}
+  .hl{display:flex;align-items:center;padding:2px 14px;background:#d8f06a;border-radius:12px}
+  .hl .xb{color:#00247e}
+  .sc-tilefloat{position:absolute;left:377px;top:14px;width:175.461px;height:175.461px;display:flex;align-items:center;justify-content:center}
+  .sc-tilefloat .t3{transform:rotate(11.96deg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+  /* ----- 문장 입력 히어로 (58710:45155) + Features (58710:45205) : 합쳐서 3793 ----- */
+  .h2{
+    position:absolute;left:0;top:0;width:1920px;height:1454px;padding:200px 360px 40px;
+    display:flex;flex-direction:column;align-items:center;gap:120px;
+    background:linear-gradient(180deg,#0b0f1e 0%,#14214d 100%);
+  }
+  .si{position:absolute;display:flex;align-items:center;overflow:hidden}
+  /* Figma 의 drop shadow 는 반투명 채움 아래로도 비쳐서 알약 안쪽이 더 어둡게 보임 → 같은 그림자를 채움 위에 얕게 깔아 재현 */
+  .si[style*="background"]{isolation:isolate}
+  .si[style*="background"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(0,0,0,.35);transform:translateY(var(--sy,11.751px));filter:blur(var(--sb,14.69px));pointer-events:none}
+  .si .sit{font-weight:500;font-size:28px;line-height:1.4;letter-spacing:-.28px;color:#fff;white-space:nowrap}
+  .si .dim{color:rgba(255,255,255,.28);white-space:pre}
+  .caret{flex:none;width:2.938px;height:35.253px;background:#d8f06a;border-radius:1.469px;box-shadow:0 0 10.282px rgba(217,240,107,.9)}
+  .h2-glow{position:absolute;left:-59px;top:1054px;width:2102px;height:759px}
+  .h2-glow .in{position:absolute;inset:-52.7% -19.03%}
+  .h2-glow img{width:100%;height:100%}
+  .h2-main{display:flex;flex-direction:column;align-items:center;gap:57px}
+  .h2-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .h2-t p{font-weight:700;font-size:76px;line-height:1.32;letter-spacing:-1.52px;color:#fff;text-align:center;white-space:nowrap}
+  .h2-row{display:flex;align-items:center;gap:20px}
+  .h2-chip{display:flex;align-items:center;padding:0 14px;background:#eaf0ff;border-radius:14px;overflow:hidden}
+  .h2-chip p{font-weight:800;font-size:79px;line-height:1.3;color:#2f6bff;letter-spacing:0}
+  .h2-cta{padding:24px 40px;background:#2f6bff;border-radius:20px;font-weight:700;font-size:40px;line-height:normal;color:#fff;white-space:nowrap}
+  .fish{position:absolute;filter:blur(6px) drop-shadow(0 4px 4px rgba(240,240,240,.25))}
+  .fish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph-card{flex:none;width:552px;height:1313px;padding:64px 40px;display:flex;flex-direction:column;gap:39px;background:#fff;border-radius:60px}
+  .ph-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .ph-logo{display:flex;align-items:center;gap:8.514px}
+  .ph-logo .sym-nav{transform:scale(1.0017);transform-origin:left center}
+  .ph-wm{position:relative;width:148.974px;height:38.091px}
+  .ph-wm img{position:absolute;inset:0;width:100%;height:100%}
+  .ph-ic{display:flex;gap:12px}
+  .ph-ic img{width:35.701px;height:35.701px}
+  .ph-day{display:flex;flex-direction:column;gap:26px;width:100%}
+  .ph-day h4{margin:0;font-weight:700;font-size:30.209px;line-height:normal;letter-spacing:-.6042px;color:var(--ink)}
+  .ph-ins{height:260px;padding:28px 30px;border-radius:32.955px;background:linear-gradient(140.43deg,#2f6bff 0%,#3b86f7 60%,#7dcb78 100%)}
+  .ph-ins p{font-weight:600;font-size:23.343px;line-height:1.5;letter-spacing:-.467px;color:#fff;white-space:nowrap}
+  .ph-ins b{font-weight:600;color:#d8f06a}
+  .ph-cards{display:flex;gap:12px;width:100%}
+  .ph-c{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:12px;padding:20px;background:#f4f6fa;border-radius:26px}
+  .ph-c img{width:100px;height:100px;object-fit:cover}
+  .ph-c p{font-weight:700;font-size:21.97px;line-height:1.45;letter-spacing:-.4394px;color:var(--ink)}
+
+  .fe{overflow:visible;z-index:2;margin-top:calc(-120px * var(--s))}   /* 위 섹션을 120 덮고, 둥근 모서리 사이로 어두운 배경이 보임 */
+  .fe::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(120px * var(--s));background:#14214d;z-index:-1}   /* 고정 시에도 둥근 모서리 뒤 어두운 배경이 같이 따라오게 */
+  .feat{width:1920px;height:944.8px;padding:140px 160px 120px;background:#fff;border-radius:120px 120px 0 0}
+  .fe-row{display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+  .fe-title{flex:none;width:560px;font-weight:700;font-size:48px;line-height:1.32;letter-spacing:-.96px;color:#1e2a44}
+  .fe-stage{position:relative;flex:none;width:800px;height:684.8px}
+  .fe-item{position:absolute;left:0;top:0;width:800px;display:flex;flex-direction:column;gap:24px;background:#fff}
+  .fe-txt{display:flex;flex-direction:column;gap:16px}
+  .fe-txt h3{font-weight:700;font-size:32px;line-height:1.5;letter-spacing:-.32px;color:#1e2a44}
+  .fe-txt p{font-size:18px;line-height:1.6;color:#5b6577}
+  .fe-card{position:relative;flex:none;width:800px;height:520px;border-radius:60px;overflow:hidden}
+  .fe-card .bgv{position:absolute;inset:0}          /* 선명한 배경색 : 스크롤하면서 서서히 덮임 */
+  .fe-card .abs{position:absolute}
+  .gb{                                                  /* glass bubble */
+    background:rgba(255,255,255,.82);border:1.333px solid #e3eaf2;padding:16px 21.333px;
+    border-radius:32px 32px 32px 10.667px;filter:drop-shadow(0 5.333px 10.667px rgba(20,46,102,.06));
+  }
+  .gb p{font-size:20px;line-height:1.5;letter-spacing:-.6px;color:#0e1a2b;white-space:nowrap}
+  .f1-col{left:181px;top:calc(50% - .31px);transform:translateY(-50%);width:437.333px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+  .f1-ins{font-weight:600;font-size:18.667px;line-height:1.4;letter-spacing:-.373px;color:#fff;text-align:center;white-space:nowrap}
+  .f1-tg{align-self:stretch;display:flex;justify-content:flex-end}
+  .f1-tb{
+    width:424px;display:flex;flex-direction:column;gap:10.667px;padding:16px 21.333px;background:#fff;border:2px solid #3070f5;
+    border-radius:32px 32px 10px 32px;filter:drop-shadow(0 8px 13.333px rgba(48,112,245,.18));
+  }
+  .f1-en{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bi{display:flex;align-items:center;justify-content:center;height:53.333px;min-width:74.667px;padding:0 18.667px;border-radius:16px;background:#eff4f9}
+  .bi.focus{background:#fff;border:2px solid #3070f5}
+  .bi p,.f1-en>p{font-weight:700;font-size:26.667px;line-height:1.5;letter-spacing:-.533px;color:#4d5770;white-space:nowrap}
+  .f1-en>p{color:#0e1a2b;width:184px;white-space:normal}
+  .f1-one{font-weight:500;font-size:21.333px;line-height:1.5;letter-spacing:-.427px;color:#0e1a2b;width:96px}
+  .f1-ko{font-size:17.333px;line-height:1.45;letter-spacing:-.347px;color:#4d5770;opacity:.85;width:240px}
+  .f2-col{left:50%;top:calc(50% + .27px);transform:translate(-50%,-50%);width:420px;display:flex;flex-direction:column;gap:15.366px}
+  .ai{
+    width:371.341px;display:flex;flex-direction:column;gap:10.244px;justify-content:center;padding:15.366px 20.488px;
+    background:rgba(255,255,255,.82);border:1.28px solid #e3eaf2;border-radius:30px 30px 30px 10px;
+    filter:drop-shadow(0 5.122px 10.244px rgba(20,46,102,.06));
+  }
+  .ai .snt{display:flex;gap:10.244px;align-items:flex-start;width:100%}
+  .ai .snt img{flex:none;width:25.61px;height:25.61px}
+  .ai .snt p{flex:1 0 0;min-width:1px;font-size:19.207px;line-height:1.5;letter-spacing:-.576px;color:#0e1a2b}
+  .ai .tr{align-self:flex-start;padding:6.402px 15.366px;background:#fff;border:1.28px solid #e3eaf2;border-radius:999px}
+  .ai .tr p{font-weight:500;font-size:15.366px;line-height:1.35;letter-spacing:-.307px;color:#0e1a2b;white-space:nowrap}
+  .me-turn{display:flex;justify-content:flex-end;height:89.634px}
+  .me{
+    width:361.098px;max-width:371.341px;display:flex;flex-direction:column;justify-content:center;padding:15.366px 20.488px;
+    background:rgba(255,255,255,.82);border:1.28px solid #e3eaf2;border-radius:30px 30px 10px 30px;
+    filter:drop-shadow(0 5.122px 10.244px rgba(20,46,102,.06));
+  }
+  .me p{width:320.122px;font-size:19.207px;line-height:1.5;letter-spacing:-.576px;color:#0e1a2b}
+  .f3-card{
+    left:50%;top:calc(50% - .36px);transform:translate(-50%,-50%);width:420px;display:flex;flex-direction:column;gap:17.927px;
+    padding:25.61px;background:#fff;border:1.28px solid #e3eaf2;border-radius:35.854px;
+    filter:drop-shadow(0 5.122px 10.244px rgba(20,46,102,.06));
+  }
+  .f3-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .chip{display:flex;align-items:center;justify-content:center;height:40.976px;padding:0 20.488px;border-radius:999px}
+  .chip.g{background:rgba(255,255,255,.62);border:1.28px solid rgba(255,255,255,.85);filter:drop-shadow(0 5.122px 11.524px rgba(20,46,102,.06))}
+  .chip p{font-weight:600;font-size:17.927px;line-height:1.4;letter-spacing:-.3585px;color:#0e1a2b;white-space:nowrap}
+  .bm{display:flex;align-items:center;justify-content:center;width:51.22px;height:51.22px;border-radius:999px;background:#eff4f9}
+  .bm img{width:25.61px;height:25.61px}
+  .blanks{display:flex;flex-wrap:wrap;gap:7.683px;width:100%}
+  .bc{position:relative;height:51.22px;border-radius:15.366px;flex:none}
+  .bc>.a,.bc>.b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:15.366px}
+  .bc>.a{opacity:0}.bc>.b{opacity:1}
+  .bc p{font-weight:700;font-size:25.61px;line-height:1.5;letter-spacing:-.512px;white-space:nowrap}
+  .bc .empty{background:#eff4f9}
+  .bc .fill{background:#edf3ff}.bc .fill p{color:#2158dd}
+  .bc .inp{background:#fff;border:1.921px solid #3070f5}.bc .inp p{color:#7e8ea3}
+  .f3-en{font-weight:700;font-size:28.171px;line-height:1.25;letter-spacing:-.563px;color:#0e1a2b;width:100%}
+  .f3-ko{font-size:19.207px;line-height:1.5;letter-spacing:-.576px;color:#5b6b7f;width:100%}
+  .f3-foot{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .f3-foot>p{font-size:16.646px;line-height:1.45;letter-spacing:-.333px;color:#5b6b7f;white-space:nowrap}
+  .f3-foot .chip p{color:#5b6b7f}
+
+  /* ----- 프로세스 (58710:45258, 1143) ----- */
+  .pr{background:#0e1a3a}
+  .fs.pr{height:max(calc(var(--h) * 1px * var(--s)), 100vh)}   /* pin 구간이 화면보다 짧아지지 않게 */
+  .pr-in{position:relative;height:1143px;padding:128px 106.667px;display:flex;flex-direction:column;align-items:center;gap:181px}
+  .pr-el{position:absolute;width:800px;height:800px}
+  .pr-el .in{position:absolute;inset:-87.5%}
+  .pr-el img{width:100%;height:100%}
+  .pr-t{position:relative;width:1200px;font-weight:700;font-size:59px;line-height:1.4;color:#fff;text-align:center;flex:none}
+  .pr-row{position:relative;width:100%;height:477px;overflow:hidden}
+  .pr-col{position:absolute;top:0;width:568.889px;display:flex;flex-direction:column;align-items:center;gap:18.667px;overflow:hidden}
+  .pr-no{display:flex;align-items:center;justify-content:center;flex:none;width:85.333px;height:85.333px;border-radius:42.667px;background:#eaf0ff;font-weight:700;font-size:24px;line-height:normal;color:#2f6bff}
+  .pr-no.act{background:#2f6bff;color:#fff}
+  .pr-bd{display:flex;flex-direction:column;align-items:center;width:100%}
+  .pr-img{position:relative;flex:none;width:284px;height:284px}
+  .pr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pr-img .crop{position:absolute;inset:0;overflow:hidden}
+  .pr-img .crop img{inset:auto;left:5.31%;top:5.26%;width:89.31%;height:89.31%}
+  .pr-tx{display:flex;flex-direction:column;gap:8px;width:100%;text-align:center}
+  .pr-tx b{font-weight:700;font-size:42.667px;line-height:normal;color:#fff}
+  .pr-tx span{font-size:20px;line-height:29.333px;color:#d1d5db}
+  .wire{position:absolute;top:235.8px;width:160px;height:5.333px;transform-origin:left center}
+
+  /* ----- 04 Approach (58710:45288, 1883) ----- */
+  .ap{background:#fff}
+  .ap-in{height:1883px;padding:172px 160px 120px;display:flex;flex-direction:column;gap:72px}
+  .ap-head{display:flex;justify-content:space-between;align-items:flex-start;width:100%}
+  .ap-t{width:900px;font-weight:700;font-size:56px;line-height:1.32;letter-spacing:-1.12px;color:#1e2a44}
+  .ap-d{width:520px;padding-top:44px;font-size:20px;line-height:1.65;color:#5b6577}
+  .ap-cards{display:flex;gap:32px;align-items:flex-start;width:100%}
+  .ap-w{position:relative;flex:none;width:512px}
+  .ap-card{
+    display:flex;flex-direction:column;gap:28px;width:512px;padding:0 48px 48px;border-radius:72px;overflow:hidden;
+    background:linear-gradient(180deg,#122a9e 0%,#0d0a2b 100%),#eef4ff;
+  }
+  .ap-w .ap-card{position:absolute;left:0;bottom:-.27px}
+  .ap-img{display:flex;align-items:center;justify-content:center;width:100%;height:398px;border-radius:20px;overflow:hidden}
+  .ap-art{position:relative;flex:none;width:100%;height:400px;overflow:hidden}
+  .ap-art .abs{position:absolute}
+  .ap-art .cen{position:absolute;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%)}
+  .pc{
+    position:relative;display:flex;flex-direction:column;gap:9.3px;padding:15.5px 18.6px 18.6px;border:1.55px solid #fff;border-radius:27.9px;
+    filter:drop-shadow(0 18.6px 20.925px rgba(13,26,89,.16));
+  }
+  .pc .veil{position:absolute;inset:0;background:rgba(255,255,255,.86);border-radius:27.9px;-webkit-backdrop-filter:blur(9.3px);backdrop-filter:blur(9.3px);pointer-events:none}
+  .pc .tg{position:relative;align-self:flex-start;padding:4.65px 13.95px;border-radius:12.4px;color:#fff;font-weight:700;font-size:17.05px;line-height:1.2;white-space:nowrap}
+  .pc .tx{position:relative;font-weight:500;font-size:20.925px;line-height:1.35;color:#15233d}
+  .ap-cp{display:flex;flex-direction:column;gap:24px;width:100%;overflow:hidden}
+  .ap-cp .k{font-weight:600;font-size:16px;line-height:normal;color:#87aaff;white-space:nowrap}
+  .ap-cp h4{margin:0;font-weight:700;font-size:34px;line-height:1.3;letter-spacing:-.34px;color:#fff}
+  .ap-cp .kk{display:flex;flex-direction:column;gap:8px}
+  .ap-cp p{font-size:18px;line-height:normal;color:#fff}
+  .recap{
+    position:absolute;left:calc(50% - 1.42px);top:281px;transform:translateX(-50%);display:flex;gap:20px;align-items:center;justify-content:center;
+    padding:14px 20px;background:rgba(255,255,255,.98);border:.836px solid #fff;border-radius:18.39px;
+    filter:drop-shadow(0 8.359px 10.867px rgba(37,99,235,.14));
+  }
+  .recap .c{display:flex;flex-direction:column;gap:1.672px}
+  .recap .c b{font-weight:700;font-size:20px;line-height:1.2;color:#0b1633;white-space:nowrap}
+  .recap .c span{width:100px;font-size:12px;line-height:1.3;color:#6f82a6}
+  .recap .c.r{align-items:flex-end}.recap .c.r span{text-align:right}
+  .recap .m{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .recap .m i{font-style:normal;font-weight:600;font-size:10.031px;line-height:1.2;color:#6f82a6;white-space:nowrap}
+  .recap .bar{display:flex;align-items:center;justify-content:center;width:53.497px;height:15.046px;background:#dce8ff;border-radius:6.687px}
+  .recap .bar img{width:15.046px;height:15.046px}
+  .quiz{
+    display:flex;flex-direction:column;gap:12px;padding:20px 22px;background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:24px;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);filter:drop-shadow(0 12px 13.5px rgba(13,26,89,.16));
+  }
+  .quiz .q1{align-self:flex-start;display:flex;align-items:center;justify-content:center;height:23px;padding:10px;background:#2f6bff;border-radius:999px;font-weight:700;font-size:12px;color:#fff;white-space:nowrap}
+  .quiz .qt{font-weight:700;font-size:17px;line-height:normal;color:#1c2238;white-space:nowrap}
+  .quiz .opts{display:flex;flex-direction:column;gap:10px;width:100%}
+  .opt{display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,.55);border-radius:14px;overflow:hidden}
+  .opt .n{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:25px;padding:10px;background:#dadce5;border-radius:999px;font-weight:700;font-size:13px;color:#4e5675}
+  .opt .bs{display:flex;flex-direction:column;gap:6px}
+  .opt .bs i{display:block;height:6px;border-radius:3px;background:rgba(138,145,168,.3)}
+  .opt.sel{padding:7px 10px;background:rgba(47,107,255,.14);border:2px solid #2f6bff}
+  .opt.sel .n{background:#2f6bff;color:#fff}
+  .opt.sel .bs i{background:rgba(47,107,255,.45)}
+
+  /* ----- 마무리 (58710:47182, 783) ----- */
+  .fn{background:#0e1a3a}
+  .fs.fn{height:max(calc(var(--h) * 1px * var(--s)), 100vh)}
+  .fn-in{position:relative;width:1920px;height:1080px}
+  .fn-in .sym-big{left:0;top:0;width:1810.261px;height:1508.551px;opacity:1;transform-origin:0 0}
+  .fn-in .sym-big .clip{left:189.54px;width:1431.189px;height:1508.551px}
+  .fn-in .sym-big .m1{
+    -webkit-mask-position:3.852px -3.867px,29.086px 0px;mask-position:3.852px -3.867px,29.086px 0px;
+    -webkit-mask-size:1353.828px 889.658px,1315.02px 874.188px;mask-size:1353.828px 889.658px,1315.02px 874.188px;
+  }
+  .fn-in .sym-big .m2{
+    -webkit-mask-position:154.727px -7.734px,184.227px 0px;mask-position:154.727px -7.734px,184.227px 0px;
+    -webkit-mask-size:889.658px 309.446px,838.391px 282.371px;mask-size:889.658px 309.446px,838.391px 282.371px;
+  }
+  .fn-in .sym-big .m3{
+    -webkit-mask-position:293.957px 537.664px,294.109px 541.531px;mask-position:293.957px 537.664px,294.109px 541.531px;
+    -webkit-mask-size:1237.785px 696.254px,1221.138px 657.574px;mask-size:1237.785px 696.254px,1221.138px 657.574px;
+  }
+  .fn-t{position:absolute;left:510px;top:0;width:900px;font-weight:700;font-size:76px;line-height:1.32;letter-spacing:-1.52px;color:#fff;text-align:center;white-space:pre-wrap}
+  .fn-steps{position:absolute;left:160px;top:684.5px;display:flex;gap:28px;width:1600px}
+  .fn-s{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:14px;padding:31px 36px 40px;background:#eef4ff;border-radius:32px;overflow:hidden}
+  .fn-top{display:flex;align-items:flex-end;justify-content:space-between;width:100%}
+  .fn-top span{font-weight:600;font-size:16px;line-height:normal;color:#2f6bff}
+  .bars{display:flex;gap:5px;align-items:flex-end}
+  .bars i{display:block;width:10px;border-radius:3px}
+  .fn-s h4{margin:0;font-weight:700;font-size:48px;line-height:normal;letter-spacing:-.96px;color:#1e2a44}
+  .fn-s p{font-size:19px;line-height:1.55;color:#5b6577}
+
+  /* ----- 마지막 영역 (58710:47483, 1184) ----- */
+  .cl-in{position:relative;width:1920px;height:1184px;padding-top:180px;display:flex;flex-direction:column;align-items:center;gap:240px;background:linear-gradient(180deg,#0b0f1e 0%,#14214d 100%);overflow:hidden}
+  .cl-glow{position:absolute;left:343px;top:calc(50% + .27px);width:1234px;height:518px;transform:translateY(-50%)}
+  .cl-glow .in{position:absolute;inset:-77.22% -32.41%}
+  .cl-glow img{width:100%;height:100%}
+  .cl-main{position:relative;display:flex;flex-direction:column;align-items:center;gap:120px}
+  .cl-tt{display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center;color:#fff}
+  .cl-h{width:1046px;font-weight:700;font-size:68px;line-height:1.3}
+  .cl-s{font-size:20px;line-height:1.4;white-space:nowrap}
+  .cl-cta{padding:18px 44px;border-radius:999px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35);font-weight:800;font-size:20px;line-height:1.4;color:#1c2238;white-space:nowrap}
+  .cl-si{display:flex;align-items:center;width:900px;height:112px;padding:0 48px;border-radius:56px;background:rgba(255,255,255,.07);box-shadow:0 16px 40px rgba(0,0,0,.35);overflow:hidden}
+  .cl-si p{font-weight:500;font-size:38px;line-height:1.4;letter-spacing:-.38px;color:#fff;white-space:pre}
+  .cl-si .dim{color:rgba(255,255,255,.28)}
+  .cl-si{position:relative;isolation:isolate;--sy:16px;--sb:20px}
+  .cl-si::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(0,0,0,.35);transform:translateY(var(--sy));filter:blur(var(--sb));pointer-events:none}   /* Figma 그림자가 반투명 채움 아래로 비치는 것 재현 */
+  .cl-si .caret{width:4px;height:48px;border-radius:2px;box-shadow:0 0 14px rgba(217,240,107,.9)}
+  .cl-foot{position:relative;display:flex;gap:424px;align-items:flex-start;width:100%;padding:48px 360px 40.013px;overflow:hidden}
+  .cl-brand{display:flex;flex-direction:column;gap:24px}
+  .cl-logo{position:relative;width:157.239px;height:31.987px}
+  .cl-logo img{position:absolute;display:block}
+  .cl-info{font-size:14px;line-height:1.7;letter-spacing:-.28px;color:#8a90a0;white-space:pre}
+  .cl-links{font-weight:500;font-size:14px;line-height:normal;letter-spacing:-.28px;color:#fff;white-space:pre}
+
+  /* ===== prefers-reduced-motion : 모션 없이 두 화면을 순서대로 ===== */
+  .is-static .stage{height:auto}
+  .is-static .hero{position:relative;height:100vh}
+  .is-static .s2{position:relative;inset:auto}
+  .is-static .fe-p2,.is-static .fe-p3{display:none}
+  .is-static .fly-layer,.is-static .card-mag,.is-static .card-clock,.is-static .svc-c2,.is-static .svc-c3{display:none}
+</style>
+</head>
+<body>
+
+<section class="stage" id="stage">
+
+  <!-- SECTION 2 : 아래 레이어 -->
+  <div class="layer s2">
+    <div class="canvas">
+      <img class="abs s2-mark" src="assets/langon/s2-watermark.svg" alt="" />
+      <h2 class="s2-title"><em>깨닫는</em> 순간,<br /><em>말이</em> 되는 영어</h2>
+
+      <div class="card card-big card-main">
+        <div class="img">
+          <img class="card-puzzle" src="assets/langon/s2-puzzle.png" alt="" />
+          <div class="fade"></div>
+        </div>
+        <div class="copy"><p>말하기의 모든 순간을<br />잇는 영어</p></div>
+      </div>
+      <div class="card card-big card-mag">
+        <div class="img">
+          <img src="assets/langon/card-mag.png" alt="" />
+          <div class="fade"></div>
+        </div>
+        <div class="copy"><p>문장의 구조가<br />보이는 순간</p></div>
+      </div>
+      <div class="card card-big card-clock">
+        <div class="img">
+          <img src="assets/langon/card-clock.png" alt="" />
+          <div class="fade"></div>
+        </div>
+        <div class="copy"><p>반복이 쌓여<br />내 말이 되는 시간</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO : 전체 다크 → 밴드 → 좁은 창 → 카드 (Figma 58746:14251) -->
+  <div class="layer hero" id="hero">
+    <div class="canvas">
+      <div class="hero-bg">
+        <div class="hb-in">
+          <div class="abs glow-a"><div class="in"><img src="assets/langon/ellipse-a.svg" alt="" /></div></div>
+          <div class="abs glow-b"><div class="in"><img src="assets/langon/ellipse-b.svg" alt="" /></div></div>
+          <div class="abs sym-big">
+            <div class="clip">
+              <div class="mk m1"><img src="assets/langon/b2.svg" alt="" /></div>
+              <div class="mk m2"><img src="assets/langon/b5.svg" alt="" /></div>
+              <div class="mk m3"><img src="assets/langon/b8.svg" alt="" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="hb-card"></div>
+      </div>
+
+      <div class="abs hero-copy">
+        <div class="lock2">
+          <div class="sym-nav symB"><div class="clip">
+        <div class="mk m1"><img src="assets/langon/g2.svg" alt="" /></div>
+        <div class="mk m2"><img src="assets/langon/g5.svg" alt="" /></div>
+        <div class="mk m3"><img src="assets/langon/g8.svg" alt="" /></div>
+      </div></div>
+          <img class="wm-w" src="assets/langon/lockup-white.svg" alt="LangON" />
+          <img class="wm-d" src="assets/langon/lockup-dark.svg" alt="" />
+        </div>
+        <div class="txt">
+          <h1>알고 있는 영어를, 쓸 수 있는 영어로.</h1>
+          <p>대화할수록 딱 맞는 표현이 보이는 AI 실전 영어 말하기 앱</p>
+        </div>
+      </div>
+
+      <div class="abs hero-cards">
+        <div class="tile-rot a"><div class="tile"><img src="assets/langon/hero-headset.png" alt="" /></div></div>
+        <div class="tile-rot b"><div class="tile"><img class="puzzle-slot" src="assets/langon/hero-puzzle.png" alt="" /></div></div>
+        <div class="tile wide"><img src="assets/langon/hero-mic.png" alt="" /></div>
+      </div>
+    </div>
+
+    <header class="gnb gnb-in">
+      <img class="gnb-wm" src="assets/langon/gnb-wordmark.svg" alt="LangON" />
+      <a href="#" style="left:1060px">서비스</a><a href="#" style="left:1170px">학습법</a><a href="#" style="left:1280px">코스</a><a href="#" style="left:1390px">요금제</a><a href="#" style="left:1500px">기업 교육</a>
+      <span class="btn-trial">무료 체험</span>
+    </header>
+  </div>
+
+  <!-- GNB 심벌만 계속 남음 -->
+  <div class="layer gnb-layer"><div class="gnb-in"><div class="sym-nav symG"><div class="clip">
+        <div class="mk m1"><img src="assets/langon/g2.svg" alt="" /></div>
+        <div class="mk m2"><img src="assets/langon/g5.svg" alt="" /></div>
+        <div class="mk m3"><img src="assets/langon/g8.svg" alt="" /></div>
+      </div></div></div></div>
+
+  <!-- 낙하하는 퍼즐 : hero 와 s2 사이를 오가므로 별도 최상위 레이어 -->
+  <div class="layer fly-layer">
+    <div class="canvas">
+      <div class="fly"><img src="assets/langon/hero-puzzle.png" alt="" /></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SERVICE 소개 : 카드가 하나씩 쌓임 (pin) ===== -->
+<section class="sec svc" id="svc">
+  <div class="canvas">
+    <div class="abs svc-orbit"><div class="in"><img src="assets/langon/svc-orbit.svg" alt="" /></div></div>
+    <h2 class="svc-title">LangON이 만드는<br />영어의 기준</h2>
+
+    <div class="svc-stack">
+      <!-- 1. 힌트 -->
+      <div class="svc-card svc-c1">
+        <div class="svc-body">
+          <div class="svc-glow"><div class="in"><img src="assets/langon/svc-glow.svg" alt="" /></div></div>
+          <div class="svc-art">
+            <div class="wrap" style="left:12px;top:145px;width:431.054px;height:249.554px">
+              <div class="hint-card">
+                <p class="q">Could you send over</p>
+                <div class="blank">|</div>
+                <p class="ko">[서류]를 보내주시겠어요?</p>
+              </div>
+            </div>
+            <div class="dash dash-a" style="left:334px;top:138px;width:20px;height:42px"><div class="in" style="inset:-3.57% -7.5%"><img src="assets/langon/svc-dash1.svg" alt="" /></div></div>
+            <div class="pill pill-a" style="left:254px;top:94px;width:147px;background:#2563eb">declaration</div>
+            <div class="dash dash-b" style="left:243px;top:355.5px;width:78.5px;height:68.777px"><div class="in" style="inset:-2.18% -1.91% -2.03% -1.91%"><img src="assets/langon/svc-dash2.svg" alt="" /></div></div>
+            <div class="pill pill-b" style="left:163px;top:404px;width:122px;background:#0b84ff">customs</div>
+          </div>
+          <div class="svc-text">
+            <h3>정답 대신 힌트를 주는 AI</h3>
+            <p>막히는 순간에 정답을 바로 보여주지 않고,<br />Key Sentence 힌트로 스스로 떠올리게 설계했어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 실제 상황 -->
+      <div class="svc-card svc-c2">
+        <div class="svc-body">
+          <div class="svc-glow"><div class="in"><img src="assets/langon/svc-glow.svg" alt="" /></div></div>
+          <div class="svc-art">
+            <div class="wrap sb1" style="left:16px;top:55.27px;width:348.855px;height:117.12px">
+              <div class="bub ai" style="transform:rotate(-2.48deg)"><p>That timeline looks tight. Can we<br />adjust it?</p></div>
+            </div>
+            <div class="wrap sb3" style="left:20px;top:315.27px;width:350.947px;height:125.671px">
+              <div class="bub ai" style="transform:rotate(-3.93deg)"><p>That timeline looks tight. Can we<br />adjust it?</p></div>
+            </div>
+            <div class="wrap sb2" style="left:123px;top:193.27px;width:324.051px;height:112.957px">
+              <div class="bub me" style="transform:rotate(2.63deg)"><p>Let’s push the design deadline<br />back one week.</p></div>
+            </div>
+          </div>
+          <div class="svc-text">
+            <h3>실제 상황에서 쓰는 영어</h3>
+            <p>카페, 병원, 회의처럼 실제로 마주치는 상황을 기준으로<br />필요한 표현을 담았어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 일상부터 업무, 시험까지 -->
+      <div class="svc-card svc-c3">
+        <div class="svc-body">
+          <div class="svc-glow"><div class="in"><img src="assets/langon/svc-glow.svg" alt="" /></div></div>
+          <div class="svc-art">
+            <div class="art-box">
+              <div class="abs" style="left:57.99px;top:159.78px;width:312.756px;height:214.821px"><img style="width:100%;height:100%" src="assets/langon/svc-folder-back.svg" alt="" /></div>
+              <div class="wrap ph1" style="left:0;top:-54px;width:251.935px;height:137.171px">
+                <div class="phrase" style="width:246.414px;transform:rotate(2.63deg)"><span class="tag" style="background:#3ee6c1">회의</span><p>Let's kick off the meeting.</p></div>
+              </div>
+              <div class="wrap ph2" style="left:73px;top:47px;width:292.501px;height:200.748px">
+                <div class="phrase" style="width:268.528px;transform:rotate(-10.83deg)"><span class="tag" style="background:#5b6cf0">서류</span><p>Could you send over the customs declaration form?</p></div>
+              </div>
+              <div class="folder"><div class="ico"><div class="in"><img src="assets/langon/svc-folder-icon.svg" alt="" /></div></div></div>
+            </div>
+            <div class="wrap ph3" style="left:160px;top:-105.73px;width:259.746px;height:154.64px">
+              <div class="phrase" style="width:246.414px;transform:rotate(-6.89deg)"><span class="tag" style="background:#2e9ef2">이메일</span><p>I'll follow up by email today.</p></div>
+            </div>
+          </div>
+          <div class="svc-text">
+            <h3>일상부터 업무, 시험까지</h3>
+            <p>가벼운 대화도, 중요한 미팅도, 영어 평가 준비도<br />지금 필요한 영어부터 시작할 수 있어요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 비교 : 스크롤하면 OFF → ON, 왼쪽에서 오른쪽으로 스캔 ===== -->
+<section class="sec cmp" id="cmp">
+  <div class="flow">
+    <div class="cmp-inner">
+      <div class="cmp-head">
+        <h2 class="cmp-title">알고 있는 영어가<br /><em>필요한 순간 말이 되도록</em></h2>
+        <p class="cmp-sub">영어를 배우는 경험만큼, 상황에 맞게 꺼내 쓰는 경험이 필요해요.</p>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-row">
+          <p class="cmp-label"><span class="l-on">실존에서의 영어</span><span class="l-off">기존의 영어 학습</span></p>
+          <div class="tgl"><i></i></div>
+        </div>
+        <div class="cmp-panel">
+          <!-- ON (컬러) -->
+          <div class="on">
+            <p class="on-title">상황에 직접 들어가 상대에게 반응하며 말하는 영어</p>
+            <div class="msgs">
+              <div class="msg-in">
+                <div class="avatar">
+                  <div class="sym-nav">
+                  <div class="clip">
+                    <div class="mk m1"><img src="assets/langon/g2.svg" alt="" /></div>
+                    <div class="mk m2"><img src="assets/langon/g5.svg" alt="" /></div>
+                    <div class="mk m3"><img src="assets/langon/g8.svg" alt="" /></div>
+                  </div>
+                </div>
+                </div>
+                <div class="bw"><p class="who">Alex</p><p class="txt">Any other ideas?</p></div>
+              </div>
+              <div class="msg-out"><div class="bb"><p>Why don’t we try a different approach?</p></div></div>
+            </div>
+            <div class="wave"><img src="assets/langon/cmp-wave.svg" alt="" /></div>
+          </div>
+          <!-- OFF (회색) : ON 위에서 왼쪽부터 걷혀 나감 -->
+          <div class="off">
+            <p class="off-title">문장 구조를 익히고, 반복하는 영어</p>
+            <div class="fc-area">
+              <div class="fc b2"></div>
+              <div class="fc b1"></div>
+              <div class="fc main">
+                <div>
+                  <p class="kl">KEY EXPRESSION</p>
+                  <p class="k1">Why don’t we + 동사원형?</p>
+                  <p class="k2">= ~ 하는 게 어때요?</p>
+                </div>
+                <div>
+                  <p class="kl">EXAMPLE SENTENCE</p>
+                  <div class="ex"><p>Why don’t we try a different approach?</p><p>Why don’t we start with this project</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="beam"></div>
+          <div class="core"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 단계 Steps : 타이틀은 중앙에 고정, 카드가 그 위로 지나감 ===== -->
+<section class="st" id="st">
+  <div class="st-title">
+    <div class="st-hd hd">
+      <h2 class="hd-t st-t">문장보다 먼저,<br /><em>상황에 반응하는 영어</em></h2>
+      <p class="hd-p">실제 대화는 문장이 아닌 상황에서 시작하니까.<br />상황에 맞는 한마디부터 다양한 대화까지.</p>
+    </div>
+  </div>
+  <div class="st-gap"></div>
+  <div class="fs st-cards" style="--h:1826">
+    <div class="flow"><div class="st-in">
+    <div class="steps">
+      <div class="sc">
+        <div class="sc-copy">
+          <div class="sc-head"><p class="sc-tag">01 · 상황</p><p class="sc-h">상황으로<br />기억하고</p></div>
+          <div class="sc-li"><b>장면이 먼저예요</b><span>회의, 면접, 출장처럼 내가 실제로 겪을 장면에서 시작해요.</span></div>
+        </div>
+        <div class="sc-vis">
+          <div class="sc-track"><div class="set"><div class="t3"><img src="assets/langon/st-9805.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9804.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9806.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9807.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9827.png" alt="" /></div></div><div class="set"><div class="t3"><img src="assets/langon/st-9805.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9804.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9806.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9807.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9827.png" alt="" /></div></div><div class="set"><div class="t3"><img src="assets/langon/st-9805.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9804.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9806.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9807.png" alt="" /></div><div class="t3"><img src="assets/langon/st-9827.png" alt="" /></div></div></div>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="sc-copy">
+          <div class="sc-head"><p class="sc-tag">02 · 문장</p><p class="sc-h">핵심 문장을<br />연결하고</p></div>
+          <div class="sc-li"><b>한 문장이면 충분해요</b><span>상황마다 가장 자주 쓰는 핵심 문장 하나만 먼저 익혀요.</span></div>
+        </div>
+        <div class="sc-vis">
+          <div class="sc-stack blue">
+            <p class="nw" style="font-weight:500;font-size:18.667px;line-height:normal;color:#fff">KEY SENTENCE</p>
+            <div class="sc-line">
+              <div class="hl"><p class="xb">Why don’t we</p></div>
+              <p class="xb" style="color:#fff">&nbsp;try a different approach?</p>
+            </div>
+            <p class="nw" style="font-size:16px;line-height:normal;color:#fff">다른 방식으로 접근해 보는 건 어때요?</p>
+          </div>
+          <div class="sc-tilefloat"><div class="t3"><img src="assets/langon/st-9813.png" alt="" /></div></div>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="sc-copy">
+          <div class="sc-head"><p class="sc-tag">03 · 활용</p><p class="sc-h">다양한 상황에서<br />활용해요</p></div>
+          <div class="sc-li"><b>같은 문장, 다른 장면</b><span>하나를 익히면 업무, 휴식, 약속까지 바로 응용돼요.</span></div>
+        </div>
+        <div class="sc-vis">
+          <div class="sc-stack white">
+            <p class="nw" style="font-size:16px;line-height:normal;color:#000">업무를 제안할 때</p>
+            <div class="sc-line" style="gap:12px">
+              <p class="xb" style="color:#000">Why don’t we</p>
+              <div style="display:flex;gap:6px;align-items:flex-start">
+                <div style="display:flex;flex-direction:column;gap:4px"><p class="xb typ" style="color:#2f6bff;width:377px;position:relative">try a different approach<i class="tcar"></i></p><div class="uline" style="height:7px;border-radius:3px;background:#d8f06a"></div></div>
+                <p class="xb" style="color:#000">?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+</section>
+
+<!-- ===== 문장 입력 히어로 + Features ===== -->
+<section class="fs ft" id="ft" style="--h:1454;background:#14214d">
+  <div class="flow">
+    <div class="h2">
+      <div class="si" style="left:1448px;top:605px;padding:22px 36px;border-radius:41.129px;background:rgba(255,255,255,.07);box-shadow:0 11.751px 29.378px rgba(0,0,0,.35)"><p class="sit">Let’s find</p><span class="caret"></span><p class="sit dim">common ground on weekend </p></div>
+      <div class="h2-glow"><div class="in"><img src="assets/langon/h2-glow.svg" alt="" /></div></div>
+      <div class="h2-main">
+        <div class="h2-t">
+          <p>고민하기 전에,</p>
+          <div class="h2-row"><p>입에서 먼저 반응하는</p><div class="h2-chip"><p>실전 영어</p></div></div>
+        </div>
+        <div class="h2-cta">바로 시작하기</div>
+      </div>
+      <div class="si" style="left:107px;top:1073px;padding:22px 36px;border-radius:41.129px;background:rgba(255,255,255,.12);box-shadow:0 11.751px 29.378px rgba(0,0,0,.35)"><p class="sit">AI 피드백</p></div>
+      <div class="si" style="left:331px;top:879px;padding:22px 36px;border-radius:41.129px;background:rgba(255,255,255,.12);box-shadow:0 11.751px 29.378px rgba(0,0,0,.35)"><p class="sit">센텐스 빌딩</p></div>
+      <div class="si" style="left:-32px;top:597px;padding:26.4px 43.2px;border-radius:49.355px;background:rgba(255,255,255,.12);box-shadow:0 14.101px 35.253px rgba(0,0,0,.35)"><p class="sit" style="font-size:33.6px;letter-spacing:-.336px">가이드 챗</p></div>
+      <div class="si" style="left:1546px;top:1127px;padding:34.823px 56.983px;border-radius:65.101px;background:rgba(255,255,255,.12);box-shadow:0 18.6px 46.501px rgba(0,0,0,.35)"><p class="sit" style="font-size:44.32px;letter-spacing:-.4432px">릴레이 학습</p></div>
+      <div class="fish" style="left:1483px;top:876px;width:126px;height:115px"><img src="assets/langon/h2-9821.png" alt="" /></div>
+      <div class="si" style="left:281px;top:633.27px;width:204.483px;height:207.167px;justify-content:center;overflow:visible">
+        <div style="transform:rotate(-9.44deg)"><div class="fish" style="position:relative;width:177.277px;height:180.54px;overflow:hidden"><img style="inset:auto;left:-25.19%;top:-17.47%;width:150.37%;height:134.94%" src="assets/langon/h2-9821.png" alt="" /></div></div>
+      </div>
+      <div class="ph-card">
+        <div class="ph-top">
+          <div class="ph-logo">
+            <div class="sym-nav">
+              <div class="clip">
+                <div class="mk m1"><img src="assets/langon/g2.svg" alt="" /></div>
+                <div class="mk m2"><img src="assets/langon/g5.svg" alt="" /></div>
+                <div class="mk m3"><img src="assets/langon/g8.svg" alt="" /></div>
+              </div>
+            </div>
+            <div class="ph-wm"><img src="assets/langon/h2-wordmark.svg" alt="LangON" /></div>
+          </div>
+          <div class="ph-ic"><img src="assets/langon/h2-icon1.svg" alt="" /><img src="assets/langon/h2-icon2.svg" alt="" /></div>
+        </div>
+        <div class="ph-day">
+          <h4>오늘의 말하기</h4>
+          <div class="ph-ins"><p>최근 대화 데이터를 보니<br />연습할 표현이 <b>6개</b> 있어요!</p></div>
+        </div>
+        <div class="ph-cards">
+          <div class="ph-c"><img src="assets/langon/h2-9822.png" alt="" /><p>어떤 표현을<br />먼저 연습할까?</p></div>
+          <div class="ph-c"><img src="assets/langon/h2-9823.png" alt="" /><p>이렇게 말해도<br />괜찮을까?</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FEATURES : 왼쪽 제목·오른쪽 영역 고정, 다음 패널이 아래에서 덮고 올라옴 ===== -->
+<section class="fs fe" id="fe" style="--h:945">
+  <div class="flow">
+    <div class="feat">
+      <div class="fe-row">
+        <p class="fe-title rv" data-start="top 60%">마음껏, 마음대로,<br />언제든 다시 말하면서</p>
+        <div class="fe-stage">
+          <div class="fe-item fe-p1">
+            <div class="fe-txt"><h3>실전에서 마주할 대화,<br />미리 말해봐요</h3><p>상황에 맞는 표현을 먼저 떠올리고, 직접 말하며 핵심 표현을 익혀요.</p></div>
+            <div class="fe-card f1c" style="background:linear-gradient(136.79deg,#c7dbff 2.6979%,#e0deff 55.18%,#fce5f0 98.12%)">
+              <div class="bgv" style="background:linear-gradient(136.2deg,#b648ff 10.035%,#5b52c2 49.451%,#ff40cf 98.122%)"></div>
+              <div class="abs f1-col">
+                <div style="display:flex;width:100%"><div class="gb"><p>Okay, what are the key milestones?</p></div></div>
+                <p class="f1-ins fx">빈칸을 채워 아래 문장을 완성해 보세요.</p>
+                <div class="f1-tg fx">
+                  <div class="f1-tb">
+                    <div class="f1-en">
+                      <div class="bi focus"><p>|</p></div>
+                      <p>the design deadline</p>
+                      <div class="bi"><p style="white-space:pre">          </p></div>
+                    </div>
+                    <p class="f1-one">one week.</p>
+                    <p class="f1-ko">디자인 마감을 일주일 뒤로 미루시죠.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fe-item fe-p2">
+            <div class="fe-txt"><h3>대화할수록 선명해지는,<br />상황에 딱 맞는 영어</h3><p>내가 원하는 주제로 AI와 대화를 주고받으며, 실제처럼 소통하는 연습을 해요.</p></div>
+            <div class="fe-card f2c" style="background:linear-gradient(136.94deg,#a8d9f2 1.432%,#d6f2e8 55.644%,#f5f0c2 100%),linear-gradient(146.98deg,#dce7ff 14.645%,#b8f0e3 85.355%),#e9eaee">
+              <div class="bgv" style="background:linear-gradient(136.94deg,#31a2dd 1.432%,#55c99f 55.644%,#d2c125 100%)"></div>
+              <div class="abs f2-col">
+                <div class="ai"><div class="snt"><img src="assets/langon/fe-speaker.svg" alt="" /><p>That timeline looks tight. Can we adjust it?</p></div><div class="tr"><p>가/A</p></div></div>
+                <div class="me-turn fx"><div class="me"><p>Let’s push the design deadline back one week.</p></div></div>
+                <div class="ai fx"><div class="snt"><img src="assets/langon/fe-speaker.svg" alt="" /><p>That timeline looks tight. Can we adjust it?</p></div><div class="tr"><p>가/A</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fe-item fe-p3">
+            <div class="fe-txt"><h3>헷갈렸던 표현은 다시,<br />새로운 표현은 하나 더</h3><p>한 번 틀렸다고 끝나지 않아요. 헷갈린 표현은 다시, 새로운 표현은 하나 더 익혀요.</p></div>
+            <div class="fe-card f3c" style="background:linear-gradient(135.73deg,rgba(47,107,255,.37) 0%,rgba(59,134,247,.37) 60%,rgba(125,203,120,.37) 100%)">
+              <div class="bgv" style="background:linear-gradient(135.73deg,#2f6bff 0%,#3b86f7 60%,#7dcb78 100%)"></div>
+              <div class="abs f3-card">
+                <div class="f3-top">
+                  <div class="chip g"><p>가/A</p></div>
+                  <div class="bm"><img src="assets/langon/fe-bookmark.svg" alt="" /></div>
+                </div>
+                <div class="blanks">
+                  <div class="bc c1" style="width:98px"><div class="a inp"><p>|</p></div><div class="b fill"><p>Let's</p></div></div>
+                  <div class="bc c2" style="width:86px"><div class="a empty"><p></p></div><div class="b fill"><p>find</p></div></div>
+                  <div class="bc c3" style="width:71.7px"><div class="a empty"><p></p></div><div class="b inp"><p>|</p></div></div>
+                  <div class="bc c4" style="width:71.7px"><div class="b empty"><p></p></div></div>
+                </div>
+                <p class="f3-en">on weekend scheduling.</p>
+                <p class="f3-ko">주말 근무 일정에 대해 합의점을 찾아보죠.</p>
+                <div class="f3-foot"><p>1 / 4</p><div class="chip"><p>넘어가기</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 프로세스 ===== -->
+<section class="fs pr" id="pr" style="--h:1143">
+  <div class="flow"><div class="pr-in">
+    <div class="pr-el" style="left:-176px;top:-376.52px"><div class="in"><img src="assets/langon/pr-ell-a.svg" alt="" /></div></div>
+    <div class="pr-el" style="left:-176px;top:154px"><div class="in"><img src="assets/langon/pr-ell-b.svg" alt="" /></div></div>
+    <div class="pr-el" style="left:1324px;top:-158px"><div class="in"><img src="assets/langon/pr-ell-a.svg" alt="" /></div></div>
+    <p class="pr-t rv">아는 영어를 꺼내는 순간<br />진짜 영어가 시작돼요</p>
+    <div class="pr-row">
+      <div class="pr-col pr-c1" style="left:0">
+        <div class="pr-no">01</div>
+        <div class="pr-bd"><div class="pr-img"><img src="assets/langon/pr-9814.png" alt="" /></div><div class="pr-tx"><b>익히고</b><span>상황에 딱 맞는 핵심 문장을 먼저 익혀요.</span></div></div>
+      </div>
+      <div class="wire pr-w1" style="left:488.889px;background:#2f6bff;opacity:.8"></div>
+      <div class="pr-col pr-c2" style="left:568.889px">
+        <div class="pr-no n2">02</div>
+        <div class="pr-bd"><div class="pr-img"><img src="assets/langon/pr-9813.png" alt="" /></div><div class="pr-tx"><b>연결하고</b><span>익힌 문장을 다른 표현으로 넓혀요.</span></div></div>
+      </div>
+      <div class="wire pr-w2" style="left:1057.778px;background:#4d86ff"></div>
+      <div class="pr-col pr-c3" style="left:1137.778px">
+        <div class="pr-no act">03</div>
+        <div class="pr-bd"><div class="pr-img"><div class="crop"><img src="assets/langon/pr-9826.png" alt="" /></div></div><div class="pr-tx"><b>반복하고</b><span>다양한 상황에서 다시 꺼내 쓰며 내 말로 만들어요.</span></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 04 Approach ===== -->
+<section class="fs ap" id="ap" style="--h:1883">
+  <div class="flow"><div class="ap-in">
+    <div class="ap-head">
+      <p class="ap-t rv">어떻게 말할지보다,<br />무엇을 말할지</p>
+      <p class="ap-d">실제 대화는 문장이 아닌 상황에서 시작하니까.<br />상황에 맞는 한마디부터 다양한 대화까지.</p>
+    </div>
+    <div class="ap-cards">
+      <!-- Daily -->
+      <div class="ap-card">
+        <div class="ap-img"><div class="ap-art">
+          <div class="cen" style="left:calc(50% - 64.34px);top:calc(50% - 66.75px);width:251.325px;height:128.506px"><div style="transform:rotate(6deg)"><div class="pc" style="width:241.8px;opacity:.4;filter:blur(3px) drop-shadow(0 18.6px 20.925px rgba(13,26,89,.16))"><div class="veil"></div><div class="tg" style="background:#3ee6c1">인사</div><p class="tx" style="min-width:100%">Hi! How’s it going?</p></div></div></div>
+          <div class="cen" style="left:calc(50% + 65.96px);top:calc(50% + 7.24px);width:249.927px;height:124.479px"><div style="transform:rotate(-5deg)"><div class="pc" style="width:241.8px;filter:blur(1px) drop-shadow(0 18.6px 20.925px rgba(13,26,89,.16))"><div class="veil"></div><div class="tg" style="background:#2e9ef2">병원</div><p class="tx" style="min-width:100%">I have a sore throat.</p></div></div></div>
+          <div class="cen" style="left:calc(50% - 33.53px);top:calc(50% + 102.25px);width:290.941px;height:120.496px"><div style="transform:rotate(3.39deg)"><div class="pc" style="background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(9.3px);backdrop-filter:blur(9.3px)"><div class="tg" style="background:#2563eb">마트</div><p class="tx nw">Where can I find the milk?</p></div></div></div>
+        </div></div>
+        <div class="ap-cp"><div class="kk"><p class="k">Daily</p><h4>일상 영어</h4></div><p>가벼운 인사부터 일상의 다양한 대화까지.</p></div>
+      </div>
+
+      <!-- Business -->
+      <div class="ap-w" style="height:882px"><div class="ap-card">
+        <div class="ap-img"><div class="ap-art">
+          <div class="abs" style="left:50%;transform:translateX(-50%);top:29.85px;width:440px;height:304.615px"><img style="width:100%;height:100%" src="assets/langon/ap-dotmap.svg" alt="" /></div>
+          <div class="abs" style="left:50%;transform:translateX(-50%);top:63.7px;width:440px;height:225.641px"><img style="width:100%;height:100%" src="assets/langon/ap-route.svg" alt="" /></div>
+          <div class="abs" style="left:calc(50% - 101.54px);transform:translateX(-50%);top:183.29px;width:38.359px;height:38.359px"><img style="width:100%;height:100%" src="assets/langon/ap-node119.svg" alt="" /></div>
+          <div class="abs" style="left:calc(50% + 94.77px);transform:translateX(-50%);top:149.44px;width:38.359px;height:38.359px"><img style="width:100%;height:100%" src="assets/langon/ap-node1112.svg" alt="" /></div>
+          <div class="recap">
+            <div class="c"><b>회의</b><span>Let's kick off the meeting.</span></div>
+            <div class="m"><i>어제</i><div class="bar"><img src="assets/langon/ap-signal.svg" alt="" /></div></div>
+            <div class="c r"><b>이메일</b><span>I'll follow up by email today.</span></div>
+          </div>
+        </div></div>
+        <div class="ap-cp"><div class="kk"><p class="k">Business</p><h4>비즈니스 영어</h4></div><p>일상적 업무 소통부터 중요한 비즈니스 미팅까지.</p></div>
+      </div></div>
+
+      <!-- Test prep -->
+      <div class="ap-w" style="height:1206px"><div class="ap-card">
+        <div class="ap-img"><div class="ap-art">
+          <div class="abs" style="left:199px;top:295px;width:216.667px;height:83.333px"><img style="width:100%;height:100%;transform:scaleX(-1)" src="assets/langon/ap-wave.svg" alt="" /></div>
+          <div class="abs" style="left:19px;top:51px;width:249.309px;height:298.931px;display:flex;align-items:center;justify-content:center">
+            <div style="transform:rotate(-4.48deg)"><div class="quiz">
+              <div class="q1">Q.1</div>
+              <div class="qt">What is the speaker’s<br />main point?</div>
+              <div class="opts">
+                <div class="opt"><div class="n">A</div><div class="bs"><i style="width:120px"></i><i style="width:82.5px"></i></div></div>
+                <div class="opt sel"><div class="n">B</div><div class="bs"><i style="width:120px"></i><i style="width:97.5px"></i></div></div>
+                <div class="opt"><div class="n">A</div><div class="bs"><i style="width:120px"></i><i style="width:82.5px"></i></div></div>
+              </div>
+            </div></div>
+          </div>
+        </div></div>
+        <div class="ap-cp"><div class="kk"><p class="k">TEST PREP</p><h4>영어 평가 대비</h4></div><p>영어 평가에 필요한 표현과 역량까지.</p></div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 마무리 ===== -->
+<section class="fs fn" id="fn" style="--h:1080">
+  <div class="flow"><div class="fn-in">
+    <div class="pr-el" style="left:-176px;top:-329px"><div class="in"><img src="assets/langon/fn-ell.svg" alt="" /></div></div>
+    <div class="abs sym-big">
+      <div class="clip">
+        <div class="mk m1"><img src="assets/langon/b2.svg" alt="" /></div>
+        <div class="mk m2"><img src="assets/langon/b5.svg" alt="" /></div>
+        <div class="mk m3"><img src="assets/langon/b8.svg" alt="" /></div>
+      </div>
+    </div>
+    <p class="fn-t rv" data-start="top 80%">이미 내 안에 있는,<br />말이 되는 영어</p>
+    <div class="fn-steps">
+      <div class="fn-s"><div class="fn-top"><span>01</span><div class="bars"><i style="height:14px;background:#2f6bff"></i><i style="height:24px;background:#dce7fb"></i><i style="height:34px;background:#dce7fb"></i></div></div><h4>SET</h4><p>배운 문장을, 미리 챙겨두는 순간</p></div>
+      <div class="fn-s"><div class="fn-top"><span>02</span><div class="bars"><i style="height:14px;background:#2e9ef2"></i><i style="height:24px;background:#2e9ef2"></i><i style="height:34px;background:#dce7fb"></i></div></div><h4>SWITCH</h4><p>필요한 순간, 바로 꺼내 쓰는 영어</p></div>
+      <div class="fn-s"><div class="fn-top"><span>03</span><div class="bars"><i style="height:14px;background:#3ee6c1"></i><i style="height:24px;background:#3ee6c1"></i><i style="height:34px;background:#3ee6c1"></i></div></div><h4>SPEAK</h4><p>생각이, 그대로 말이 되는 영어</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 마지막 영역 (58710:47483) ===== -->
+<section class="fs cl" id="cl" style="--h:1184;background:#14214d">
+  <div class="flow"><div class="cl-in">
+    <div class="cl-glow"><div class="in"><img src="assets/langon/foot-glow.svg" alt="" /></div></div>
+    <div class="cl-main">
+      <div class="cl-tt"><p class="cl-h rv" data-start="top 80%">생각에 머물던 영어를 실제 대화로</p><p class="cl-s">SPEP LangON과 함께 시작해 보세요</p></div>
+      <div class="cl-cta">시작하기</div>
+      <div class="cl-si"><p class="cl-typed">Why don’t we</p><span class="caret"></span><p class="dim">  try a different approach?</p></div>
+    </div>
+    <div class="cl-foot">
+      <div class="cl-brand">
+        <div class="cl-logo"><img src="assets/langon/foot-sym.svg" alt="" style="left:0;top:0;width:25.126px;height:25.5px" /><img src="assets/langon/foot-wm.svg" alt="LangON" style="left:33.63px;top:.38px;width:123.614px;height:31.605px" /></div>
+        <div class="cl-info">(주)에스피이피센터  |  Value Beyond Language Fluency
+© 2027 SPEP. All rights reserved.</div>
+      </div>
+      <p class="cl-links">이용약관      개인정보처리방침      고객센터      비즈니스 문의</p>
+    </div>
+  </div></div>
+</section>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script src="./node_modules/gsap/dist/SplitText.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* 1920 폭 디자인을 가로폭에 맞추는 배율 */
+  const root = document.documentElement;
+  const setScale = () => root.style.setProperty('--s', root.clientWidth / 1920);   // 가로 1920 기준
+  const S = () => parseFloat(root.style.getPropertyValue('--s'));
+  setScale();
+  ScrollTrigger.addEventListener('refreshInit', setScale);
+
+  /* 카드 기울기는 GSAP 이 transform 을 소유하므로 여기서 지정 */
+  gsap.set('.card-big', { rotation: -3.92 });
+  gsap.set('.fly', { rotation: 13.65 });
+  gsap.set('.svc-card', { xPercent: -50 });
+
+  /* ---- 좌표 (모두 1920x1080 캔버스 px, 중심 = 960,540) ---- */
+  /* ---- 히어로 스토리보드 (Figma 58746:14251) : 모두 1920x1080 캔버스 단위 ----
+     프레임0 전체 다크 → 프레임1 밴드(1440x505) → 프레임2 밴드·카드 상승 → 프레임3 좌우로 좁아진 창 → 프레임4 카드 */
+  const BAND1   = { x: 240, y: 440, w: 1440, h: 505 };
+  const BAND2_Y = 287;
+  const WIN     = { x: 477, w: 966 };
+  const WIN_DY  = 112;                                     // 프레임3 에서 창이 287 → 399 로 내려옴 (첫 카드 상단 394 에 맞추기 위해)
+  const CENTER_UP = 154.3;                                 // 카드가 타이틀 자리(상단 394)에서 화면 정중앙(중심 y≈578)으로 올라가는 거리
+  const CARD_Y  = { head: [-149, -512, -812], mic: [-88, -451, -635], puz: [9, -354, -385] };   // 프레임 1·2·3 에서의 누적 이동량
+  const LAND    = { x: 24.3, s: 420 / 259, r: -3.92 };   // 프레임3 의 퍼즐 중심(930.3, 656.3) → 섹션2 카드의 퍼즐 중심(954.6, 653.4)
+  const landY   = () => -2.9;
+  const BOUNCE  = 12;                                     // 안착 직전 살짝 눌렸다 올라오는 거리
+  const CARD_R  = 72, CARD_ROT = -3.92;                   // 창이 변신할 첫 번째 카드의 모서리·기울기
+  const CARDR   = () => ({ x: 684, w: 552, h: 675.6, y: 394.2 });   // 첫 카드 자리 (타이틀 아래)
+  const hs = { a: 0, b: 0, c: 0, d: 0 };                  // 단계별 진행값 (a: 0→1 밴드, b: 1→2 상승, c: 2→3 창, d: 3→4 카드로 변신)
+  const lerp = (p, q, t) => p + (q - p) * t;
+  const applyHero = () => {
+    const vh = innerHeight / S(), V = { x: 0, y: -(vh - 1080) / 2, w: 1920, h: vh };   // 화면 전체(캔버스 단위)
+    let x = lerp(V.x, BAND1.x, hs.a), y = lerp(V.y, BAND1.y, hs.a), w = lerp(V.w, BAND1.w, hs.a), h = lerp(V.h, BAND1.h, hs.a);
+    y += (BAND2_Y - BAND1.y) * hs.b;
+    x += (WIN.x - BAND1.x) * hs.c; w += (WIN.w - BAND1.w) * hs.c; y += WIN_DY * hs.c;
+    const dx = BAND1.x * hs.a, dy = BAND1.y * hs.a + (BAND2_Y - BAND1.y) * hs.b + WIN_DY * hs.c;      // 배경 장식은 밴드를 따라 이동 (창이 좁아질 땐 제자리)
+    const T = CARDR();                                                                  // 프레임3 의 창 → 카드로 변신
+    x = lerp(x, T.x, hs.d); y = lerp(y, T.y, hs.d); w = lerp(w, T.w, hs.d); h = lerp(h, T.h, hs.d);
+    gsap.set('.hero-bg', { left: x, top: y, width: w, height: h, rotation: CARD_ROT * hs.d, borderRadius: CARD_R * hs.d });
+    gsap.set('.hb-in', { left: dx - x, top: dy - y, opacity: 1 - Math.min(1, hs.d * 1.8) });
+    gsap.set('.hb-card', { opacity: Math.min(1, hs.d * 1.8) });
+    gsap.set('.hero-copy', { y: -89 * hs.a });
+    const m = (k) => k[0] * hs.a + (k[1] - k[0]) * hs.b + (k[2] - k[1]) * hs.c;
+    gsap.set('.tile-rot.a', { y: m(CARD_Y.head) });
+    gsap.set('.tile.wide', { y: m(CARD_Y.mic) });
+    gsap.set('.tile-rot.b', { y: m(CARD_Y.puz) });
+  };
+  applyHero();
+  ScrollTrigger.addEventListener('refresh', applyHero);
+  const BELOW  = 1100;                    // 새 카드가 올라오기 전 대기 위치 (화면 아래)
+  /* 뒤로 빠진 카드 : Figma 섹션2 의 뒤 카드(우측으로 기울어 흐려진 카드)와 같은 위치·크기·기울기.
+     x,y 는 앞 카드 중심 기준, blur 는 scale 로 줄어드는 만큼 보정, --veil 은 흰 막 농도 */
+  const BACK1 = { x: 172.6, y: -12,  scale: 0.797, rotation: 18.63, '--veil': 0.4, filter: 'blur(4.45px)' };
+  const BACK2 = { x: 268.5, y: 97.7, scale: 0.598, rotation: 7.62,  '--veil': 0.6, filter: 'blur(9.4px)' };
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    /* 안착 전까지 카드 안의 퍼즐은 숨김 */
+    gsap.set('.card-puzzle', { opacity: 0 });
+    gsap.set('.card-big', { filter: 'blur(0px)' });
+
+    const title = SplitText.create('.s2-title', { type: 'lines,chars', mask: 'lines' });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '#stage',
+        start: 'top top',
+        end: '+=4450',
+        pin: true,
+        scrub: 0.25,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        refreshPriority: 7      // pin 은 페이지 순서대로 먼저 계산 (아래 트리거 위치가 어긋나지 않게)
+      }
+    });
+
+    /* 히어로 구간은 스크롤 거리를 짧게(스크롤보다 많이 움직임), 움직임은 ease 없이 스크롤과 1:1 — 카드들이 첫 스크롤부터 바로 따라 움직임 */
+    /* A. 프레임0 → 1 : 다크 면이 밴드로 줄어들고, 텍스트는 위로 올라가며 다크 색으로, GNB 는 심벌만 남김 */
+    tl.to(hs, { a: 1, duration: 0.6, ease: 'none', onUpdate: applyHero }, 0)
+      .to('.gnb', { opacity: 0, duration: 0.3, ease: 'none' }, 0)
+      .to('.hero-copy h1', { color: '#0d1429', duration: 0.45, ease: 'none' }, 0.05)
+      .to('.hero-copy .txt p', { color: '#0d1224', duration: 0.45, ease: 'none' }, 0.05)
+      .to('.lock2 .wm-w', { opacity: 0, duration: 0.45, ease: 'none' }, 0.05)
+      .to('.lock2 .wm-d', { opacity: 1, duration: 0.45, ease: 'none' }, 0.05)
+
+    /* B. 프레임1 → 2 : 텍스트가 사라지고 밴드가 올라가며, 카드들은 더 크게 올라감 */
+      .to(hs, { b: 1, duration: 0.5, ease: 'none', onUpdate: applyHero }, 0.25)
+      .to('.hero-copy', { opacity: 0, duration: 0.25, ease: 'none' }, 0.25)
+
+    /* C. 프레임2 → 3 : 밴드가 좌우로 좁아지고, 마이크 카드는 밴드 밖으로, 퍼즐 카드는 창 안으로. 헤드셋은 위로 사라짐 */
+      .to(hs, { c: 1, duration: 0.5, ease: 'none', onUpdate: applyHero }, 0.5)
+      .to('.tile-rot.a', { opacity: 0, duration: 0.3, ease: 'none' }, 0.7)
+
+    /* D. 프레임3 → 4 : 창이 줄어들며 둥글고 기울어진 첫 번째 카드로 바뀜. 퍼즐은 그 카드 위로 안착하고 타이틀이 나옴 */
+      .to(hs, { d: 1, duration: 0.7, ease: 'none', onUpdate: applyHero }, 0.85)
+      .set('.puzzle-slot', { opacity: 0 }, 0.85)
+      .set('.fly', { opacity: 1 }, 0.85)
+      .to('.tile.wide', { opacity: 0, duration: 0.3, ease: 'none' }, 0.85)
+      .to('.tile-rot.b', { opacity: 0, duration: 0.3, ease: 'none' }, 0.87)
+      .to('.fly', { x: LAND.x, y: () => landY() + BOUNCE, scale: LAND.s, rotation: LAND.r, duration: 0.55, ease: 'power2.in' }, 0.9)
+      .to('.fly', { y: () => landY(), duration: 0.12, ease: 'power2.out' }, 1.45)
+      .fromTo('.card-main', { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none' }, 1.4)   // 변신이 끝나는 순간 카드 글자가 나타남
+      .to('.hero-bg', { opacity: 0, duration: 0.15, ease: 'none' }, 1.55)
+      .from(title.chars, { yPercent: 115, duration: 0.8, stagger: 0.035, ease: 'power3.out' }, 1.25)   // 타이틀 : 줄 마스크 안에서 글자가 아래서 위로
+      .fromTo('.s2-mark', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.45)
+      .set('.card-puzzle', { opacity: 1 }, 1.66)
+      .set('.fly', { opacity: 0 }, 1.66)
+      .set('.hero', { autoAlpha: 0 }, 1.75)
+
+    /* E. 타이틀이 나온 뒤 → 타이틀과 카드가 같이 올라가 카드가 화면 정중앙으로 (타이틀–카드 간격 80 은 Figma 그대로 유지) */
+      .to(['.s2', '.hero', '.fly-layer'], { y: () => -CENTER_UP * S(), duration: 0.6, ease: 'none' }, 1.45)   // 타이틀이 먼저 보인 뒤, 타이틀과 카드가 같이 위로
+
+    /* C. 퍼즐 카드가 뒤로 → 돋보기 카드가 아래에서 위로 */
+      .to('.card-main', { ...BACK1, duration: 1, ease: 'power2.inOut' }, 2.05)
+      .fromTo('.card-mag', { y: BELOW }, { y: 0, duration: 1, ease: 'power3.out' }, 2.15)
+
+    /* D. 돋보기 카드가 뒤로(앞 카드 자리) → 시계 카드가 아래에서 위로 */
+      .to('.card-main', { ...BACK2, duration: 1, ease: 'power2.inOut' }, 3.15)
+      .to('.card-mag', { ...BACK1, duration: 1, ease: 'power2.inOut' }, 3.15)
+      .fromTo('.card-clock', { y: BELOW }, { y: 0, duration: 1, ease: 'power3.out' }, 3.25)
+
+      .to({}, { duration: 0.05 }, 4.25);   // 멈춤 구간 없이 바로 이어짐
+
+    /* 히어로 제목 : 처음엔 비어 있다가 글자가 아래서 올라오며 등장 */
+    {
+      const h1 = SplitText.create('.hero-copy h1', { type: 'lines,chars', mask: 'lines' });
+      gsap.from(h1.chars, { yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out', delay: 0.2 });
+      gsap.from('.hero-copy .txt p', { opacity: 0, y: 24, duration: 0.8, ease: 'power3.out', delay: 0.7 });
+      gsap.set('.hero-copy h1, .hero-copy .txt p', { visibility: 'visible' });
+    }
+
+    /* ===== SERVICE : 카드가 하나씩 쌓임 (하단이 뷰포트 하단에 닿으면 pin) ===== */
+    const BELOW_S = 1100;
+    const SIL1 = { scale: 0.867, y: 116, opacity: 0.65, transformOrigin: '50% 0%' };            // 바로 뒤 실루엣
+    const SIL2 = { scale: 0.733, y: 232, opacity: 0.35, transformOrigin: '50% 0%' }; // 그 뒤 실루엣
+
+    const svcTitle = SplitText.create('.svc-title', { type: 'lines,chars', mask: 'lines' });
+    gsap.from(svcTitle.chars, {
+      yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out',
+      scrollTrigger: { trigger: '.svc-title', start: 'top 92%', toggleActions: 'play none none none' }
+    });
+
+    /* 카드 안 그래픽 : 카드가 나타나기 전에는 없다가, 카드가 등장하는 순간 순서대로 등장. 한 번 나온 뒤에는 그대로 유지(되감아도 사라지지 않음) */
+    // 1번 : 힌트 카드 → 파란 글자 → 선 → 선 → 파란 글자
+    const wipe0 = 'inset(0% 0% 100% 0%)', wipe1 = 'inset(0% 0% 0% 0%)';
+    const g1 = gsap.timeline({ paused: true })
+      .fromTo('.pill-a', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, 0.35)
+      .fromTo('.dash-a', { clipPath: wipe0 }, { clipPath: wipe1, duration: 0.22, ease: 'power2.out' }, 0.57)
+      .fromTo('.dash-b', { clipPath: wipe0 }, { clipPath: wipe1, duration: 0.22, ease: 'power2.out' }, 0.75)
+      .fromTo('.pill-b', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, 0.93);
+    // 2번 : 말풍선이 위쪽부터 1개씩 (첫 번째 포함)
+    const g2 = gsap.timeline({ paused: true })
+      .fromTo(['.sb1', '.sb2', '.sb3'], { opacity: 0, y: 26, scale: 0.92 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)', stagger: 0.35 });
+    // 3번 : 문구 카드가 아래부터 1개씩 (서류 → 회의 → 이메일)
+    const g3 = gsap.timeline({ paused: true })
+      .fromTo(['.ph2', '.ph1', '.ph3'], { opacity: 0, y: 64, scale: 0.9 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out', stagger: 0.35 });
+    gsap.set('.svc-c1 .wrap, .pill-a, .pill-b, .dash-a, .dash-b, .sb1, .sb2, .sb3, .ph1, .ph2, .ph3', { visibility: 'visible' });   // 숨김 상태는 위 타임라인이 이미 적용함
+    const once = (tl) => { let done = false; return (want) => { if (want && !done) { done = true; tl.play(); } }; };
+    const run1 = once(g1), run2 = once(g2), run3 = once(g3);
+    ScrollTrigger.create({                           // 1번 카드가 화면 정중앙에 오면 재생
+      trigger: '.svc-stack', start: () => 'top+=' + (300 * S()) + ' center',
+      onEnter: () => run1(true)
+    });
+
+    const svcTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.svc-stack', pin: '#svc', start: () => 'top+=' + (300 * S()) + ' center', end: '+=4400', scrub: 0.25, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 6 }
+    })
+      /* 0 ~ 0.8 : 1번 카드가 앞에 머무는 동안 그래픽 재생 */
+      .to('.svc-c1', { ...SIL1, duration: 1, ease: 'power2.inOut' }, 0.8)
+      .fromTo('.svc-c2', { y: BELOW_S }, { y: 0, duration: 1, ease: 'power3.out' }, 0.9)
+
+      .to('.svc-c1', { ...SIL2, duration: 1, ease: 'power2.inOut' }, 2.6)
+      .to('.svc-c2', { ...SIL1, duration: 1, ease: 'power2.inOut' }, 2.6)
+      .fromTo('.svc-c3', { y: BELOW_S }, { y: 0, duration: 1, ease: 'power3.out' }, 2.7)
+      .to({}, { duration: 0.7 }, 3.7);
+
+    ScrollTrigger.create({                           // 1번 카드가 화면 정중앙에 오면 재생
+      trigger: '.svc-stack', start: () => 'top+=' + (300 * S()) + ' center',
+      onEnter: () => run1(true), onLeaveBack: () => run1(false)
+    });
+    svcTl.eventCallback('onUpdate', () => {
+      const t = svcTl.time();
+      run2(t >= 1.0);                                // 2번 카드가 올라오기 시작하면 바로
+      run3(t >= 2.8);                                // 3번 카드가 올라오기 시작하면 바로
+    });
+
+    /* ===== 비교 : OFF → ON, 왼쪽에서 오른쪽으로 스캔 (카드가 화면 정중앙에 오면 pin) ===== */
+    const cmpTitle = SplitText.create('.cmp-title', { type: 'lines,chars', mask: 'lines' });
+    gsap.timeline({ scrollTrigger: { trigger: '.cmp-title', start: 'top 78%', toggleActions: 'play none none none' } })
+      .from(cmpTitle.chars, { yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out' })
+      .from('.cmp-sub', { opacity: 0, y: 24, duration: 0.8, ease: 'power3.out' }, 0.5);
+
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.cmp-card', pin: '#cmp', start: 'center center', end: '+=1500', scrub: 0.25, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 5 }
+    })
+      .fromTo('.off', { '--x': '0px' }, { '--x': '1120px', duration: 1 }, 0)
+      .fromTo(['.beam', '.core'], { x: 0 }, { x: 1120, duration: 1 }, 0)
+      .fromTo(['.beam', '.core'], { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0)
+      .to(['.beam', '.core'], { opacity: 0, duration: 0.06 }, 0.94)
+      .fromTo('.tgl', { backgroundColor: '#d1d5db' }, { backgroundColor: '#2f6bff', duration: 0.12, ease: 'power1.out' }, 0.04)
+      .fromTo('.tgl i', { x: -39.6 }, { x: 0, duration: 0.12, ease: 'power2.out' }, 0.04)
+      /* 토글 왼쪽 문구도 교체 : 기존의 영어 학습 → 실존에서의 영어 */
+      .fromTo('.l-off', { opacity: 1 }, { opacity: 0, duration: 0.1 }, 0.04)
+      .fromTo('.l-on', { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.06);
+
+    /* ===== 아래쪽 섹션 : 타이틀 등장 (줄 마스크 안에서 글자가 아래서 위로) ===== */
+    gsap.utils.toArray('.rv').forEach((el) => {
+      const sp = SplitText.create(el, { type: 'lines,chars', mask: 'lines' });
+      gsap.from(sp.chars, {
+        yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: el.dataset.start || 'top 92%', toggleActions: 'play none none none' }
+      });
+    });
+    document.querySelectorAll('.si[style*="background"]').forEach((el) => {     // 알약마다 그림자 오프셋·블러를 그대로 가져옴
+      const m = getComputedStyle(el).boxShadow.match(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/);
+      if (m) { el.style.setProperty('--sy', m[2] + 'px'); el.style.setProperty('--sb', (m[3] / 2) + 'px'); }
+    });
+
+    /* ===== 고민(#ft) : 칩 박스가 옆으로 넓어지며 등장 → 텍스트 / CTA / 폰 목업 아래서 뿅 / 배경 문장 타이핑 ===== */
+    {
+      const chip = document.querySelector('.h2-chip'), chipP = chip.querySelector('p');
+      const lines = document.querySelectorAll('.h2-t > p, .h2-row > p');
+      const typedEl = document.querySelector('.si .sit');
+      const caret = document.querySelector('.si .caret');
+      const chipW = chip.offsetWidth;
+      gsap.set('.h2-t, .h2-cta', { visibility: 'visible' });
+      gsap.set(lines, { opacity: 0, y: 30 });
+      gsap.set(chip, { width: 0, paddingLeft: 0, paddingRight: 0, marginLeft: -20 });
+      gsap.set(chipP, { opacity: 0, x: -20 });
+      gsap.set('.h2-cta', { opacity: 0, y: 30 });
+      gsap.set('.ph-card', { y: 260, opacity: 0 });
+      const typedSp = SplitText.create(typedEl, { type: 'chars' });
+      gsap.set(typedSp.chars, { color: 'rgba(255,255,255,.28)' });   // 처음엔 전부 옅게
+      ScrollTrigger.create({ trigger: '#ft', start: 'top top', end: '+=450', pin: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 3.5 });   // 폰 목업이 올라올 때까지 화면 고정
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '#ft', start: 'top 30%', once: true } });
+      tl.to(lines, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' }, 0)
+        .to(chip, { width: chipW, paddingLeft: 14, paddingRight: 14, marginLeft: 0, duration: 0.8, ease: 'power3.inOut' }, 0.7)
+        .to(chipP, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, 1.3)
+        .to('.h2-cta', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 1.6)
+        .to('.ph-card', { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, 1.9)
+        .to(typedSp.chars, { color: '#fff', duration: 0.18, stagger: 0.07, ease: 'none' }, 0.3)   // 옅은 글자가 앞에서부터 짙어지며 써짐
+        .to(caret, { opacity: 0, duration: 0.45, repeat: -1, yoyo: true, ease: 'steps(1)' }, 1.3);
+    }
+
+    /* ===== FEATURES : 왼쪽 제목과 오른쪽 영역은 고정, 다음 패널이 아래에서 덮고 올라옴.
+       각 패널은 자리 잡는 동안 카드 배경이 선명한 색으로 바뀌고 요소가 하나씩 등장 ===== */
+    /* 카드 안 그래픽 묶음은 첫 요소가 카드 정중앙에 있다가, 요소가 늘어나며 위로 올라감 */
+    gsap.set('.f1-col', { x: 0, y: 0, yPercent: -50 });
+    gsap.set('.f2-col', { x: 0, y: 0, xPercent: -50, yPercent: -50 });
+    const lift = (col) => () => (document.querySelector(col).offsetHeight - document.querySelector(col + ' > :first-child').offsetHeight) / 2;
+    const rise = { ease: 'power2.out' };
+    const fromBelow = () => innerHeight / S() + 60;     // 뷰포트 아래 (캔버스 단위)
+    const bgv = (c, at) => [c + ' .bgv', { opacity: 0 }, { opacity: 1, duration: 1 }, at];
+    const feTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#fe', start: 'top top', end: '+=3700', pin: true, scrub: 0.25, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 3 }
+    });
+    feTl
+      /* 1번 패널 */
+      .fromTo(...bgv('.f1c', 0.1))
+      .fromTo('.f1-col', { y: lift('.f1-col') }, { y: 0, duration: 0.9, ease: 'power2.inOut' }, 0.25)
+      .fromTo('.f1c .f1-ins', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ...rise }, 0.3)
+      .fromTo('.f1c .f1-tg',  { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ...rise }, 0.6)
+      /* 2번 패널이 덮고 올라옴 */
+      .fromTo('.fe-p2', { y: fromBelow }, { y: 0, duration: 1, ease: 'power2.inOut' }, 1.4)
+      .fromTo(...bgv('.f2c', 2.5))
+      .fromTo('.f2-col', { y: lift('.f2-col') }, { y: 0, duration: 0.9, ease: 'power2.inOut' }, 2.65)
+      .fromTo('.f2c .me-turn', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ...rise }, 2.7)
+      .fromTo('.f2c .ai.fx',   { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ...rise }, 3.0)
+      /* 3번 패널이 덮고 올라옴 */
+      .fromTo('.fe-p3', { y: fromBelow }, { y: 0, duration: 1, ease: 'power2.inOut' }, 3.9)
+      .fromTo(...bgv('.f3c', 5.0));
+    ['.c1', '.c2', '.c3'].forEach((c, i) => feTl                       // 빈칸이 하나씩 채워짐
+      .fromTo('.f3c ' + c + ' .a', { opacity: 1 }, { opacity: 0, duration: 0.2 }, 5.2 + i * 0.25)
+      .fromTo('.f3c ' + c + ' .b', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.2 + i * 0.25));
+    feTl.to({}, { duration: 0.4 }, 6.2);
+
+
+
+    /* ===== 단계 : 중앙에 타이틀+설명이 등장한 뒤 고정, 카드들이 그 위로 지나감 ===== */
+    const stT = SplitText.create('.st-t', { type: 'lines,chars', mask: 'lines' });
+    gsap.set('.st-hd .hd-p', { opacity: 0, y: 26 });
+    gsap.timeline({ scrollTrigger: { trigger: '.st-hd', start: 'top 62%', toggleActions: 'play none none none' } })
+      .from(stT.chars, { yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out' })
+      .to('.st-hd .hd-p', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.55);
+    ScrollTrigger.create({
+      trigger: '.st-title', start: 'top top', end: () => '+=' + (document.querySelector('.st-cards').offsetHeight + document.querySelector('.st-gap').offsetHeight),
+      pin: true, pinSpacing: false, anticipatePin: 1, refreshPriority: 4
+    });
+    /* 타이틀은 사라지지 않고, 아래 카드가 그 위로 덮고 지나감 */
+
+    /* ===== 단계(Steps) : 카드가 보이면 재생 ===== */
+    // 공통 : 왼쪽 하단 라인이 왼쪽→오른쪽으로 그려지고, 이어서 텍스트 등장
+    gsap.utils.toArray('.sc').forEach((card) => {
+      const li = card.querySelector('.sc-li'), tx = li.querySelectorAll('b, span');
+      gsap.set(li, { '--ln': 0 }); gsap.set(tx, { opacity: 0, y: 14 });
+      gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 72%', once: true } })
+        .to(li, { '--ln': 1, duration: 0.8, ease: 'power2.inOut' })
+        .to(tx, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' }, 0.55);
+    });
+    // 1번 : 이미지 안 카드들이 왼쪽→오른쪽으로 천천히 이동 (화면에 있는 동안만)
+    const drift = gsap.fromTo('.sc-track', { x: 0 }, { x: 820, duration: 26, ease: 'none', repeat: -1, paused: true });
+    ScrollTrigger.create({ trigger: '.sc:nth-child(1)', start: 'top 85%', end: 'bottom 10%', onToggle: (self) => self.isActive ? drift.play() : drift.pause() });
+    // 2번 : 퍼즐 카드가 뿅 하고 등장
+    gsap.set('.sc-tilefloat', { scale: 0, opacity: 0, rotation: -25 });
+    gsap.timeline({ scrollTrigger: { trigger: '.sc:nth-child(2)', start: 'top 62%', once: true } })
+      .to('.sc-tilefloat', { scale: 1, opacity: 1, rotation: 0, duration: 0.75, ease: 'back.out(3.2)' }, 0.5);
+    // 3번 : 텍스트 입력 (한 글자씩 + 커서 + 밑줄)
+    const typ = SplitText.create('.typ', { type: 'chars' });
+    gsap.set(typ.chars, { opacity: 0 });   // 빈 공간 + 초록 라인만 있다가 타이핑
+     gsap.set('.uline', { scaleX: 0, transformOrigin: 'left center' });
+    const typP = { i: 0 };
+    const placeCaret = () => {
+      const car = document.querySelector('.tcar'), n = Math.round(typP.i), ch = typ.chars[Math.max(0, n - 1)];
+      car.style.left = (n ? ch.offsetLeft + ch.offsetWidth + 2 : 0) + 'px';
+    };
+    gsap.timeline({ scrollTrigger: { trigger: '.sc:nth-child(3)', start: 'top 62%', once: true } })
+      .to('.tcar', { opacity: 1, duration: 0.01 }, 0.5)
+      .to(typP, { i: typ.chars.length, duration: 1.7, ease: 'none', onUpdate: () => { placeCaret(); typ.chars.forEach((c, k) => { c.style.opacity = k < Math.round(typP.i) ? 1 : 0; }); } }, 0.6)
+      .to('.uline', { scaleX: 1, duration: 1.7, ease: 'none' }, 0.6)
+      .to('.tcar', { opacity: 0, repeat: 5, yoyo: true, duration: 0.35 }, 2.4);
+
+    /* Approach 카드 : 아래에서 위로 등장 */
+    gsap.utils.toArray('.ap-card').forEach((card) => {      // 카드마다, 그 카드가 화면에 보일 즈음 등장
+      const host = card.closest('.ap-w') || document.querySelector('.ap-cards');
+      gsap.from(card, { y: 140, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: host, start: 'top 82%', once: true } });
+    });
+
+    /* 나머지 영역의 보조 제목·설명도 처음엔 없다가, 화면에 들어올 때 한 번 등장 */
+    gsap.utils.toArray('.ap-d, .ap-cp').forEach((el, i) => {
+      gsap.from(el, { opacity: 0, y: 32, duration: 0.8, ease: 'power3.out', delay: el.classList.contains('fn-s') ? (i % 3) * 0.12 : 0,
+        scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' } });
+    });
+    gsap.set('.ap-d, .ap-cp', { visibility: 'visible' });
+
+    /* 위로 되감을 때: 타이틀이 화면 아래로 완전히 빠진 뒤에만 빈 상태로 되돌림 (보이는 중에 사라지지 않음) */
+    ScrollTrigger.getAll().filter((t) => t.vars.toggleActions === 'play none none none' && t.animation).forEach((t) => {
+      const anim = t.animation;
+      ScrollTrigger.create({ trigger: t.trigger, start: 'top bottom', onLeaveBack: () => anim.pause(0) });
+    });
+
+    /* 모든 타이틀·설명: 분리·숨김 처리가 끝났으니 이제 보이게 (처음부터 숨겨져 있어 보였다가 사라지는 일이 없음) */
+    gsap.set('.rv, .svc-title, .cmp-title, .cmp-sub, .s2-title, .st-t, .st-hd .hd-p, .h2-t, .h2-cta', { visibility: 'visible' });
+
+    /* ===== 마무리(#fn) : 큰 로고가 작아지며 제목은 위로, 아래 카드 3개가 차례로 등장 ===== */
+    {
+      gsap.set('.fn-in .sym-big', { x: 84, y: -214 });
+      gsap.set('.fn-t', { y: 430 });
+      gsap.set('.fn-s', { opacity: 0, y: 90 });
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '#fn', start: 'top top', end: '+=2200', pin: true, scrub: 0.25, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1 }
+      })
+        .to({}, { duration: 0.2 })
+        .to('.fn-in .sym-big', { x: 840, y: 420.5, scale: 240 / 1810.261, duration: 1.4, ease: 'power2.inOut' }, 0.2)
+        .to('.fn-t', { y: 156.5, duration: 1.4, ease: 'power2.inOut' }, 0.2)
+        .to('.fn-s', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.6 }, 1.2)
+        .to({}, { duration: 0.5 });
+    }
+
+    /* ===== 마지막 영역 : 문구 → 시작하기 → 입력창(타이핑) → 푸터 ===== */
+    {
+      const typedSp = SplitText.create('.cl-typed', { type: 'chars' });
+      gsap.set(typedSp.chars, { color: 'rgba(255,255,255,.28)' });
+      const clP = { n: 0 }, clCaret = document.querySelector('.cl-si .caret'), clTyped = document.querySelector('.cl-typed');
+      const moveCaret = () => {
+        const k = Math.round(clP.n), end = clTyped.getBoundingClientRect().right;
+        const ref = k <= 0 ? clTyped.getBoundingClientRect().left : typedSp.chars[k - 1].getBoundingClientRect().right;
+        gsap.set(clCaret, { x: (ref - end) / S() });
+      };
+      moveCaret();
+      gsap.set(['.cl-s', '.cl-cta', '.cl-si', '.cl-foot'], { opacity: 0, y: 36 });
+      gsap.timeline({ scrollTrigger: { trigger: '.cl-in', start: 'top 55%', once: true } })
+        .to('.cl-s', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.5)
+        .to('.cl-cta', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.7)
+        .to('.cl-si', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.9)
+        .to(typedSp.chars, { color: '#fff', duration: 0.18, stagger: 0.07, ease: 'none' }, 1.4)
+        .to(clP, { n: typedSp.chars.length, duration: typedSp.chars.length * 0.07, ease: 'none', onUpdate: moveCaret }, 1.4)   // 초록 라인이 글자를 따라감
+        .to('.cl-si .caret', { opacity: 0, duration: 0.45, repeat: -1, yoyo: true, ease: 'steps(1)' }, 2.4)
+        .to('.cl-foot', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.1);
+    }
+
+    /* ===== 프로세스 : 1번부터 하나씩 등장하며 3개로 늘어남 (이미지 → 텍스트 → 번호) =====
+       칼럼 위치는 단계별로 가운데 정렬 : 1개(중앙) → 2개 → 3개 */
+    const PX = { c1: [568.889, 142.222, 0], c2: [426.667, 426.667, 0], w1: [284.444, 284.444, 0] };   // 단계 1·2·3 의 x (최종 위치 기준 오프셋)
+    gsap.set('.pr-c1', { x: PX.c1[0] });
+    gsap.set('.pr-c2', { x: PX.c2[0] });
+    gsap.set('.pr-w1', { x: PX.w1[0] });
+    const appear = (tl, c, at) => tl
+      .fromTo(c + ' .pr-img', { opacity: 0, y: 36, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'power3.out' }, at)
+      .fromTo(c + ' .pr-tx',  { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.35)
+      .fromTo(c + ' .pr-no',  { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, at + 0.35);   // 번호와 아래 텍스트는 동시에
+    const act = { backgroundColor: '#2f6bff', color: '#ffffff' }, soft = { backgroundColor: '#eaf0ff', color: '#2f6bff' };
+    const prTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#pr', start: 'bottom bottom', end: '+=3300', pin: true, scrub: 0.25, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 2 }
+    });
+    appear(prTl, '.pr-c1', 0.1);                                                  // 1번만 중앙에
+    prTl.fromTo('.pr-c1 .pr-no', { ...act }, { ...soft, duration: 0.3 }, 1.9);    // 1번 번호는 '완료' 색으로
+    prTl.to('.pr-c1', { x: PX.c1[1], duration: 0.8, ease: 'power2.inOut' }, 1.7)    // 2개로 : 1번이 왼쪽으로 비켜남
+        .fromTo('.pr-w1', { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 2.3);
+    appear(prTl, '.pr-c2', 2.6);                                                  // 2번 등장
+    prTl.fromTo('.pr-c2 .pr-no.n2', { ...act }, { ...soft, duration: 0.3 }, 4.5);
+    prTl.to('.pr-c1', { x: PX.c1[2], duration: 0.8, ease: 'power2.inOut' }, 4.3)    // 3개로 : 1·2번과 연결선이 재배치
+        .to('.pr-c2', { x: PX.c2[2], duration: 0.8, ease: 'power2.inOut' }, 4.3)
+        .to('.pr-w1', { x: PX.w1[2], duration: 0.8, ease: 'power2.inOut' }, 4.3)
+        .fromTo('.pr-w2', { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 5.0);
+    appear(prTl, '.pr-c3', 5.3);                                                  // 3번 등장
+    prTl.to({}, { duration: 0.6 }, 6.6);
+  });
+
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    document.documentElement.classList.remove('js');
+    document.body.classList.add('is-static');
+    return () => document.body.classList.remove('is-static');
+  });
+</script>
+</body>
+</html>
