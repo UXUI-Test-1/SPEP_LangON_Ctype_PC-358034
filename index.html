@@ -659,8 +659,8 @@
   .cl-si .caret{width:4px;height:48px;border-radius:2px;box-shadow:0 0 14px rgba(217,240,107,.9)}
   .cl-foot{position:relative;display:flex;gap:424px;align-items:flex-start;width:100%;padding:48px 360px 40.013px;overflow:hidden}
   .cl-brand{display:flex;flex-direction:column;gap:24px}
-  .cl-logo{position:relative;width:157.239px;height:31.987px}
-  .cl-logo img{position:absolute;display:block}
+  .cl-logo{position:relative;width:146.882px;height:32px}   /* Figma 푸터 Bi(toggle) : 히어로 락업(293.764×64)의 절반 */
+  .cl-logo .lk-foot{position:absolute;left:0;top:0;transform:scale(.5);transform-origin:0 0}
   .cl-info{font-size:14px;line-height:1.7;letter-spacing:-.28px;color:#8a90a0;white-space:pre}
   .cl-links{font-weight:500;font-size:14px;line-height:normal;letter-spacing:-.28px;color:#fff;white-space:pre}
 
@@ -1210,7 +1210,14 @@
     </div>
     <div class="cl-foot">
       <div class="cl-brand">
-        <div class="cl-logo"><img src="assets/langon/foot-sym.svg" alt="" style="left:0;top:0;width:25.126px;height:25.5px" /><img src="assets/langon/foot-wm.svg" alt="LangON" style="left:33.63px;top:.38px;width:123.614px;height:31.605px" /></div>
+        <div class="cl-logo"><div class="lock2 lk-foot">
+          <div class="sym-nav symB"><div class="clip">
+            <div class="mk m1"><img src="assets/langon/g2.svg" alt="" /></div>
+            <div class="mk m2"><img src="assets/langon/g5.svg" alt="" /></div>
+            <div class="mk m3"><img src="assets/langon/g8.svg" alt="" /></div>
+          </div></div>
+          <img src="assets/langon/lockup-white.svg" alt="LangON" />
+        </div></div>
         <div class="cl-info">(주)에스피이피센터  |  Value Beyond Language Fluency
 © 2027 SPEP. All rights reserved.</div>
       </div>
