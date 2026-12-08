@@ -1,0 +1,70 @@
+<style>
+.scr[data-id="14"] .card{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2f6bff 0%,#2f6bff 55%,#2e9ef2 80%,#3ee6c1 100%) border-box;border-radius:24px 24px 24px 6px;box-shadow:0 10px 12px rgba(47,107,255,.12);padding:20px;display:flex;flex-direction:column;gap:14px;flex:none}
+.scr[data-id="14"] .top{display:flex;align-items:center;justify-content:space-between}
+.scr[data-id="14"] .chip{height:32px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-weight:600;font-size:14px;line-height:1.4;letter-spacing:-.28px}
+.scr[data-id="14"] .chip.g{background:rgba(255,255,255,.62);border:1px solid #d7dee9}
+.scr[data-id="14"] .chip.skip{color:#4d5770;cursor:pointer;transition:background .2s}
+.scr[data-id="14"] .chip.skip:hover{background:#eff4f9}
+.scr[data-id="14"] .bmk{width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid #d7dee9;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.scr[data-id="14"] .bmk.on{background:#edf3ff}
+.scr[data-id="14"] .bmk img{width:20px;height:20px}
+.scr[data-id="14"] .blanks{display:flex;flex-wrap:wrap;gap:6px}
+.scr[data-id="14"] .b{height:40px;min-width:56px;padding:0 14px;border-radius:12px;background:#eff4f9;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#4d5770;letter-spacing:-.4px;transition:background .2s,transform .2s;cursor:pointer}
+.scr[data-id="14"] .b.f{background:#edf3ff;color:#2f6bff}
+.scr[data-id="14"] .b.cur{background:#fff;box-shadow:inset 0 0 0 1.5px #3070f5}
+.scr[data-id="14"] .b.bad{background:#ffe8e8;color:#e0413a}
+.scr[data-id="14"] .blanks.shake{animation:s14sh .4s}
+@keyframes s14sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.scr[data-id="14"] .en{margin:0;font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.44px}
+.scr[data-id="14"] .ko{margin:0;font-size:15px;line-height:1.5;letter-spacing:-.45px;color:#4d5770}
+.scr[data-id="14"] .foot{display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:1.45;color:#4d5770;letter-spacing:-.26px}
+.scr[data-id="14"] .tray{width:100%;height:100px;display:none;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center}
+.scr[data-id="14"] .tray button{height:40px;padding:0 18px;border-radius:999px;background:#edf3ff;color:#2f6bff;font-weight:700;font-size:16px;transition:transform .15s,opacity .2s,background .2s}
+.scr[data-id="14"] .tray button:hover{background:#dfe9ff}
+.scr[data-id="14"] .tray button:active{transform:scale(.93)}
+.scr[data-id="14"] .tray button.used{opacity:.25;pointer-events:none}
+.scr[data-id="14"] .voice.chips .ctl{display:none}
+.scr[data-id="14"] .voice.chips .tray{display:flex}
+</style>
+<section class="scr lx" data-id="14" data-label="14 샘플 체험 센텐스빌딩">
+  <div class="sb"><p>9:41</p><div class="ds"><div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></div><img src="assets/app/14-wifi.svg" width="17" height="12" alt="" /><div class="bat"><b><i></i></b><u></u></div></div></div>
+  <div class="hd"><button class="ib" data-back aria-label="뒤로"><img src="assets/app/14-back.svg" alt="" /></button><p>합의 시작하기</p></div>
+  <div class="bdy">
+    <div class="prg"><div class="lbl"><b>STEP 4/4</b><span>센텐스 빌딩</span></div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <p class="ttl" style="white-space:nowrap">빈칸을 채워 문장을 완성해 보세요</p>
+    <div class="card">
+      <div class="top"><div class="chip g">가/A</div><button class="bmk" id="s14bm" aria-label="북마크"><img src="assets/app/14-bm.svg" alt="" /></button></div>
+      <div class="blanks" id="s14bl"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+      <p class="en">the customs declaration form?</p>
+      <p class="ko">통관 신고서를 보내주시겠어요?</p>
+      <div class="foot"><span>1 / 5</span><div class="chip skip" data-go="15">넘어가기</div></div>
+    </div>
+  </div>
+  <div class="voice" id="s14v"><p class="hint" id="s14hint">정답을 입력해 보세요</p>
+    <div class="ctl"><button class="sm" data-act="hint" aria-label="힌트"><img src="assets/app/14-bulb.svg" alt="" /></button>
+      <div class="halo"><button data-act="kbd" aria-label="타이핑"><img src="assets/app/14-kbd.svg" style="width:33.6px;height:33.6px" alt="" /></button></div>
+      <button class="sm" data-act="mic" aria-label="음성"><img src="assets/app/14-mic-s.svg" alt="" /></button></div>
+    <div class="tray" id="s14tray"></div></div>
+  <div class="bot"><div class="nx dis" id="s14ok">정답 확인</div></div>
+  <div class="toast"></div>
+</section>
+<script>
+var sc=document.querySelector('.scr[data-id="14"]'),$=function(s){return sc.querySelector(s)};
+var ans=['Could','you','send','over'],words=['send','Could','over','you'],filled=[],toast=$('.toast'),tt;
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2000)}
+var bl=$('#s14bl'),tray=$('#s14tray'),ok=$('#s14ok');
+function draw(){[].forEach.call(bl.children,function(b,k){b.textContent=filled[k]?filled[k].w:'';b.className='b'+(filled[k]?' f':(k===filled.length?' cur':''))});
+  [].forEach.call(tray.children,function(t){t.classList.toggle('used',filled.some(function(f){return f.t===t}))});
+  var full=filled.length===4;ok.className='nx '+(full?'ready':'dis');$('#s14hint').textContent=full?'정답 확인을 눌러 주세요':'정답을 입력해 보세요'}
+function reset(){filled=[];tray.innerHTML='';words.forEach(function(w){var b=document.createElement('button');b.textContent=w;b.onclick=function(){if(filled.length<4){filled.push({w:w,t:b});draw()}};tray.appendChild(b)});
+  $('#s14v').classList.remove('chips');draw()}
+[].forEach.call(bl.children,function(b,k){b.onclick=function(){if(filled[k]){filled.splice(k);draw()}}});
+$('[data-act="kbd"]').onclick=function(){$('#s14v').classList.add('chips');$('#s14hint').textContent='단어를 눌러 순서대로 채워 보세요'};
+$('[data-act="mic"]').onclick=function(){say('이 단계는 타이핑으로 진행돼요')};
+$('[data-act="hint"]').onclick=function(){$('#s14v').classList.add('chips');say('힌트: 첫 단어는 Could 예요')};
+$('#s14bm').onclick=function(){this.classList.toggle('on')};
+ok.onclick=function(){if(filled.length<4)return;var good=filled.every(function(f,k){return f.w===ans[k]});
+  if(good){[].forEach.call(bl.children,function(b){b.className='b f'});say('정답이에요! 👏');window.LangON.after(function(){window.go('15')},700)}
+  else{[].forEach.call(bl.children,function(b){b.className='b bad'});bl.classList.remove('shake');void bl.offsetWidth;bl.classList.add('shake');say('다시 한번 순서를 확인해 보세요');window.LangON.after(function(){filled=[];draw()},900)}};
+document.addEventListener('screenshow',function(e){if(e.detail.id==='14')reset()});
+</script>

@@ -1,0 +1,63 @@
+<style>
+.scr[data-id="08"]{background:#fff}
+.scr[data-id="08"] .glow{position:absolute;left:160px;top:-140px;width:320px;height:320px;pointer-events:none}
+.scr[data-id="08"] .sb{position:absolute;left:0;top:0;width:360px;height:45px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;z-index:3;pointer-events:none}
+.scr[data-id="08"] .sb .t{font-weight:600;font-size:17px;letter-spacing:-.34px;color:#111827}
+.scr[data-id="08"] .dv{display:flex;gap:7px;align-items:center}
+.scr[data-id="08"] .sg{display:flex;gap:2px;height:12px;width:19px;align-items:flex-end}
+.scr[data-id="08"] .sg b{width:3px;background:#0f172a;border-radius:4px}
+.scr[data-id="08"] .sg b:nth-child(1){height:4px}.scr[data-id="08"] .sg b:nth-child(2){height:6px}.scr[data-id="08"] .sg b:nth-child(3){height:8px}.scr[data-id="08"] .sg b:nth-child(4){height:11px}
+.scr[data-id="08"] .bt{position:relative;width:27px;height:13px}
+.scr[data-id="08"] .bt u{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid #0f172a;border-radius:4px;padding:2px;box-sizing:border-box;background:linear-gradient(#0f172a,#0f172a) content-box no-repeat}
+.scr[data-id="08"] .bt s{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:#0f172a;opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="08"] .scroll{padding:45px 24px 130px}
+.scr[data-id="08"] .prog{padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.scr[data-id="08"] .lab{display:flex;gap:6px;align-items:center;font-size:13px}
+.scr[data-id="08"] .lab b{font-family:Outfit,sans-serif;font-weight:700;color:#3070f5;letter-spacing:.52px}
+.scr[data-id="08"] .lab span{font-weight:600;color:#5b6b7f;letter-spacing:-.13px}
+.scr[data-id="08"] .bars{display:flex;gap:6px}
+.scr[data-id="08"] .bars i{flex:1;height:4px;border-radius:2px 2px 2px 5px;background:#e3eaf2}
+.scr[data-id="08"] .bars i.on{background:#3070f5}
+.scr[data-id="08"] .hd{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.scr[data-id="08"] .hd img{width:80px;height:80px;object-fit:contain}
+.scr[data-id="08"] .hd h2{margin:0;font-weight:700;font-size:26px;line-height:1.4;letter-spacing:-.52px;color:#0e1a2b}
+.scr[data-id="08"] .hd p{margin:0;font-weight:500;font-size:14px;letter-spacing:-.14px;color:#5b6b7f}
+.scr[data-id="08"] .ans{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.scr[data-id="08"] .a{display:flex;align-items:center;gap:12px;padding:15px 17px 15px 19px;border-radius:24px 24px 6px 24px;background:#eff4f9;border:1px solid transparent;cursor:pointer;text-align:left;width:100%;transition:transform .12s,box-shadow .2s,background .2s}
+.scr[data-id="08"] .a:active{transform:scale(.98)}
+.scr[data-id="08"] .a:hover{background:#e6eef7}
+.scr[data-id="08"] .a .tx{flex:1;display:flex;flex-direction:column;gap:4px}
+.scr[data-id="08"] .a .tx b{font-weight:600;font-size:16px;letter-spacing:-.16px;color:#0e1a2b}
+.scr[data-id="08"] .a .tx em{font-style:normal;font-family:Outfit,sans-serif;font-weight:500;font-size:13px;color:#5b6b7f}
+.scr[data-id="08"] .a .ck{width:24px;height:24px;border-radius:12px;background:#fff;border:1.5px solid #e3eaf2;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none}
+.scr[data-id="08"] .a .ck img{display:none;width:14.4px;height:14px}
+.scr[data-id="08"] .a.sel{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2f6bff 0%,#2e9ef2 50%,#3ee6c1 100%) border-box}
+.scr[data-id="08"] .a.sel .ck{background:#3070f5;border-color:#3070f5}
+.scr[data-id="08"] .a.sel .ck img{display:block}
+.scr[data-id="08"] .ft{position:absolute;left:0;right:0;bottom:0;padding:12px 24px 34px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28%);z-index:3}
+.scr[data-id="08"] .cta{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:999px;background:#1c2665;color:#fff;font-weight:700;font-size:16px;letter-spacing:-.32px;filter:drop-shadow(0 10px 11px rgba(63,63,63,.2));transition:transform .12s,opacity .2s}
+.scr[data-id="08"] .cta:active{transform:scale(.98)}
+.scr[data-id="08"] .cta[disabled]{opacity:.35;pointer-events:none}
+</style>
+<section class="scr" data-id="08" data-label="08 온보딩 Q4" data-mode="single" data-max="1">
+  <img class="glow" src="assets/app/05-glow-mint.svg" alt="">
+  <div class="sb"><span class="t">9:41</span><span class="dv"><i class="sg"><b></b><b></b><b></b><b></b></i><img src="assets/app/05-wifi.svg" width="17" height="12" alt=""><i class="bt"><u></u><s></s></i></span></div>
+  <div class="scroll">
+    <div class="prog"><div class="lab"><b>Q4/4</b><span>맞춤 코스 진단</span></div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="hd"><img src="assets/app/08-icon-headset.png" alt=""><h2>원하는 대화 톤을<br>골라 주세요</h2><p class="sub">가장 편하게 쓰고 싶은 톤 하나를 선택해 주세요.</p></div>
+    <div class="ans"><button class="a sel" type="button"><span class="tx"><b>정중하고 전문적인</b><em>“Could you kindly share the file?”</em></span><span class="ck"><img src="assets/app/05-icon-check.svg" alt=""></span></button><button class="a" type="button"><span class="tx"><b>유연하고 협력적인</b><em>“Shall we go over it together?”</em></span><span class="ck"><img src="assets/app/05-icon-check.svg" alt=""></span></button><button class="a" type="button"><span class="tx"><b>친근하고 활기찬</b><em>“Hey, can you send it over?”</em></span><span class="ck"><img src="assets/app/05-icon-check.svg" alt=""></span></button></div>
+  </div>
+  <div class="ft"><button class="cta" type="button" data-go="09">맞춤 코스 추천받기</button></div>
+</section>
+<script>
+var sc=document.querySelector('.scr[data-id="08"]'),mode=sc.dataset.mode,max=+sc.dataset.max;
+var btns=[].slice.call(sc.querySelectorAll('.a')),cta=sc.querySelector('.cta'),sub=sc.querySelector('.sub');
+function upd(){var c=sc.querySelectorAll('.a.sel').length;cta.disabled=c===0;
+  if(mode==='multi'&&sub)sub.textContent=(max===2?'최대 2개 선택 · ':'총 3개 선택 · ')+c+'/'+max;}
+btns.forEach(function(b){b.addEventListener('click',function(){
+  if(mode==='single'){btns.forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');}
+  else{if(b.classList.contains('sel'))b.classList.remove('sel');
+    else{var s=sc.querySelectorAll('.a.sel');if(s.length>=max)s[0].classList.remove('sel');b.classList.add('sel');}}
+  upd();});});
+upd();
+</script>

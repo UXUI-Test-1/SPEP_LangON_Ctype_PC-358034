@@ -39,6 +39,9 @@
   /* 다크 면 : 전체 화면 → 1440x505 밴드 → 좌우로 좁아지는 창. 위치·크기는 JS(applyHero)가 캔버스 단위로 지정 */
   .hero-bg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(180deg,#0b0f1e 0%,#14214d 100%)}
   .hb-in{position:absolute;left:0;top:0;width:1920px;height:1080px}
+  .hb-flat{position:absolute;inset:0;background:#0b0f1e;pointer-events:none}   /* 인트로 : 처음엔 평평한 다크 면 */
+  .lock2 .wm-off{z-index:2}
+  .lock2 .tg-knob{position:absolute;z-index:3;left:204.34px;top:25px;width:25px;height:25px;border-radius:50%;background:#fff;pointer-events:none}   /* 토글의 흰 동그란 버튼 : 왼쪽 → 오른쪽 이동 */
   .hb-card{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#122a9e 0%,#0d0a2b 100%)}   /* 창이 카드로 바뀔 때 카드 색으로 덮임 */
   .glow-a{left:1033.37px;top:-775.95px;width:2024.203px;height:2024.203px}
   .glow-a .in{position:absolute;inset:-29.64%}
@@ -231,8 +234,10 @@
   .hint-card .blank{
     height:64.615px;display:flex;align-items:center;justify-content:center;background:#fff;
     border:2.019px solid #3070f5;border-radius:16.154px;
-    font-weight:700;font-size:26.923px;line-height:1.5;letter-spacing:-.538px;color:#4d5770;
+    font-weight:700;font-size:24px;line-height:1.5;letter-spacing:-.48px;color:#4d5770;padding:0 18.846px;
   }
+  .hint-card .blank .bt{white-space:pre}
+  .hint-card .blank .bcar{width:2px;height:30px;margin-left:2px;background:#2f6bff;border-radius:1px;opacity:0}
   .hint-card .ko{margin:0;font-weight:400;font-size:20.192px;line-height:1.5;letter-spacing:-.606px;color:#4d5770}
   .dash{position:absolute}
   .dash .in{position:absolute}
@@ -646,8 +651,8 @@
   .cl-h{width:1046px;font-weight:700;font-size:68px;line-height:1.3}
   .cl-s{font-size:20px;line-height:1.4;white-space:nowrap}
   .cl-cta{padding:18px 44px;border-radius:999px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35);font-weight:800;font-size:20px;line-height:1.4;color:#1c2238;white-space:nowrap}
-  .cl-si{display:flex;align-items:center;width:900px;height:112px;padding:0 48px;border-radius:56px;background:rgba(255,255,255,.07);box-shadow:0 16px 40px rgba(0,0,0,.35);overflow:hidden}
-  .cl-si p{font-weight:500;font-size:38px;line-height:1.4;letter-spacing:-.38px;color:#fff;white-space:pre}
+  .cl-si{display:flex;align-items:center;min-width:900px;width:max-content;height:112px;padding:0 48px;border-radius:56px;background:rgba(255,255,255,.07);box-shadow:0 16px 40px rgba(0,0,0,.35)}   /* 문장이 길어져도 잘리지 않게 폭이 늘어남 */
+  .cl-si p{flex:none;font-weight:500;font-size:38px;line-height:1.4;letter-spacing:-.38px;color:#fff;white-space:pre}
   .cl-si .dim{color:rgba(255,255,255,.28)}
   .cl-si{position:relative;isolation:isolate;--sy:16px;--sb:20px}
   .cl-si::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(0,0,0,.35);transform:translateY(var(--sy));filter:blur(var(--sb));pointer-events:none}   /* Figma 그림자가 반투명 채움 아래로 비치는 것 재현 */
@@ -702,6 +707,7 @@
   <div class="layer hero" id="hero">
     <div class="canvas">
       <div class="hero-bg">
+        <div class="hb-flat"></div>
         <div class="hb-in">
           <div class="abs glow-a"><div class="in"><img src="assets/langon/ellipse-a.svg" alt="" /></div></div>
           <div class="abs glow-b"><div class="in"><img src="assets/langon/ellipse-b.svg" alt="" /></div></div>
@@ -725,6 +731,8 @@
       </div></div>
           <img class="wm-w" src="assets/langon/lockup-white.svg" alt="LangON" />
           <img class="wm-d" src="assets/langon/lockup-dark.svg" alt="" />
+          <img class="wm-off" src="assets/langon/lockup-off.svg" alt="" />
+          <i class="tg-knob"></i>
         </div>
         <div class="txt">
           <h1>알고 있는 영어를, 쓸 수 있는 영어로.</h1>
@@ -777,7 +785,7 @@
             <div class="wrap" style="left:12px;top:145px;width:431.054px;height:249.554px">
               <div class="hint-card">
                 <p class="q">Could you send over</p>
-                <div class="blank">|</div>
+                <div class="blank"><span class="bt">the customs declaration form</span><span class="bcar"></span></div>
                 <p class="ko">[서류]를 보내주시겠어요?</p>
               </div>
             </div>
@@ -1198,7 +1206,7 @@
     <div class="cl-main">
       <div class="cl-tt"><p class="cl-h rv" data-start="top 80%">생각에 머물던 영어를 실제 대화로</p><p class="cl-s">SPEP LangON과 함께 시작해 보세요</p></div>
       <div class="cl-cta">시작하기</div>
-      <div class="cl-si"><p class="cl-typed">Why don’t we</p><span class="caret"></span><p class="dim">  try a different approach?</p></div>
+      <div class="cl-si"><p class="cl-typed">Why don’t we try a different approach?</p><span class="caret"></span></div>
     </div>
     <div class="cl-foot">
       <div class="cl-brand">
@@ -1340,12 +1348,29 @@
 
       .to({}, { duration: 0.05 }, 4.25);   // 멈춤 구간 없이 바로 이어짐
 
-    /* 히어로 제목 : 처음엔 비어 있다가 글자가 아래서 올라오며 등장 */
+    /* 히어로 인트로 : 다크 화면 가운데 로고(토글 꺼짐) → 토글이 켜짐 → 로고가 제자리로, 배경 요소 페이드인 + 타이틀 등장 + 카드 3개가 아래서 위로 */
     {
       const h1 = SplitText.create('.hero-copy h1', { type: 'lines,chars', mask: 'lines' });
-      gsap.from(h1.chars, { yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out', delay: 0.2 });
-      gsap.from('.hero-copy .txt p', { opacity: 0, y: 24, duration: 0.8, ease: 'power3.out', delay: 0.7 });
+      const cards = ['.tile-rot.a', '.tile.wide', '.tile-rot.b'];
+      const bgEls = ['.hero .glow-a', '.hero .glow-b', '.hero .sym-big'];   // 마무리 영역의 큰 로고(.fn)는 건드리지 않도록 히어로 안으로 한정
+      const sym = { glowA: 1, glowB: 1, sym: 0.1 };
+      gsap.set('.lock2', { y: 343 });
+      gsap.set(bgEls, { opacity: 0 });
+      gsap.set(cards, { yPercent: 420 });
       gsap.set('.hero-copy h1, .hero-copy .txt p', { visibility: 'visible' });
+      gsap.set(h1.chars, { yPercent: 115 });
+      gsap.set('.hero-copy .txt p', { opacity: 0, y: 24 });
+      gsap.timeline({ delay: 0.3 })
+        .to('.lock2 .tg-knob', { x: 23.43, scale: 1.074, duration: 0.7, ease: 'power2.inOut' }, 0.7)           // 흰 버튼이 왼쪽 → 오른쪽으로 이동
+        .to('.lock2 .wm-off', { opacity: 0, duration: 0.55, ease: 'power1.inOut' }, 1.0)                       // 토글 색은 페이드로 전환
+        .set('.lock2 .tg-knob', { opacity: 0 }, 1.45)                                                          // 도착하면 아래 로고의 버튼과 겹쳐짐
+        .to('.hb-flat', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, 1.5)                             // 평평한 다크 → 그라데이션 배경
+        .to('.lock2', { y: 0, duration: 1.15, ease: 'power3.inOut' }, 1.5)                                     // 로고가 제자리로
+        .to('.hero .glow-a, .hero .glow-b', { opacity: 1, duration: 1.2, ease: 'power2.out' }, 1.6)                       // 배경 요소 페이드인
+        .to('.hero .sym-big', { opacity: 0.1, duration: 1.2, ease: 'power2.out' }, 1.6)
+        .to(h1.chars, { yPercent: 0, duration: 0.9, stagger: 0.03, ease: 'power3.out' }, 2.4)                // 타이틀 : 기존 모션 그대로
+        .to('.hero-copy .txt p', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 2.9)
+        .to(cards, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out' }, 1.9);      // 카드 3개가 아래에서 위로
     }
 
     /* ===== SERVICE : 카드가 하나씩 쌓임 (하단이 뷰포트 하단에 닿으면 pin) ===== */
@@ -1362,7 +1387,14 @@
     /* 카드 안 그래픽 : 카드가 나타나기 전에는 없다가, 카드가 등장하는 순간 순서대로 등장. 한 번 나온 뒤에는 그대로 유지(되감아도 사라지지 않음) */
     // 1번 : 힌트 카드 → 파란 글자 → 선 → 선 → 파란 글자
     const wipe0 = 'inset(0% 0% 100% 0%)', wipe1 = 'inset(0% 0% 0% 0%)';
+    // 빈칸 타이핑 : 빈 칸 → "the customs declaration form" 이 한 글자씩 (다른 요소 등장과 동시에 시작)
+    const bt = SplitText.create('.hint-card .bt', { type: 'chars' });
+    gsap.set(bt.chars, { opacity: 0 });
+    const bn = { n: 0 };
     const g1 = gsap.timeline({ paused: true })
+      .set('.hint-card .bcar', { opacity: 1 }, 0.35)
+      .to(bn, { n: bt.chars.length, duration: 1.2, ease: 'none', onUpdate: () => { const k = Math.round(bn.n); bt.chars.forEach((c, i) => { c.style.opacity = i < k ? 1 : 0; }); } }, 0.35)
+      .to('.hint-card .bcar', { opacity: 0, duration: 0.3 }, 1.7)
       .fromTo('.pill-a', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, 0.35)
       .fromTo('.dash-a', { clipPath: wipe0 }, { clipPath: wipe1, duration: 0.22, ease: 'power2.out' }, 0.57)
       .fromTo('.dash-b', { clipPath: wipe0 }, { clipPath: wipe1, duration: 0.22, ease: 'power2.out' }, 0.75)
@@ -1408,7 +1440,7 @@
 
     /* ===== 비교 : OFF → ON, 왼쪽에서 오른쪽으로 스캔 (카드가 화면 정중앙에 오면 pin) ===== */
     const cmpTitle = SplitText.create('.cmp-title', { type: 'lines,chars', mask: 'lines' });
-    gsap.timeline({ scrollTrigger: { trigger: '.cmp-title', start: 'top 78%', toggleActions: 'play none none none' } })
+    gsap.timeline({ scrollTrigger: { trigger: '.cmp-title', start: 'top 90%', toggleActions: 'play none none none' } })
       .from(cmpTitle.chars, { yPercent: 115, duration: 0.9, stagger: 0.03, ease: 'power3.out' })
       .from('.cmp-sub', { opacity: 0, y: 24, duration: 0.8, ease: 'power3.out' }, 0.5);
 
@@ -1510,7 +1542,9 @@
       trigger: '.st-title', start: 'top top', end: () => '+=' + (document.querySelector('.st-cards').offsetHeight + document.querySelector('.st-gap').offsetHeight),
       pin: true, pinSpacing: false, anticipatePin: 1, refreshPriority: 4
     });
-    /* 타이틀은 사라지지 않고, 아래 카드가 그 위로 덮고 지나감 */
+    /* 하단 카드가 올라오기 시작하면 타이틀은 점점 사라져, 카드 사이로 비쳐 보이지 않음 */
+    gsap.fromTo('.st-hd', { opacity: 1 }, { opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: '.st-cards', start: 'top 85%', end: 'top 55%', scrub: true } });
 
     /* ===== 단계(Steps) : 카드가 보이면 재생 ===== */
     // 공통 : 왼쪽 하단 라인이 왼쪽→오른쪽으로 그려지고, 이어서 텍스트 등장
@@ -1545,9 +1579,9 @@
 
     /* Approach 카드 : 아래에서 위로 등장 */
     gsap.utils.toArray('.ap-card').forEach((card) => {      // 카드마다, 그 카드가 화면에 보일 즈음 등장
-      const host = card.closest('.ap-w') || document.querySelector('.ap-cards');
+      // 비즈니스·시험 카드는 키 큰 래퍼 맨 아래에 붙어 있어, 래퍼가 아니라 카드 자체를 기준으로 (카드가 화면에 보일 때 시작)
       gsap.from(card, { y: 140, opacity: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: host, start: 'top 82%', once: true } });
+        scrollTrigger: { trigger: card, start: 'top 98%', once: true } });
     });
 
     /* 나머지 영역의 보조 제목·설명도 처음엔 없다가, 화면에 들어올 때 한 번 등장 */

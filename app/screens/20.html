@@ -1,0 +1,109 @@
+<style>
+.scr[data-id="20"] .sb{position:absolute;left:0;top:0;width:360px;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;z-index:5;color:var(--sbc,#111827)}
+.scr[data-id="20"] .sb .t{font-weight:600;font-size:17px;letter-spacing:-.34px;line-height:1.5}
+.scr[data-id="20"] .sb .dv{display:flex;gap:7px;align-items:center}
+.scr[data-id="20"] .sb .sig{display:flex;gap:2px;align-items:flex-end;width:19px;height:12px}
+.scr[data-id="20"] .sb .sig b{width:3px;border-radius:4px;background:var(--sbk,#0f172a)}
+.scr[data-id="20"] .sb .bat{position:relative;width:27px;height:13px;display:block}
+.scr[data-id="20"] .sb .bat b{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid var(--sbk,#0f172a);border-radius:4px;padding:2px}
+.scr[data-id="20"] .sb .bat b::after{content:"";display:block;width:19px;height:7px;border-radius:2px;background:var(--sbk,#0f172a)}
+.scr[data-id="20"] .sb .bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:var(--sbk,#0f172a);opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="20"] .glass{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 9px rgba(20,46,102,.06);border-radius:999px}
+.scr[data-id="20"] button,S .press{transition:transform .12s,filter .15s,box-shadow .15s}
+.scr[data-id="20"] .press:active,S button:active{transform:scale(.97)}
+.scr[data-id="20"] .press:hover{filter:brightness(1.06)}
+
+.scr[data-id="20"] {--sbc:#0e1a2b}
+.scr[data-id="20"] .scroll{inset:0;background:#fff}
+.scr[data-id="20"] .page{position:relative;min-height:100%;padding-bottom:112px;background:linear-gradient(180deg,#e2ecff 0%,#f1f5ff 42%,#fff 70%,#fff 100%) top/100% 780px no-repeat,#fff}
+.scr[data-id="20"] .hero{position:relative;padding:50px 0 44px;margin-bottom:-28px}
+.scr[data-id="20"] .glow{position:absolute;left:160px;top:-120px;width:300px;height:300px;pointer-events:none}
+.scr[data-id="20"] .gr{height:52px;display:flex;align-items:center;gap:10px;padding:0 24px;position:relative}
+.scr[data-id="20"] .gr h1{flex:1;margin:0;font-weight:700;font-size:28px;line-height:1.4;letter-spacing:-.56px;color:#0e1a2b;white-space:nowrap}
+.scr[data-id="20"] .gr h1 em{font-style:normal;font-family:Outfit,sans-serif}
+.scr[data-id="20"] .pt{background:#fff;box-shadow:0 4px 6px rgba(47,107,255,.12);border-radius:999px;padding:5px 10px;display:flex;gap:4px;align-items:center;font-weight:600;font-size:14px;line-height:1.6;letter-spacing:-.28px;color:#0e1a2b}
+.scr[data-id="20"] .pt img{width:16px;height:16px}
+.scr[data-id="20"] .bell{width:22px;height:22px;cursor:pointer}
+.scr[data-id="20"] .tabs{display:flex;gap:8px;padding:4px 24px 0;position:relative}
+.scr[data-id="20"] .tabs button{padding:8px 16px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;line-height:1.6;letter-spacing:-.28px;color:#5b6b7f;transition:background .2s,color .2s}
+.scr[data-id="20"] .tabs button.on{background:#3070f5;color:#fff}
+.scr[data-id="20"] .sheet{position:relative;background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:32px 32px 0 0;box-shadow:0 -8px 16px rgba(47,107,255,.08);padding:24px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.scr[data-id="20"] .banner{height:156px;border-radius:20px;overflow:hidden;position:relative;flex:none;background:linear-gradient(153.29deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%);cursor:pointer}
+.scr[data-id="20"] .banner .g2{position:absolute;left:160px;top:-80px;width:200px;height:200px}
+.scr[data-id="20"] .banner .mt{position:absolute;left:190px;top:10px;width:112px;height:112px;object-fit:contain}
+.scr[data-id="20"] .banner .tag{position:absolute;left:16px;top:16px;background:#d8f06a;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px;line-height:1.6;letter-spacing:-.24px;color:#2f6bff}
+.scr[data-id="20"] .banner h3{position:absolute;left:18px;top:48px;margin:0;font-weight:700;font-size:20px;line-height:1.35;letter-spacing:-.4px;color:#fff}
+.scr[data-id="20"] .banner .pg{position:absolute;left:18px;top:116px;width:274px;display:flex;gap:10px;align-items:center;color:#fff;font-weight:600;font-size:14px;line-height:1.6;letter-spacing:-.28px}
+.scr[data-id="20"] .banner .pg i{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.3);display:flex}
+.scr[data-id="20"] .banner .pg i b{width:84px;height:6px;border-radius:999px;background:#d8f06a}
+.scr[data-id="20"] .units{display:flex;flex-direction:column;gap:12px}
+.scr[data-id="20"] .unit{background:none;border-radius:20px}
+.scr[data-id="20"] .unit .uh{display:flex;gap:10px;align-items:center;padding:14px 0;cursor:pointer;border-radius:20px}
+.scr[data-id="20"] .unit .uh span{flex:1;font-weight:700;font-size:16px;line-height:1.3;color:#9baac4;transition:color .2s}
+.scr[data-id="20"] .unit .uh em{font-style:normal;color:#9baac4}
+.scr[data-id="20"] .unit .uh img{width:20px;height:20px;transition:transform .25s}
+.scr[data-id="20"] .unit.open{border-radius:22px}
+.scr[data-id="20"] .unit:last-child:not(.open) .uh{padding:0}
+.scr[data-id="20"] .unit.open .uh{padding:18px 0 6px}
+.scr[data-id="20"] .unit.open .uh span{color:#15233d}
+.scr[data-id="20"] .unit.open .uh em{color:#6f82a6}
+.scr[data-id="20"] .unit.open .uh img{transform:rotate(180deg)}
+.scr[data-id="20"] .ub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.scr[data-id="20"] .unit.open .ub{grid-template-rows:1fr}
+.scr[data-id="20"] .ub>div{overflow:hidden;min-height:0}
+.scr[data-id="20"] .lessons{position:relative;display:flex;flex-direction:column;gap:8px;padding:6px 0 0}
+.scr[data-id="20"] .lessons::before{content:"";position:absolute;left:13px;top:30px;bottom:30px;width:0;border-left:2px dotted #7ea1ff}
+.scr[data-id="20"] .ls{display:flex;gap:10px;align-items:flex-start;cursor:pointer;position:relative}
+.scr[data-id="20"] .ls .nd{width:28px;flex:none;display:flex;justify-content:center;padding-top:14px;position:relative}
+.scr[data-id="20"] .ls .nd img{width:24px;height:24px;display:block}
+.scr[data-id="20"] .ls .cd{flex:1;min-width:0;padding:12px 0;border-radius:18px;transition:background .2s}
+.scr[data-id="20"] .ls .cd p{margin:0;font-weight:600;font-size:15px;line-height:1.3;color:#15233d}
+.scr[data-id="20"] .ls .q{display:none;margin:0;padding:0 8px 4px;font-size:13px;line-height:1.4;color:#6f82a6}
+.scr[data-id="20"] .ls:hover .cd p{color:#2f6bff}
+.scr[data-id="20"] .ls.cur .nd{padding-top:12px}
+.scr[data-id="20"] .ls.cur .nd img{width:28px;height:28px}
+.scr[data-id="20"] .ls.cur .cd{padding:0}
+.scr[data-id="20"] .ls.cur .cd p{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2f6bff 0%,#3b86f7 55%,#3ee6c1 100%) border-box;border-radius:18px;padding:14px 16px;font-weight:700;font-size:17px;color:#000}
+.scr[data-id="20"] .ls.cur .q{display:block;margin-top:10px}
+.scr[data-id="20"] .ls .nd .n-standby,S .ls .nd .n-lit,S .ls .nd .n-cur{display:none}
+.scr[data-id="20"] .ls[data-st="standby"] .n-standby,S .ls[data-st="lit"] .n-lit,S .ls[data-st="cur"] .n-cur{display:block}
+.scr[data-id="20"] .act{margin:12px 0 18px;height:44px;border-radius:28px;background:#1c2665;box-shadow:0 8px 10px rgba(37,99,235,.28);display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;line-height:1.2;cursor:pointer}
+.scr[data-id="20"] .act img{width:13px;height:15px}
+.scr[data-id="20"] .act:hover{filter:brightness(1.1)}
+.scr[data-id="20"] .ban2{height:80px;border:1px dashed #d5dce6;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;letter-spacing:-.26px;color:#6e7891;flex:none;margin-top:0}
+.scr[data-id="20"] .nav{position:absolute;left:0;bottom:14px;width:360px;padding:0 16px;z-index:6}
+.scr[data-id="20"] .nav>div{background:rgba(255,255,255,.95);box-shadow:0 -8px 14px rgba(37,99,235,.14);border-radius:24px;padding:10px;display:flex;justify-content:space-between;backdrop-filter:blur(8px)}
+.scr[data-id="20"] .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px 6px;border-radius:18px;color:#6f82a6;font-weight:500;font-size:11.5px;line-height:1.2;transition:background .2s,color .2s}
+.scr[data-id="20"] .nav button.on{background:#e6edf8;color:#2563eb;font-weight:600}
+.scr[data-id="20"] .nav button i{width:24px;height:24px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;display:block}
+.scr[data-id="20"] .toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,10px);background:#1c2665;color:#fff;font-size:13px;font-weight:500;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:7;white-space:nowrap}
+.scr[data-id="20"] .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="scr" data-id="20" data-label="20 LEARN 메인 홈">
+<div class="scroll"><div class="page">
+  <div class="hero"><img class="glow" src="assets/app/v2-20-glow.svg" alt="">
+    <div class="gr"><h1><em>hello,</em> 지현님</h1><div class="pt"><img src="assets/app/v2-20-star.svg" alt="">0</div><img class="bell" src="assets/app/20-bell.svg" alt="알림" id="s20bell"></div>
+    <div class="tabs" id="s20tabs"><button class="on">코스</button><button>릴레이</button></div>
+  </div>
+  <div class="sheet">
+    <div class="banner press"><img class="g2" src="assets/app/v2-20-glow2.svg" alt=""><img class="mt" src="assets/app/20-matte.png" alt=""><span class="tag">비즈니스</span><h3>사회생활 센스를<br>키워주는 표현</h3><div class="pg"><i><b></b></i>30%</div></div>
+    <div class="units"><div class="unit"><div class="uh"><span><em>UNIT 03.</em> 잠깐 시간 되세요?</span><img src="assets/app/20-down.svg" alt=""></div><div class="ub"><div><div class="lessons"><div class="ls cur" data-st="cur"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>일정 확인하기</p><p class="q">“언제 시간 되세요?”</p></div></div><div class="ls" data-st="standby"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>시간 제안하기</p><p class="q">“3시 괜찮으세요?”</p></div></div><div class="ls" data-st="standby"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>일정 조율하기</p></div></div></div></div></div></div><div class="unit open"><div class="uh"><span><em>UNIT 04.</em> 이것 좀 봐주실 수 있나요?</span><img src="assets/app/20-down.svg" alt=""></div><div class="ub"><div><div class="lessons"><div class="ls" data-st="lit"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>검토 요청하기</p></div></div><div class="ls" data-st="lit"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>의견 요청하기</p></div></div><div class="ls cur" data-st="cur"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>피드백 수용하기</p><p class="q">“이해했어요, 반영하겠습니다.”</p></div></div><div class="ls" data-st="standby"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>Role playing</p></div></div></div><div class="act press" data-go="11"><img src="assets/app/20-play.svg" alt="">이어서 학습</div></div></div></div><div class="unit"><div class="uh"><span><em>UNIT 05.</em> 의견이 다를 때</span><img src="assets/app/20-down.svg" alt=""></div><div class="ub"><div><div class="lessons"><div class="ls cur" data-st="cur"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>의견 차이 표현하기</p><p class="q">“저는 조금 다르게 생각해요.”</p></div></div><div class="ls" data-st="standby"><div class="nd"><img class="n-standby" src="assets/app/v2-20-standby.svg" alt=""><img class="n-lit" src="assets/app/v2-20-lit.svg" alt=""><img class="n-cur" src="assets/app/v2-20-current.svg" alt=""></div><div class="cd"><p>정중하게 반대하기</p></div></div></div></div></div></div></div>
+    <div class="ban2">배너 영역</div>
+  </div>
+</div></div>
+<div class="sb"><span class="t">9:41</span><div class="dv"><i class="sig"><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:11px"></b></i><img src="assets/app/20-wifi.svg" width="17" height="12" alt=""><span class="bat"><b></b><u></u></span></div></div>
+<div class="nav"><div id="s20nav"><button class="on" data-t="learn"><i style="--ic:url(assets/app/20-learn.svg)"></i>Learn</button><button class="" data-t="chat"><i style="--ic:url(assets/app/20-chat.svg)"></i>Chat</button><button class="" data-t="bm"><i style="--ic:url(assets/app/20-bookmark.svg)"></i>Bookmark</button><button class="" data-t="my"><i style="--ic:url(assets/app/20-my.svg)"></i>My</button></div></div>
+<div class="toast" id="s20toast"></div>
+</section>
+<script>
+var root=document.querySelector('.scr[data-id="20"]');
+var toast=root.querySelector('#s20toast'),tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600)}
+root.querySelectorAll('.uh').forEach(function(h){h.addEventListener('click',function(){h.parentNode.classList.toggle('open')})});
+root.querySelectorAll('.lessons').forEach(function(L){var rows=[].slice.call(L.querySelectorAll('.ls'));
+  rows.forEach(function(r,i){r.addEventListener('click',function(){rows.forEach(function(x,j){x.classList.toggle('cur',j===i);x.dataset.st=j===i?'cur':(j<i?'lit':'standby')})})})});
+root.querySelectorAll('#s20tabs button').forEach(function(b){b.addEventListener('click',function(){root.querySelectorAll('#s20tabs button').forEach(function(x){x.classList.toggle('on',x===b)});if(b.textContent==='릴레이')say('릴레이는 준비 중이에요')})});
+root.querySelectorAll('#s20nav button').forEach(function(b){b.addEventListener('click',function(){root.querySelectorAll('#s20nav button').forEach(function(x){x.classList.toggle('on',x===b)});if(b.dataset.t!=='learn')say(b.textContent+' 화면은 데모에서 제공되지 않아요');})});
+root.querySelector('#s20bell').addEventListener('click',function(){say('새 알림이 없어요')});
+root.querySelector('.banner').addEventListener('click',function(){root.querySelector('.unit.open')||0});
+</script>

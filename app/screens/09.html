@@ -1,0 +1,62 @@
+<style>
+.scr[data-id="09"] .sb{position:absolute;left:0;top:0;width:360px;height:45px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;z-index:3;pointer-events:none}
+.scr[data-id="09"] .sb .t{font-weight:600;font-size:17px;letter-spacing:-.34px;color:#111827}
+.scr[data-id="09"] .dv{display:flex;gap:7px;align-items:center}
+.scr[data-id="09"] .sg{display:flex;gap:2px;height:12px;width:19px;align-items:flex-end}
+.scr[data-id="09"] .sg b{width:3px;background:#0f172a;border-radius:4px}
+.scr[data-id="09"] .sg b:nth-child(1){height:4px}.scr[data-id="09"] .sg b:nth-child(2){height:6px}.scr[data-id="09"] .sg b:nth-child(3){height:8px}.scr[data-id="09"] .sg b:nth-child(4){height:11px}
+.scr[data-id="09"] .bt{position:relative;width:27px;height:13px}
+.scr[data-id="09"] .bt u{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid #0f172a;border-radius:4px;padding:2px;box-sizing:border-box;background:linear-gradient(#0f172a,#0f172a) content-box no-repeat}
+.scr[data-id="09"] .bt s{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:#0f172a;opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="09"]{background:#fff;cursor:pointer}
+.scr[data-id="09"] .gm{position:absolute;left:150px;top:-150px;width:340px;height:340px;pointer-events:none}
+.scr[data-id="09"] .ct{position:absolute;left:0;top:85px;width:360px;padding:0 24px}
+.scr[data-id="09"] .ic{width:96px;height:96px;object-fit:contain;display:block;margin-bottom:8px}
+.scr[data-id="09"] h1{margin:0;font-family:Outfit,sans-serif;font-weight:700;font-size:40px;letter-spacing:-.8px;color:#0e1a2b;line-height:normal}
+.scr[data-id="09"] h2{margin:8px 0 0;font-weight:700;font-size:28px;line-height:1.4;letter-spacing:-.56px;color:#0e1a2b}
+.scr[data-id="09"] .mt{margin-top:36px}
+.scr[data-id="09"] .val{display:flex;align-items:baseline;justify-content:space-between}
+.scr[data-id="09"] .val>span{font-weight:600;font-size:15px;letter-spacing:-.15px;color:#5b6b7f}
+.scr[data-id="09"] .pc{font-family:Outfit,sans-serif;font-weight:700;color:#3070f5;display:flex;align-items:baseline;gap:2px}
+.scr[data-id="09"] .pc b{font-size:56px;letter-spacing:-1.12px;font-weight:700}
+.scr[data-id="09"] .pc i{font-style:normal;font-size:24px}
+.scr[data-id="09"] .trk{margin-top:12px;height:20px;border-radius:5px;background:#eff4f9;overflow:hidden}
+.scr[data-id="09"] .fl{height:100%;width:0;border-radius:5px;background:linear-gradient(174.85deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%)}
+.scr[data-id="09"] .cv{margin-top:36px}
+.scr[data-id="09"] .bub{background:#eff4f9;border-radius:24px 24px 24px 6px;padding:16px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.scr[data-id="09"] .bub p{margin:0;font-family:Outfit,sans-serif;font-weight:600;font-size:17px;color:#0e1a2b}
+.scr[data-id="09"] .chips{display:flex;flex-wrap:wrap;gap:6px}
+.scr[data-id="09"] .chips span{background:#fff;border-radius:14px;padding:6px 12px;font-weight:600;font-size:13px;letter-spacing:-.13px;color:#2158dd}
+.scr[data-id="09"] .ty{width:72px;height:36px}
+.scr[data-id="09"] .cv{position:relative;min-height:116px;display:block}
+.scr[data-id="09"] .cv>*{transition:opacity .35s,transform .35s}
+.scr[data-id="09"] .ty{position:absolute;left:0;top:0}
+.scr[data-id="09"] .bub{opacity:0;transform:translateY(8px)}
+.scr[data-id="09"].done .bub{opacity:1;transform:none}
+.scr[data-id="09"].done .ty{opacity:0;transform:translateY(-6px)}
+</style>
+<section class="scr" data-id="09" data-label="09 추천 코스 탐색·워밍업" data-go="10">
+  <img class="gm" src="assets/app/09-glow-mint.svg" alt="">
+  <div class="sb"><span class="t">9:41</span><span class="dv"><i class="sg"><b></b><b></b><b></b><b></b></i><img src="assets/app/05-wifi.svg" width="17" height="12" alt=""><i class="bt"><u></u><s></s></i></span></div>
+  <div class="ct">
+    <img class="ic" src="assets/app/09-icon-puzzle.png" alt="">
+    <h1>Almost there,</h1><h2>추천 코스를<br>준비하고 있어요</h2>
+    <div class="mt"><div class="val"><span>코스 매칭 중</span><div class="pc"><b id="s09n">0</b><i>%</i></div></div><div class="trk"><div class="fl" id="s09f"></div></div></div>
+    <div class="cv"><div class="bub" id="s09b"><p>Got it! Here’s what I heard.</p><div class="chips"><span>비즈니스 영어</span><span>미팅/회의</span><span>발표/보고</span><span>정중한 톤</span></div></div>
+    <img class="ty" id="s09t" src="assets/app/09-bubble-typing.svg" alt=""></div>
+  </div>
+</section>
+<script>
+var sc=document.querySelector('.scr[data-id="09"]'),n=document.getElementById('s09n'),f=document.getElementById('s09f'),raf;
+document.addEventListener('screenshow',function(e){
+  cancelAnimationFrame(raf);
+  if(e.detail.id!=='09')return;
+  sc.classList.remove('done');n.textContent=0;f.style.width='0px';
+  var t0=performance.now(),D=3200;
+  (function step(t){var k=Math.min(1,(t-t0)/D),v=Math.round(75*(1-Math.pow(1-k,2)));
+    n.textContent=v;f.style.width=(v/75*222)+'px';
+    if(k<1)raf=requestAnimationFrame(step);})(t0);
+  LangON.after(function(){sc.classList.add('done')},3300);   // 타이핑 말풍선 → 'Got it!' 말풍선
+  LangON.after(function(){go('10')},5400);
+});
+</script>

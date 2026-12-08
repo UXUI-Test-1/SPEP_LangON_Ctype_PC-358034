@@ -1,0 +1,90 @@
+<style>
+.scr[data-id="19"] .sb{position:absolute;left:0;top:0;width:360px;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;z-index:5;color:var(--sbc,#111827)}
+.scr[data-id="19"] .sb .t{font-weight:600;font-size:17px;letter-spacing:-.34px;line-height:1.5}
+.scr[data-id="19"] .sb .dv{display:flex;gap:7px;align-items:center}
+.scr[data-id="19"] .sb .sig{display:flex;gap:2px;align-items:flex-end;width:19px;height:12px}
+.scr[data-id="19"] .sb .sig b{width:3px;border-radius:4px;background:var(--sbk,#0f172a)}
+.scr[data-id="19"] .sb .bat{position:relative;width:27px;height:13px;display:block}
+.scr[data-id="19"] .sb .bat b{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid var(--sbk,#0f172a);border-radius:4px;padding:2px}
+.scr[data-id="19"] .sb .bat b::after{content:"";display:block;width:19px;height:7px;border-radius:2px;background:var(--sbk,#0f172a)}
+.scr[data-id="19"] .sb .bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:var(--sbk,#0f172a);opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="19"] .glass{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 9px rgba(20,46,102,.06);border-radius:999px}
+.scr[data-id="19"] button,S .press{transition:transform .12s,filter .15s,box-shadow .15s}
+.scr[data-id="19"] .press:active,S button:active{transform:scale(.97)}
+.scr[data-id="19"] .press:hover{filter:brightness(1.06)}
+
+.scr[data-id="19"] {--sbc:#111827}
+.scr[data-id="19"] .bg{position:absolute;left:0;top:0;width:360px;height:812px;background:linear-gradient(180deg,#e2ecff 0%,#f5f8ff 35%,#fff 60%,#fff 100%)}
+.scr[data-id="19"] .glow{position:absolute;left:-52px;top:496px;width:402px;height:402px;pointer-events:none}
+.scr[data-id="19"] .col{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:50px}
+.scr[data-id="19"] .hd{height:44px;display:flex;align-items:center;gap:8px;padding:0 60px 0 16px;flex:none}
+.scr[data-id="19"] .hd .glass{width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.scr[data-id="19"] .hd h2{flex:1;margin:0;text-align:center;font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.36px;color:#0e1a2b}
+.scr[data-id="19"] .body{flex:1;min-height:0;padding:8px 16px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.scr[data-id="19"] .top{display:flex;flex-direction:column;align-items:center;gap:8px}
+.scr[data-id="19"] .chk{width:84px;height:84px;position:relative;overflow:hidden;flex:none}
+.scr[data-id="19"] .chk img{position:absolute;left:-8px;top:-8px;width:100px;height:100px;mix-blend-mode:multiply;object-fit:contain;animation:s19b .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes s19b{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.scr[data-id="19"] .tx{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;white-space:nowrap}
+.scr[data-id="19"] .tx .w{font-family:Outfit,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.52px;color:#3070f5;line-height:normal}
+.scr[data-id="19"] .tx .k{font-weight:700;font-size:22px;line-height:1.4;letter-spacing:-.44px;color:#0e1a2b}
+.scr[data-id="19"] .tx .d{font-size:14px;line-height:1.5;letter-spacing:-.42px;color:#4d5770}
+.scr[data-id="19"] .wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.scr[data-id="19"] .rc{width:100%;background:rgba(255,255,255,.97);border:1px solid #2f6bff;border-radius:28px;box-shadow:0 8px 12px rgba(37,99,235,.14);padding:22px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.scr[data-id="19"] .rc .h{display:flex;gap:6px;align-items:center}
+.scr[data-id="19"] .rc .h b{font-weight:700;font-size:20px;line-height:1.2;color:#0b1633}
+.scr[data-id="19"] .rc .h i{font-style:normal;font-weight:700;font-size:14px;line-height:1.2;color:#fff;padding:4px 10px;border-radius:999px;background:linear-gradient(150.9deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%)}
+.scr[data-id="19"] .rc .rows{width:100%;display:flex;flex-direction:column;gap:16px;line-height:1.3}
+.scr[data-id="19"] .rc .r{display:flex;gap:12px;align-items:center}
+.scr[data-id="19"] .rc .r span{flex:1;font-size:14.5px;color:#5a6a8a}
+.scr[data-id="19"] .rc .r b{font-weight:600;font-size:15px;color:#15233d;text-align:right}
+.scr[data-id="19"] .rc .r b.bl{color:#2563eb}
+.scr[data-id="19"] .rc .fine{margin:0;width:100%;font-size:12px;line-height:1.5;color:#6f82a6}
+.scr[data-id="19"] .ub{background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 6px 8px rgba(37,99,235,.1);border-radius:24px;padding:8px 18px 8px 10px;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;font-size:15px;line-height:1.2;color:#15233d;transition:transform .15s}
+.scr[data-id="19"] .ub:hover{transform:translateY(-1px)}
+.scr[data-id="19"] .ub .ic{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.scr[data-id="19"] .ub .ic .ring{position:absolute;inset:0;width:34px;height:34px}
+.scr[data-id="19"] .ub .ic .lo{position:relative;width:20px;height:20px}
+.scr[data-id="19"] .bot{flex:none;padding:8px 16px 24px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.scr[data-id="19"] .cta{width:100%;height:56px;border-radius:999px;background:#1c2665;box-shadow:0 6px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.32px;color:#fff;cursor:pointer}
+.scr[data-id="19"] .bot p{margin:0;font-size:13px;line-height:1.45;letter-spacing:-.26px;color:#4d5770}
+</style>
+<section class="scr" data-id="19" data-label="19 결제 완료 안내">
+<div class="bg"></div><img class="glow" src="assets/app/19-glow.svg" alt="">
+<div class="sb"><span class="t">9:41</span><div class="dv"><i class="sig"><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:11px"></b></i><img src="assets/app/15-wifi.svg" width="17" height="12" alt=""><span class="bat"><b></b><u></u></span></div></div>
+<div class="col">
+  <div class="hd"><div class="glass press" data-back><img src="assets/app/19-back.svg" width="20" height="20" alt="뒤로"></div><h2>결제 완료</h2></div>
+  <div class="body">
+    <div class="top">
+      <div class="chk"><img src="assets/app/19-badge.png" alt=""></div>
+      <div class="tx"><div class="w">Welcome aboard,</div><div class="k">학습할 준비가 모두 끝났어요.</div><div class="d"><span id="s19per">연간</span> 구독이 시작되었어요.<br>다음 레슨에서 새로운 표현을 만나 보세요.</div></div>
+    </div>
+    <div class="wrap">
+      <div class="rc">
+        <div class="h"><b>구독 내역</b><i id="s19pl">Lite</i></div>
+        <div class="rows">
+          <div class="r"><span>선택한 요금제</span><b class="bl" id="s19p">연간 구독</b></div>
+          <div class="r"><span>결제 금액</span><b class="bl" id="s19a">₩118,800</b></div>
+          <div class="r"><span>이용 기간</span><b id="s19t">결제일부터 1년</b></div>
+          <div class="r"><span>결제 수단</span><b>앱스토어 결제</b></div>
+        </div>
+        <p class="fine" id="s19f">1년 후 ₩118,800으로 자동 갱신됩니다.<br>구독 관리는 My에서 확인할 수 있어요.</p>
+      </div>
+      <div class="ub" data-go="20"><span class="ic"><img class="ring" src="assets/app/19-ring.svg" alt=""><img class="lo" src="assets/app/19-lockopen.svg" alt=""></span>전체 코스가 열렸어요.</div>
+    </div>
+  </div>
+  <div class="bot"><div class="cta press" data-go="20">이어서 학습하기</div><p>LEARN에서 다음 레슨을 시작할 수 있어요.</p></div>
+</div>
+</section>
+<script>
+var root=document.querySelector('.scr[data-id="19"]');
+function $(i){return root.querySelector('#'+i)}
+document.addEventListener('screenshow',function(e){
+  if(e.detail.id!=='19')return;
+  var P=window.LangONPlan||{plan:'Lite',period:'yr',price:118800},yr=P.period==='yr',amt='₩'+P.price.toLocaleString('en-US');
+  $('s19pl').textContent=P.plan;$('s19p').textContent=yr?'연간 구독':'월간 구독';$('s19per').textContent=yr?'연간':'월간';
+  $('s19a').textContent=amt;$('s19t').textContent=yr?'결제일부터 1년':'결제일부터 1개월';
+  $('s19f').innerHTML=(yr?'1년':'1개월')+' 후 '+amt+'으로 자동 갱신됩니다.<br>구독 관리는 My에서 확인할 수 있어요.';
+  var im=root.querySelector('.chk img');im.style.animation='none';im.offsetWidth;im.style.animation='';
+});
+</script>

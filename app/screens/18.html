@@ -1,0 +1,85 @@
+<style>
+.scr[data-id="18"] .sb{position:absolute;left:0;top:0;width:360px;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;z-index:5;color:var(--sbc,#111827)}
+.scr[data-id="18"] .sb .t{font-weight:600;font-size:17px;letter-spacing:-.34px;line-height:1.5}
+.scr[data-id="18"] .sb .dv{display:flex;gap:7px;align-items:center}
+.scr[data-id="18"] .sb .sig{display:flex;gap:2px;align-items:flex-end;width:19px;height:12px}
+.scr[data-id="18"] .sb .sig b{width:3px;border-radius:4px;background:var(--sbk,#0f172a)}
+.scr[data-id="18"] .sb .bat{position:relative;width:27px;height:13px;display:block}
+.scr[data-id="18"] .sb .bat b{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid var(--sbk,#0f172a);border-radius:4px;padding:2px}
+.scr[data-id="18"] .sb .bat b::after{content:"";display:block;width:19px;height:7px;border-radius:2px;background:var(--sbk,#0f172a)}
+.scr[data-id="18"] .sb .bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:var(--sbk,#0f172a);opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="18"] .glass{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 9px rgba(20,46,102,.06);border-radius:999px}
+.scr[data-id="18"] button,S .press{transition:transform .12s,filter .15s,box-shadow .15s}
+.scr[data-id="18"] .press:active,S button:active{transform:scale(.97)}
+.scr[data-id="18"] .press:hover{filter:brightness(1.06)}
+
+.scr[data-id="18"] {--sbc:#111827}
+.scr[data-id="18"] .bg{position:absolute;left:0;top:0;width:360px;height:812px;background:linear-gradient(180deg,#e2ecff 0%,#f5f8ff 35%,#fff 60%,#fff 100%)}
+.scr[data-id="18"] .glow{position:absolute;left:150px;top:-130px;width:320px;height:320px;pointer-events:none}
+.scr[data-id="18"] .col{position:absolute;inset:0;display:flex;flex-direction:column}
+.scr[data-id="18"] .close{margin-top:50px;height:44px;padding:4px 16px;display:flex;justify-content:flex-end;flex:none}
+.scr[data-id="18"] .close .glass{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scr[data-id="18"] .head{padding:8px 16px;text-align:center;flex:none}
+.scr[data-id="18"] .head .g{font-family:Outfit,sans-serif;font-weight:700;font-size:32px;letter-spacing:-.64px;color:#3070f5;line-height:normal;margin-bottom:8px}
+.scr[data-id="18"] .head p{margin:0;font-weight:700;font-size:22px;line-height:1.4;letter-spacing:-.44px;color:#0e1a2b}
+.scr[data-id="18"] .mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:24px 0}
+.scr[data-id="18"] .tgw{display:flex;justify-content:center}
+.scr[data-id="18"] .tg{width:260px;height:44px;background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:4px;display:flex;gap:4px;position:relative}
+.scr[data-id="18"] .tg button{flex:1;border-radius:18px;font-size:15px;line-height:1.4;color:#15233d;font-weight:500;position:relative;z-index:1;transition:color .2s}
+.scr[data-id="18"] .tg button.on{color:#fff;font-weight:600}
+.scr[data-id="18"] .tg .pill{position:absolute;top:4px;bottom:4px;width:calc(50% - 6px);border-radius:18px;background:#2563eb;box-shadow:0 4px 10px rgba(5,10,24,.25);transition:left .25s cubic-bezier(.3,.8,.3,1);left:calc(50% + 2px)}
+.scr[data-id="18"] .tg.yr .pill{left:4px}
+.scr[data-id="18"] .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 30px;margin-bottom:-14px;scrollbar-width:none;align-items:flex-start}
+.scr[data-id="18"] .cards::-webkit-scrollbar{display:none}
+.scr[data-id="18"] .pc{flex:none;scroll-snap-align:start;scroll-margin-left:24px;background:rgba(255,255,255,.96);border:1px solid rgba(37,99,235,.35);box-shadow:0 12px 30px rgba(11,42,111,.28);padding:20px;display:flex;flex-direction:column;gap:24px;cursor:pointer;transition:border-color .25s,transform .25s}
+.scr[data-id="18"] .pc.sel{border-color:#2f6bff}
+.scr[data-id="18"] .pc .nm{font-weight:500;font-size:15px;line-height:1.4;color:#0c2358}
+.scr[data-id="18"] .pc .pr{margin-top:10px;font-weight:500;color:#0c2358;white-space:nowrap}
+.scr[data-id="18"] .pc .pr b{font-weight:600;font-size:32px;line-height:1.3}
+.scr[data-id="18"] .pc .pr span{font-weight:400;font-size:14px;color:#5c6f94;margin-left:4px}
+.scr[data-id="18"] .pc .note{font-size:12px;color:#5c6f94;margin-top:4px;height:16px}
+.scr[data-id="18"] .pc .bf{font-size:14px;line-height:1.4;color:#5c7099;margin-bottom:12px}
+.scr[data-id="18"] .pc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.scr[data-id="18"] .pc li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:16px;line-height:1.4;color:#15233d}
+.scr[data-id="18"] .pc li img{width:22px;height:22px}
+.scr[data-id="18"] .pc .sub{height:54px;border-radius:28px;background:#2563eb;box-shadow:0 6px 16px rgba(46,134,245,.35);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;color:#fff;transition:background .25s;cursor:pointer}
+.scr[data-id="18"] .pc.sel .sub{background:#1c2665}
+.scr[data-id="18"] .pc .sub:hover{filter:brightness(1.1)}
+.scr[data-id="18"] .foot{flex:none;padding:8px 16px 24px;display:flex;flex-direction:column;gap:24px;align-items:center;font-size:13px;line-height:1.45;letter-spacing:-.26px;color:#4d5770}
+.scr[data-id="18"] .foot p{margin:0;text-align:center}
+.scr[data-id="18"] .links{display:flex;gap:12px}
+.scr[data-id="18"] .links span{cursor:pointer}
+.scr[data-id="18"] .links span:hover{color:#2f6bff;text-decoration:underline}
+</style>
+<section class="scr" data-id="18" data-label="18 요금제 선택">
+<div class="bg"></div><img class="glow" src="assets/app/18-glow.svg" alt="">
+<div class="sb"><span class="t">9:41</span><div class="dv"><i class="sig"><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:11px"></b></i><img src="assets/app/15-wifi.svg" width="17" height="12" alt=""><span class="bat"><b></b><u></u></span></div></div>
+<div class="col">
+  <div class="close"><div class="glass press" data-go="20"><img src="assets/app/18-close.svg" width="20" height="20" alt="닫기"></div></div>
+  <div class="head"><div class="g">Go Premium,</div><p>제한 없는 레슨과<br>AI 프리톡으로 자유롭게 학습해요</p></div>
+  <div class="mid">
+    <div class="tgw"><div class="tg" id="s18tg"><span class="pill"></span><button data-p="yr">연 구독</button><button data-p="mo" class="on">월 구독</button></div></div>
+    <div class="cards"><div class="pc sel" data-plan="Lite" style="width:310px;border-radius:28px"><div><div class="nm">Lite</div><div class="pr"><b class="amt"></b><span class="per">/ 월</span></div><div class="note"></div></div><div><div class="bf">혜택</div><ul><li><img src="assets/app/18-check.svg" alt="">무제한 학습</li><li><img src="assets/app/18-check.svg" alt="">AI 피드백</li><li><img src="assets/app/18-check.svg" alt="">AI 프리톡</li></ul></div><div class="sub">구독하기</div></div><div class="pc" data-plan="Premium" style="width:340px;border-radius:32px"><div><div class="nm">Premium</div><div class="pr"><b class="amt"></b><span class="per">/ 월</span></div><div class="note"></div></div><div><div class="bf">혜택</div><ul><li><img src="assets/app/18-check.svg" alt="">무제한 학습</li><li><img src="assets/app/18-check.svg" alt="">AI 피드백</li><li><img src="assets/app/18-check.svg" alt="">AI 프리톡</li></ul></div><div class="sub">구독하기</div></div></div>
+  </div>
+  <div class="foot"><p>구독은 자동 갱신되며, App Store에서 언제든 해지할 수 있어요.</p><div class="links"><span>이용 약관</span><span>개인정보 처리방침</span><span>구매 복원</span></div></div>
+</div>
+</section>
+<script>
+var root=document.querySelector('.scr[data-id="18"]');
+var tg=root.querySelector('#s18tg'),cards=[].slice.call(root.querySelectorAll('.pc'));
+var P={Lite:{mo:19900,yr:9900},Premium:{mo:39900,yr:29900}};
+var period='mo',plan='Lite';
+function fmt(n){return n.toLocaleString('en-US')}
+function render(){
+  tg.classList.toggle('yr',period==='yr');
+  tg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.p===period)});
+  cards.forEach(function(c){var n=c.dataset.plan;c.querySelector('.amt').textContent=fmt(P[n][period])+'원';
+    c.querySelector('.note').textContent=period==='yr'?'연 '+fmt(P[n].yr*12)+'원 결제':'';
+    c.classList.toggle('sel',n===plan)});
+  window.LangONPlan={plan:plan,period:period,price:P[plan][period]*(period==='yr'?12:1)};
+}
+tg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){period=b.dataset.p;render()})});
+cards.forEach(function(c){c.addEventListener('click',function(e){plan=c.dataset.plan;render();if(e.target.closest('.sub'))go('19')})});
+render();
+document.addEventListener('screenshow',function(e){if(e.detail.id==='18')root.querySelector('.cards').scrollLeft=0});
+</script>

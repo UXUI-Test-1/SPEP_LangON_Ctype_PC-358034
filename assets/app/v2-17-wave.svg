@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="176" viewBox="0 0 360 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="header/wave">
+<path id="Vector" d="M0 0H360V136H267.6C251.6 136 242.2 136.8 233.6 147.9C227.241 156.046 219.108 162.635 209.82 167.167C200.533 171.699 190.334 174.055 180 174.055C169.666 174.055 159.467 171.699 150.18 167.167C140.892 162.635 132.759 156.046 126.4 147.9C117.8 136.8 108.4 136 92.4 136H0V0Z" fill="url(#paint0_linear_0_32)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_32" x1="180" y1="0" x2="180" y2="174.055" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#DEE9FF"/>
+</linearGradient>
+</defs>
+</svg>

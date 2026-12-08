@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>LangON 앱 프로토타입 · C type</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@500;600;700;800&display=swap" />
+<style>
+  /* ===== 프로토타입 셸 : 기존 틀(왼쪽 흐름 패널 + 오른쪽 기기 프레임) ===== */
+  :root{--ink:#1e2a44;--blue:#2f6bff;--navy:#0b1b6b;--navy-deep:#060f45;--glow:#2f6bff;--mint:#3ee6c1;--line:rgba(255,255,255,.12);--muted:rgba(255,255,255,.56);--k:1}
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;background:var(--navy-deep);color:#fff;overflow:hidden}
+  body::before{content:"";position:fixed;inset:-20% -10% auto auto;width:70vw;height:70vw;border-radius:50%;background:var(--glow);opacity:.32;filter:blur(160px);pointer-events:none}
+  img{display:block;max-width:none}
+  button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+  .stage{position:relative;display:grid;grid-template-columns:minmax(220px,280px) auto;gap:64px;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
+  /* 기기 : 384x804 (패딩 12) — 화면 높이에 맞춰 축소 */
+  .phone-slot{width:calc(384px*var(--k));height:calc(804px*var(--k))}
+  .phone{position:relative;width:384px;height:804px;padding:12px;border-radius:56px;background:#05091f;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 40px 120px rgba(0,0,0,.5);transform:scale(var(--k));transform-origin:0 0}
+  .device{position:relative;width:360px;height:780px;overflow:hidden;background:#fff;border-radius:44px;isolation:isolate}
+  .scr{position:absolute;inset:0;width:360px;height:780px;overflow:hidden;background:#fff;
+    transition:transform .38s cubic-bezier(.22,.8,.3,1),opacity .38s;will-change:transform}
+  .scr[data-state="next"]{transform:translateX(100%);pointer-events:none}
+  .scr[data-state="prev"]{transform:translateX(-30%);opacity:.6;pointer-events:none}
+  .scr[data-state="cur"]{transform:none;z-index:2}
+  .scr.noanim{transition:none}
+  .scr .scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+  .scr .scroll::-webkit-scrollbar{display:none}
+  [data-go],[data-back]{cursor:pointer}
+  /* 흐름 패널 */
+  .flow{display:flex;flex-direction:column;gap:24px}
+  .flow__brand{display:flex;flex-direction:column;gap:8px}
+  .flow__eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mint)}
+  .flow__title{margin:0;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.48px}
+  .flow__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:calc(100vh - 330px);overflow-y:auto;scrollbar-width:none}
+  .flow__list::-webkit-scrollbar{display:none}
+  .flow__item button{display:grid;grid-template-columns:40px 1fr;align-items:center;width:100%;padding:8px 12px;border-radius:12px;color:var(--muted);font-size:14px;letter-spacing:-.28px;text-align:left;transition:background-color .2s,color .2s}
+  .flow__item button:hover{background:rgba(255,255,255,.06);color:#fff}
+  .flow__item .no{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:0}
+  .flow__item.is-current button{background:rgba(17,88,232,.32);color:#fff}
+  .flow__item.is-current .no{color:var(--mint)}
+  .flow__actions{display:flex;gap:8px}
+  .flow__btn{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:-.26px}
+  .flow__btn:hover{background:rgba(255,255,255,.08)}
+  .flow__hint{margin:0;font-size:12px;line-height:1.6;color:var(--muted);letter-spacing:-.24px}
+  @media (max-width:760px){body{overflow:auto}.stage{grid-template-columns:1fr;gap:24px;justify-items:center}.phone-slot{order:1}.flow{order:2;width:100%;max-width:384px}.flow__list{display:none}}
+</style>
+<!--STYLES-->
+</head>
+<body>
+<main class="stage">
+  <aside class="flow" aria-label="화면 흐름">
+    <div class="flow__brand">
+      <span class="flow__eyebrow">LANGON · MAIN FLOW · C TYPE</span>
+      <h1 class="flow__title">첫 실행부터<br />샘플 레슨까지</h1>
+    </div>
+    <ol class="flow__list" id="flowList"></ol>
+    <div class="flow__actions">
+      <button class="flow__btn" id="restart" type="button">처음부터</button>
+      <button class="flow__btn" id="backBtn" type="button">뒤로</button>
+    </div>
+    <p class="flow__hint">화면 안의 버튼과 선택지를 눌러 실제 앱처럼 진행할 수 있습니다. 왼쪽 목록에서 원하는 화면으로 바로 이동할 수도 있습니다.</p>
+  </aside>
+  <div class="phone-slot"><div class="phone" id="phone"><div class="device" id="device">
+<!--SCREENS-->
+  </div></div></div>
+</main>
+<script>
+(function(){
+  var dev=document.getElementById('device'), scrs=[].slice.call(dev.querySelectorAll('.scr'));
+  var byId={}; scrs.forEach(function(s){byId[s.dataset.id]=s});
+  var order=scrs.map(function(s){return s.dataset.id});
+  var cur=null, stack=[], timers=[];
+  function fit(){
+    var narrow=innerWidth<=760, k=narrow?Math.min(1,(innerWidth-32)/384):Math.min(1,(innerHeight-48)/804);
+    document.documentElement.style.setProperty('--k',Math.max(.4,k).toFixed(4));}
+  addEventListener('resize',fit); fit();
+  function clearT(){timers.forEach(clearTimeout);timers=[]}
+  window.LangON={after:function(fn,ms){timers.push(setTimeout(fn,ms))}};
+  function show(id,dir,push){
+    var to=byId[id]; if(!to||id===cur) return;
+    clearT();
+    var from=byId[cur];
+    scrs.forEach(function(s){ if(s!==from&&s!==to){s.classList.add('noanim');s.dataset.state='next'} });
+    to.classList.add('noanim');to.dataset.state=(dir==='back')?'prev':'next';to.offsetWidth;to.classList.remove('noanim');
+    to.dataset.state='cur';
+    if(from){from.dataset.state=(dir==='back')?'next':'prev'}
+    if(push&&cur) stack.push(cur);
+    cur=id; to.querySelectorAll('.scroll').forEach(function(e){e.scrollTop=0});
+    document.dispatchEvent(new CustomEvent('screenshow',{detail:{id:id,el:to}}));
+    [].forEach.call(document.querySelectorAll('.flow__item'),function(li){li.classList.toggle('is-current',li.dataset.ids.split(',').indexOf(id)>-1)});
+    history.replaceState(null,'','#'+id);
+  }
+  window.go=function(id){show(id,'fwd',true)};
+  window.back=function(){var p=stack.pop(); if(p) show(p,'back',false)};
+  dev.addEventListener('click',function(e){
+    var g=e.target.closest('[data-go]'); if(g&&dev.contains(g)){e.preventDefault();go(g.dataset.go);return}
+    var b=e.target.closest('[data-back]'); if(b&&dev.contains(b)){e.preventDefault(); if(b.dataset.back) go(b.dataset.back); else back();}
+  });
+  // 흐름 목록 : 12개 항목 (여러 화면을 한 항목으로 묶음 — 클릭하면 묶음의 첫 화면으로 이동)
+  var GROUPS=[
+    ['스플래시',['01']],
+    ['게이트',['02','02-1','02-2','02-3']],
+    ['회원가입 · 약관',['03','04']],
+    ['온보딩 설문',['05','06','07','08']],
+    ['코스 추천',['09','10']],
+    ['샘플 체험 · 레슨 안내',['11']],
+    ['샘플 체험 · 가이드챗',['12']],
+    ['샘플 체험 · 플래시카드',['13']],
+    ['샘플 체험 · 센텐스빌딩',['14']],
+    ['샘플 체험 · 리프레이징',['15']],
+    ['학습 요약 · 완료',['16','17']],
+    ['요금제 · 결제 · 홈',['18','19','20']]
+  ];
+  var list=document.getElementById('flowList');
+  GROUPS.forEach(function(g,i){
+    var li=document.createElement('li');li.className='flow__item';li.dataset.ids=g[1].join(',');
+    var b=document.createElement('button');b.type='button';
+    var no=document.createElement('span');no.className='no';no.textContent=(i+1<10?'0':'')+(i+1);
+    var l=document.createElement('span');l.textContent=g[0];
+    b.appendChild(no);b.appendChild(l);b.onclick=function(){stack=[];show(g[1][0],'fwd',false)};
+    li.appendChild(b);list.appendChild(li);
+  });
+  document.getElementById('restart').onclick=function(){stack=[];show(order[0],'back',false)};
+  document.getElementById('backBtn').onclick=function(){back()};
+  // 시작
+  scrs.forEach(function(s){s.classList.add('noanim');s.dataset.state='next'});
+  var start=(location.hash||'').slice(1); if(!byId[start]) start=order[0];
+  setTimeout(function(){show(start,'fwd',false);
+    requestAnimationFrame(function(){scrs.forEach(function(s){s.classList.remove('noanim')})});},0);
+})();
+</script>
+<!--SCRIPTS-->
+</body>
+</html>

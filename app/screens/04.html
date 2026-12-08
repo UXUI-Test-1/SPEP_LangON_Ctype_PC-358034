@@ -1,0 +1,90 @@
+<style>
+.s4-sb{position:relative;z-index:3;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;color:#111827}
+.s4-t{font-weight:600;font-size:17px;line-height:1.5;letter-spacing:-.34px}
+.s4-ds{display:flex;gap:7px;align-items:center}
+.s4-sig{display:flex;gap:2px;align-items:flex-end;height:12px;width:19px}
+.s4-sig i{width:3px;border-radius:4px;background:#111827;display:block}
+.s4-bat{position:relative;width:27px;height:13px}
+.s4-bb{width:25px;height:13px;border:1px solid #111827;border-radius:4px;padding:2px;display:flex;align-items:center}
+.s4-bb b{display:block;width:19px;height:7px;border-radius:2px;background:#111827}
+.s4-bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:#111827;opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="04"]{background:#fff}
+.s4-home{position:absolute;inset:0;display:flex;flex-direction:column}
+.s4-sbwrap{height:45px;overflow:hidden;flex:none}
+.s4-body{flex:1;padding:0 20px;min-height:0;overflow:hidden}
+.s4-hd{height:63px;display:flex;align-items:center;padding:0 16px;gap:8px}
+.s4-hd p{flex:1;margin:0;font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.44px;color:#0e1a2b}
+.s4-hd span{font-weight:500;font-size:15px;color:#8b95a1}
+.s4-bn{height:129px;border-radius:20px;background:#f2f4f6;padding:20px 20px 20px 30px;display:flex;justify-content:space-between;align-items:center}
+.s4-bn p{margin:0 0 12px;font-weight:700;font-size:20px;line-height:1.38;color:#191f28}
+.s4-lk{display:flex;gap:2px;align-items:center;font-weight:600;font-size:15px;line-height:1.4;color:#3070f5}
+.s4-st{margin:0;padding:28px 4px 8px;font-weight:700;font-size:18px;line-height:1.4;color:#191f28}
+.s4-cr{height:76px;padding:12px 4px;display:flex;gap:16px;align-items:center}
+.s4-th{flex:none;width:52px;height:52px;border-radius:14px;background:#f2f4f6}
+.s4-tx{flex:1;display:flex;flex-direction:column;gap:4px;line-height:1.4;white-space:nowrap}
+.s4-tx p{margin:0}.s4-tx p:first-child{font-weight:600;font-size:16px;color:#191f28}.s4-tx p:last-child{font-weight:400;font-size:13px;color:#8b95a1}
+.s4-gnb{flex:none;height:62px;display:flex;gap:4px;padding:8px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.85);box-shadow:0 -12px 16px rgba(20,46,102,.14)}
+.s4-gi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600;font-size:11px;line-height:1.3;letter-spacing:-.22px;color:#5b6b7f}
+.s4-gi.on{color:#2158dd}
+.s4-hi{flex:none;height:34px;display:flex;justify-content:center;align-items:center}
+.s4-hi i{display:block;width:134px;height:5px;border-radius:999px;background:#0b1530}
+.s4-dim{position:absolute;left:0;top:0;width:360px;height:780px;background:rgba(0,0,0,.4);animation:s4fade .35s both}
+@keyframes s4fade{from{opacity:0}}
+.s4-sheet{position:absolute;left:0;bottom:0;width:360px;background:#fff;border-radius:28px 28px 0 0;padding:12px 24px 34px;display:flex;flex-direction:column;align-items:center;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.12);animation:s4up .45s cubic-bezier(.22,.8,.3,1) both}
+@keyframes s4up{from{transform:translateY(100%)}}
+.s4-glow{position:absolute;left:170px;top:-120px;width:260px;height:260px;pointer-events:none}
+.s4-handle{width:40px;height:4px;border-radius:2px;background:#e3eaf2;position:relative;flex:none}
+.s4-hl{position:relative;width:100%;color:#0e1a2b;display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.s4-hl .en{margin:0;font-family:"Outfit",sans-serif;font-weight:700;font-size:32px;letter-spacing:-.64px;line-height:normal}
+.s4-hl .ko p{margin:0;font-weight:700;font-size:24px;line-height:1.4;letter-spacing:-.48px}
+.scr[data-id="04"] .s4-sheet{gap:20px}
+.scr[data-id="04"] .s4-all{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:24px 24px 6px 24px;background:linear-gradient(169.1deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%);color:#fff;font-weight:700;font-size:17px;letter-spacing:-.17px;text-align:left;transition:transform .15s,filter .15s}
+.scr[data-id="04"] .s4-all:active{transform:scale(.98)}
+.scr[data-id="04"] .s4-all .ck{width:24px;height:24px;border-radius:12px;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s}
+.scr[data-id="04"] .s4-all .ck img{width:16px;height:16px;opacity:0;transition:opacity .2s}
+.scr[data-id="04"] .s4-all.on .ck{background:#fff}.scr[data-id="04"] .s4-all.on .ck img{opacity:1}
+.scr[data-id="04"] .s4-terms{position:relative;width:100%;padding:4px 12px 0;display:flex;flex-direction:column;gap:16px}
+.scr[data-id="04"] .s4-term{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.scr[data-id="04"] .s4-term .l{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;line-height:1.4;color:#4e5968}
+.scr[data-id="04"] .s4-term .l img{width:18px;height:18px;filter:grayscale(1) brightness(1.7);transition:filter .2s}
+.scr[data-id="04"] .s4-term.on .l img{filter:none}
+.scr[data-id="04"] .s4-term>img{width:18px;height:18px}
+.scr[data-id="04"] .s4-cta{position:relative;width:100%;height:56px;border-radius:999px;background:#1c2665;color:#fff;font-weight:700;font-size:16px;letter-spacing:-.32px;line-height:1.3;filter:drop-shadow(0 10px 11px rgba(63,63,63,.2));transition:transform .15s,opacity .2s,background .15s}
+.scr[data-id="04"] .s4-cta:hover{background:#26338a}.scr[data-id="04"] .s4-cta:active{transform:scale(.97)}
+.scr[data-id="04"] .s4-cta.off{opacity:.35;pointer-events:none}
+</style>
+<section class="scr" data-id="04" data-label="04 약관 동의">
+<div class="s4-home">
+  <div class="s4-sbwrap"><div class="s4-sb"><span class="s4-t">9:41</span><div class="s4-ds"><div class="s4-sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></div><img src="assets/app/sb-wifi-k.svg" width="17" height="12" alt=""/><div class="s4-bat"><div class="s4-bb"><b></b></div><u></u></div></div></div></div>
+  <div class="s4-body">
+    <div class="s4-hd"><p>홈</p><span>로그인</span></div>
+    <div class="s4-bn"><div><p>3분 진단하고<br>내 코스 받기</p><div class="s4-lk"><span>진단 시작하기</span><img src="assets/app/03-chev18b.svg" width="18" height="18" alt=""/></div></div><img src="assets/app/03-symbol.svg" width="84" height="84" style="padding:6px 6px 6px 6px" alt=""/></div>
+    <p class="s4-st">많이 듣는 코스</p>
+    <div class="s4-cr"><div class="s4-th"></div><div class="s4-tx"><p>답장을 부르는 이메일 영어</p><p>3개 유닛 · 하루 5분</p></div><img src="assets/app/03-chev20.svg" width="20" height="20" alt=""/></div><div class="s4-cr"><div class="s4-th"></div><div class="s4-tx"><p>커피챗 스몰토크</p><p>2개 유닛 · 하루 5분</p></div><img src="assets/app/03-chev20.svg" width="20" height="20" alt=""/></div><div class="s4-cr"><div class="s4-th"></div><div class="s4-tx"><p>자신 있게 하는 발표 영어</p><p>4개 유닛 · 하루 10분</p></div><img src="assets/app/03-chev20.svg" width="20" height="20" alt=""/></div>
+  </div>
+  <div class="s4-gnb"><div class="s4-gi on"><img src="assets/app/03-nav-learn.svg" width="24" height="24" alt=""/><span>Learn</span></div><div class="s4-gi"><img src="assets/app/03-nav-chat.svg" width="24" height="24" alt=""/><span>Chat</span></div><div class="s4-gi"><img src="assets/app/03-nav-bm.svg" width="24" height="24" alt=""/><span>Bookmark</span></div><div class="s4-gi"><img src="assets/app/03-nav-my.svg" width="24" height="24" alt=""/><span>My</span></div></div>
+  <div class="s4-hi"><i></i></div>
+</div>
+<div class="s4-dim" data-back></div>
+<div class="s4-sheet">
+  <img class="s4-glow" src="assets/app/03-glow-mint.svg" alt=""/>
+  <div class="s4-handle" data-back style="cursor:pointer"></div>
+  <div class="s4-hl"><p class="en">One last step,</p><div class="ko"><p>약관에 동의하고</p><p>바로 시작해요</p></div></div>
+  <button class="s4-all on"><span class="ck"><img src="assets/app/04-check-w.svg" alt=""/></span>전체 동의하기</button>
+  <div class="s4-terms"><div class="s4-term on" data-req="1"><div class="l"><img src="assets/app/04-check.svg" alt=""/><span>(필수) 개인정보 수집 및 이용 동의</span></div><img src="assets/app/04-chev.svg" alt=""/></div><div class="s4-term on" data-req="1"><div class="l"><img src="assets/app/04-check.svg" alt=""/><span>(필수) 서비스 이용약관 동의</span></div><img src="assets/app/04-chev.svg" alt=""/></div><div class="s4-term on" data-req="1"><div class="l"><img src="assets/app/04-check.svg" alt=""/><span>(필수) 만 14세 이상입니다</span></div></div><div class="s4-term on" data-req="0"><div class="l"><img src="assets/app/04-check.svg" alt=""/><span>(선택) 개인정보 마케팅 활용 동의</span></div><img src="assets/app/04-chev.svg" alt=""/></div><div class="s4-term on" data-req="0"><div class="l"><img src="assets/app/04-check.svg" alt=""/><span>(선택) 광고성 정보 수신 동의</span></div><img src="assets/app/04-chev.svg" alt=""/></div></div>
+  <button class="s4-cta" data-go="05">동의하고 시작하기</button>
+</div>
+</section>
+<script>
+var sc=document.querySelector('.scr[data-id="04"]'),all=sc.querySelector('.s4-all'),cta=sc.querySelector('.s4-cta'),terms=[].slice.call(sc.querySelectorAll('.s4-term'));
+function sync(){
+  var every=terms.every(function(t){return t.classList.contains('on')});
+  all.classList.toggle('on',every);
+  var ok=terms.every(function(t){return t.dataset.req!=='1'||t.classList.contains('on')});
+  cta.classList.toggle('off',!ok);
+  if(ok)cta.setAttribute('data-go','05');else cta.removeAttribute('data-go');
+}
+all.addEventListener('click',function(){var on=!all.classList.contains('on');terms.forEach(function(t){t.classList.toggle('on',on)});sync()});
+terms.forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('on');sync()})});
+sync();
+</script>

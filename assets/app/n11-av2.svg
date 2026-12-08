@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="avatar/AI" clip-path="url(#clip0_0_34)">
+<path id="Vector" d="M14 28C21.732 28 28 21.732 28 14C28 6.26801 21.732 0 14 0C6.26801 0 0 6.26801 0 14C0 21.732 6.26801 28 14 28Z" fill="url(#paint0_linear_0_34)"/>
+<path id="Vector_2" d="M10.0805 16.7992C11.2403 16.7992 12.1805 15.5456 12.1805 13.9992C12.1805 12.4528 11.2403 11.1992 10.0805 11.1992C8.92067 11.1992 7.98047 12.4528 7.98047 13.9992C7.98047 15.5456 8.92067 16.7992 10.0805 16.7992Z" fill="white"/>
+<path id="Vector_3" d="M17.9203 16.7992C19.0801 16.7992 20.0203 15.5456 20.0203 13.9992C20.0203 12.4528 19.0801 11.1992 17.9203 11.1992C16.7605 11.1992 15.8203 12.4528 15.8203 13.9992C15.8203 15.5456 16.7605 16.7992 17.9203 16.7992Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_34" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8CBBFF"/>
+<stop offset="1" stop-color="#2563EB"/>
+</linearGradient>
+<clipPath id="clip0_0_34">
+<rect width="28" height="28" fill="white"/>
+</clipPath>
+</defs>
+</svg>

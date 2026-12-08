@@ -1,0 +1,65 @@
+<style>
+.scr[data-id="13"] .loop{display:flex;gap:4px;align-items:center;justify-content:flex-end;font-size:13px;line-height:1.45;color:#4d5770;letter-spacing:-.26px;cursor:pointer}
+.scr[data-id="13"] .loop img{width:14px;height:14px}
+.scr[data-id="13"] .loop.on{color:#2f6bff;font-weight:600}
+.scr[data-id="13"] .card{height:270px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2f6bff 0%,#2f6bff 55%,#2e9ef2 80%,#3ee6c1 100%) border-box;border-radius:24px 24px 24px 6px;box-shadow:0 10px 24px rgba(47,107,255,.12);padding:24px;display:flex;flex-direction:column;justify-content:space-between;flex:none;transition:opacity .2s,transform .2s}
+.scr[data-id="13"] .card.sw{opacity:0;transform:translateX(-12px)}
+.scr[data-id="13"] .ctop{display:flex;align-items:center;justify-content:space-between}
+.scr[data-id="13"] .ctop .r{display:flex;gap:8px}
+.scr[data-id="13"] .rb{width:40px;height:40px;border:1px solid #d7dee9;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#fff;transition:transform .15s,background .2s}
+.scr[data-id="13"] .rb:active{transform:scale(.9)}
+.scr[data-id="13"] .rb img{width:20px;height:20px}
+.scr[data-id="13"] .rb.glass{background:rgba(255,255,255,.62)}
+.scr[data-id="13"] .rb.on{background:#edf3ff}
+.scr[data-id="13"] .cbody{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.scr[data-id="13"] .cbody .en{margin:0;font-weight:700;font-size:28px;line-height:1.2;letter-spacing:-.56px}
+.scr[data-id="13"] .cbody .ko{margin:0;font-weight:500;font-size:16px;line-height:1.5;letter-spacing:-.32px;opacity:.85;transition:opacity .2s}
+.scr[data-id="13"] .cbody .ko.hide{opacity:0}
+.scr[data-id="13"] .pager{display:flex;gap:12px;align-items:center;justify-content:center;font-size:13px;line-height:1.45;letter-spacing:-.26px}
+.scr[data-id="13"] .pager button{width:24px;height:24px;transition:transform .15s}
+.scr[data-id="13"] .pager button:active{transform:scale(.85)}
+.scr[data-id="13"] .pager img{width:24px;height:24px}
+.scr[data-id="13"] .spk-anim{animation:s13sp .5s ease 2}
+@keyframes s13sp{50%{transform:scale(1.2)}}
+</style>
+<section class="scr lx" data-id="13" data-label="13 샘플 체험 플래시카드">
+  <div class="sb"><p>9:41</p><div class="ds"><div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></div><img src="assets/app/13-wifi.svg" width="17" height="12" alt="" /><div class="bat"><b><i></i></b><u></u></div></div></div>
+  <div class="hd"><button class="ib" data-back aria-label="뒤로"><img src="assets/app/13-back.svg" alt="" /></button><p>합의 시작하기</p></div>
+  <div class="bdy">
+    <div class="prg"><div class="lbl"><b>STEP 3/4</b><span>예문 확인</span></div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div></div>
+    <p class="ttl" style="white-space:nowrap">예문을 듣고 따라 말해 보세요</p>
+    <div class="loop" id="s13loop"><img src="assets/app/13-loop.svg" alt="" />전체 루프 재생</div>
+    <div class="card" id="s13card">
+      <div><div class="ctop"><button class="rb" id="s13bm" aria-label="북마크"><img src="assets/app/13-bm.svg" alt="" /></button>
+        <div class="r"><button class="rb glass" id="s13cc" aria-label="자막"><img src="assets/app/13-cc.svg" alt="" /></button><button class="rb" id="s13spk" aria-label="듣기"><img src="assets/app/13-spk.svg" alt="" /></button></div></div>
+        <div class="cbody"><p class="en" id="s13en">earn a payback</p><p class="ko" id="s13ko">보상·대가를 받다</p></div></div>
+      <div class="pager"><button id="s13prev" aria-label="이전"><img src="assets/app/13-chl.svg" alt="" /></button><span id="s13pg">1 / 4</span><button id="s13next" aria-label="다음"><img src="assets/app/13-chr.svg" alt="" /></button></div>
+    </div>
+  </div>
+  <div class="voice"><p class="hint" id="s13hint">문장 전체를 말해 보세요</p>
+    <div class="ctl"><button class="sm" data-act="hint" aria-label="힌트"><img src="assets/app/13-bulb.svg" alt="" /></button>
+      <div class="halo"><button data-act="mic" aria-label="말하기"><img src="assets/app/13-mic.svg" style="width:36.3px;height:36.3px" alt="" /></button></div>
+      <button class="sm" data-act="kbd" aria-label="타이핑"><img src="assets/app/13-kbd.svg" alt="" /></button></div></div>
+  <div class="bot"><div class="nx line" id="s13go">다음으로</div></div>
+  <div class="toast"></div>
+</section>
+<script>
+var sc=document.querySelector('.scr[data-id="13"]'),$=function(s){return sc.querySelector(s)};
+var cards=[["earn a payback","보상·대가를 받다"],["meet the deadline","마감 기한을 맞추다"],["push back","일정을 미루다"],["follow up on","~에 대해 후속 조치하다"]];
+var i=0,spoken={},halo=$('.halo'),hint=$('#s13hint'),go=$('#s13go'),toast=$('.toast'),tt;
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2000)}
+function render(){var c=$('#s13card');c.classList.add('sw');setTimeout(function(){$('#s13en').textContent=cards[i][0];$('#s13ko').textContent=cards[i][1];$('#s13pg').textContent=(i+1)+' / 4';c.classList.remove('sw');
+  $('#s13bm').classList.remove('on');},150);
+  $('#s13prev').style.opacity=i?1:.35;$('#s13next').style.opacity=i<3?1:.35;hint.textContent=spoken[i]?'잘했어요! 발음이 좋아요':'문장 전체를 말해 보세요'}
+function ready(){go.className='nx ready';go.setAttribute('data-go','14')}
+$('#s13prev').onclick=function(e){e.stopPropagation();if(i>0){i--;render()}};
+$('#s13next').onclick=function(e){e.stopPropagation();if(i<3){i++;render()}};
+$('#s13bm').onclick=function(){this.classList.toggle('on');say(this.classList.contains('on')?'북마크에 저장했어요':'북마크를 해제했어요')};
+$('#s13cc').onclick=function(){this.classList.toggle('on');$('#s13ko').classList.toggle('hide')};
+$('#s13spk').onclick=function(){var im=this.querySelector('img');im.classList.remove('spk-anim');void im.offsetWidth;im.classList.add('spk-anim')};
+$('#s13loop').onclick=function(){this.classList.toggle('on');say(this.classList.contains('on')?'전체 루프 재생 중':'루프 재생을 멈췄어요')};
+$('[data-act="mic"]').onclick=function(){halo.classList.add('rec');hint.textContent='듣고 있어요…';var k=i;window.LangON.after(function(){halo.classList.remove('rec');spoken[k]=1;if(i===k)hint.textContent='잘했어요! 발음이 좋아요';ready()},1300)};
+$('[data-act="kbd"]').onclick=function(){say('이 단계는 스피킹으로 진행돼요')};
+$('[data-act="hint"]').onclick=function(){say('힌트: 카드를 보고 소리 내어 따라 읽어 보세요')};
+document.addEventListener('screenshow',function(e){if(e.detail.id==='13'){i=0;spoken={};go.className='nx line';go.removeAttribute('data-go');halo.classList.remove('rec');$('#s13ko').classList.remove('hide');$('#s13cc').classList.remove('on');render()}});
+</script>

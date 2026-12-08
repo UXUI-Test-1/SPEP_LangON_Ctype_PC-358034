@@ -1,0 +1,88 @@
+<style>.scr.s2scr{background:#fff;cursor:grab}
+.s2-sb{position:relative;z-index:3;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;color:#000}
+.s2-t{font-weight:600;font-size:17px;line-height:1.5;letter-spacing:-.34px}
+.s2-ds{display:flex;gap:7px;align-items:center}
+.s2-sig{display:flex;gap:2px;align-items:flex-end;height:12px;width:19px}
+.s2-sig i{width:3px;border-radius:4px;background:#000;display:block}
+.s2-bat{position:relative;width:27px;height:13px}
+.s2-bb{width:25px;height:13px;border:1px solid #000;border-radius:4px;padding:2px;display:flex;align-items:center}
+.s2-bb b{display:block;width:19px;height:7px;border-radius:2px;background:#000}
+.s2-bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:#000;opacity:.4;border-radius:0 1px 1px 0}
+.scr.s2scr .s2-sl{position:absolute;inset:0;width:360px;height:780px;overflow:hidden}
+.scr.s2scr .s2-gm{position:absolute;left:150px;top:-120px;width:380px;height:380px}
+.scr.s2scr .s2-gb{position:absolute;left:-170px;top:380px;width:420px;height:420px}
+.scr.s2scr .s2-h{position:absolute;left:32px;top:82px;width:296px;color:#000;display:flex;flex-direction:column;gap:12px}
+.scr.s2scr .s2-en{margin:0;font-family:"Outfit",sans-serif;font-weight:700;font-size:44px;letter-spacing:-.88px;line-height:normal;white-space:nowrap}
+.scr.s2scr .s2-ko p{margin:0;font-weight:700;font-size:22px;line-height:1.4;letter-spacing:-.44px}
+.scr.s2scr .s2-art{position:absolute;left:0;top:211px;width:360px;height:400px}
+.scr.s2scr .s2-art>*{position:absolute}
+.scr.s2scr .s2-conv{left:32px;top:28px;width:296px;display:flex;flex-direction:column;gap:14px}
+.scr.s2scr .s2-ai{align-self:flex-start;background:#eff4f9;padding:20px 22px;border-radius:26px 26px 26px 6px;font-family:"Outfit",sans-serif;font-weight:600;font-size:19px;color:#0e1a2b;white-space:nowrap}
+.scr.s2scr .s2-me{align-self:flex-end;padding:22px 28px 22px 24px;border-radius:26px 26px 6px 26px;background:linear-gradient(159.5deg,#2f6bff 14.286%,#2e9ef2 50%,#3ee6c1 85.714%);font-family:"Outfit",sans-serif;font-weight:600;font-size:19px;color:#fff;white-space:nowrap}
+.scr.s2scr .s2-mic{left:114px;top:268px;width:132px;height:132px;cursor:pointer}
+.scr.s2scr .s2-halo{width:132px;height:132px;border-radius:66px;background:#edf3ff;position:relative}
+.scr.s2scr .s2-halo::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #7fa6ff;opacity:0;animation:s2pulse 2.2s ease-out infinite}
+@keyframes s2pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.scr.s2scr .s2-mbtn{position:absolute;left:16px;top:16px;width:100px;height:100px;border-radius:50px;background:#3070f5;box-shadow:0 12px 28px rgba(47,107,255,.35);transition:transform .15s}
+.scr.s2scr .s2-mic:active .s2-mbtn{transform:scale(.94)}
+.scr.s2scr .s2-mbtn img{position:absolute;left:29px;top:29px;width:43.2px;height:43.2px}
+.scr.s2scr .s2-tile{position:absolute;width:85.527px;height:85.527px;border-radius:24.055px;background:#f4f4f4;border:1.336px solid #d5dce6;opacity:.4}
+.scr.s2scr .s2-tile.lit{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);opacity:1}
+.scr.s2scr .s2-ti{position:absolute;width:61.473px;height:61.473px;opacity:.2;object-fit:cover}
+.scr.s2scr .s2-cal{left:65px;top:82px;width:229px;height:229px;object-fit:cover;animation:s2float 3.6s ease-in-out infinite}
+@keyframes s2float{50%{transform:translateY(-8px)}}
+.scr.s2scr .s2-glow{left:13px;top:33px;width:334px;height:334px}
+.scr.s2scr .s2-glow img{position:absolute;left:-23.95%;top:-23.95%;width:147.9%;height:147.9%}
+.scr.s2scr .s2-soft{position:absolute;opacity:.3}
+.scr.s2scr .s2-soft img{position:absolute;max-width:none}
+.scr.s2scr .s2-row{position:absolute;display:flex;gap:14px;align-items:center}
+.scr.s2scr .s2-mb{height:42px;border-radius:41.129px;background:#fafafa;padding:12px;display:flex;justify-content:center;align-items:center;flex:none;width:215px}
+.scr.s2scr .s2-mb p{margin:0;font-weight:600;font-size:13.469px;line-height:1.3;color:#000;opacity:.2;filter:blur(2px);white-space:nowrap}
+.scr.s2scr .s2-mb.lit{width:auto;background:#2563eb;box-shadow:0 0 14.689px rgba(255,255,255,.2)}
+.scr.s2scr .s2-mb.lit p{opacity:1;filter:none;color:#fff;font-size:14px}
+.scr.s2scr .s2-bulb{left:46px;top:88px;width:287.331px;height:287.331px;display:flex;align-items:center;justify-content:center}
+.scr.s2scr .s2-bulb img{width:245.319px;height:245.319px;transform:rotate(10.91deg);object-fit:cover;animation:s2float 3.6s ease-in-out infinite}
+.scr.s2scr .s2-pcw{position:absolute;display:flex;align-items:center;justify-content:center}
+.scr.s2scr .s2-pc{width:156px;padding:10px 12px 12px;border-radius:18px;background:rgba(255,255,255,.86);border:1px solid #fff;display:flex;flex-direction:column;gap:6px}
+.scr.s2scr .s2-pc span{align-self:flex-start;padding:3px 9px;border-radius:8px;color:#fff;font-weight:700;font-size:11px;line-height:1.2}
+.scr.s2scr .s2-pc p{margin:0;font-weight:500;font-size:13.5px;line-height:1.35;color:#15233d}
+.scr.s2scr .s2-bot{position:absolute;left:0;bottom:0;width:360px;z-index:4;padding:8px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.scr.s2scr .s2-btn{width:100%;height:56px;border-radius:999px;background:#1c2665;color:#fff;font-weight:700;font-size:16px;letter-spacing:-.32px;line-height:1.3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transition:transform .15s,background .15s}
+.scr.s2scr .s2-btn:hover{background:#26338a}
+.scr.s2scr .s2-btn:active{transform:scale(.97)}
+.scr.s2scr .s2-login{display:flex;gap:8px;align-items:flex-start;white-space:nowrap}
+.scr.s2scr .s2-login span{font-size:13px;line-height:1.45;letter-spacing:-.26px;color:#555}
+.scr.s2scr .s2-login a{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.28px;color:#2158dd;cursor:pointer}
+.scr.s2scr .s2-dots{position:absolute;left:156px;width:48px;top:636px;z-index:4;display:flex;gap:6px;align-items:center}
+.scr.s2scr .s2-dots i{display:block;width:8px;height:8px;border-radius:4px;background:#cfd9e5;cursor:pointer;transition:width .3s,background .3s;position:relative}
+.scr.s2scr .s2-dots i::after{content:"";position:absolute;inset:-8px}
+.scr.s2scr .s2-dots i.on{width:20px;background:#3070f5}
+</style>
+<section class="scr s2scr" data-id="02" data-label="02 게이트" data-next="02-1" data-prev="">
+  <div class="s2-sl">
+      <div class="s2-h"><p class="s2-en">hello,</p><div class="s2-ko"><p>오늘 쓸 업무 영어,</p><p>미리 말해볼까요?</p></div></div>
+      <div class="s2-art">
+        <div class="s2-conv"><div class="s2-ai">Ready for today’s meeting?</div><div class="s2-me">Yes, let’s begin!</div></div>
+        <div class="s2-mic" data-go="03"><div class="s2-halo"><div class="s2-mbtn"><img src="assets/app/v2-02-mic.svg" alt=""/></div></div></div>
+      </div>
+    </div>
+  <div class="s2-sb"><span class="s2-t">9:41</span><div class="s2-ds"><div class="s2-sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></div><img src="assets/app/sb-wifi-k.svg" width="17" height="12" alt=""/><div class="s2-bat"><div class="s2-bb"><b></b></div><u></u></div></div></div>
+  <div class="s2-dots"><i class="on" data-go="02-1"></i><i class="" data-go="02-2"></i><i class="" data-go="02-3"></i></div>
+  <div class="s2-bot">
+    <button class="s2-btn" data-go="03">시작하기</button>
+    <div class="s2-login"><span>이미 계정이 있나요?</span><a data-go="03">로그인</a></div>
+  </div>
+</section>
+<script>
+var S=[].slice.call(document.querySelectorAll('.scr.s2scr'));
+S.forEach(function(sc){
+  var sx=null,dx=0;
+  sc.addEventListener('pointerdown',function(e){if(e.target.closest('[data-go]'))return;sx=e.clientX;dx=0});
+  sc.addEventListener('pointermove',function(e){if(sx!==null)dx=e.clientX-sx});
+  addEventListener('pointerup',function(){if(sx===null)return;sx=null;
+    if(sc.dataset.state!=='cur')return;
+    if(dx<-40&&sc.dataset.next)go(sc.dataset.next);else if(dx>40&&sc.dataset.prev)go(sc.dataset.prev)});
+});
+document.addEventListener('screenshow',function(e){var sc=e.detail.el;
+  if(sc.classList.contains('s2scr')&&sc.dataset.next)LangON.after(function(){go(sc.dataset.next)},3800)});
+</script>

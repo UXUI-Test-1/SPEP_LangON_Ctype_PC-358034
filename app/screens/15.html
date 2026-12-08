@@ -1,0 +1,112 @@
+<style>
+.scr[data-id="15"] .sb{position:absolute;left:0;top:0;width:360px;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px;z-index:5;color:var(--sbc,#111827)}
+.scr[data-id="15"] .sb .t{font-weight:600;font-size:17px;letter-spacing:-.34px;line-height:1.5}
+.scr[data-id="15"] .sb .dv{display:flex;gap:7px;align-items:center}
+.scr[data-id="15"] .sb .sig{display:flex;gap:2px;align-items:flex-end;width:19px;height:12px}
+.scr[data-id="15"] .sb .sig b{width:3px;border-radius:4px;background:var(--sbk,#0f172a)}
+.scr[data-id="15"] .sb .bat{position:relative;width:27px;height:13px;display:block}
+.scr[data-id="15"] .sb .bat b{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid var(--sbk,#0f172a);border-radius:4px;padding:2px}
+.scr[data-id="15"] .sb .bat b::after{content:"";display:block;width:19px;height:7px;border-radius:2px;background:var(--sbk,#0f172a)}
+.scr[data-id="15"] .sb .bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:var(--sbk,#0f172a);opacity:.4;border-radius:0 1px 1px 0}
+.scr[data-id="15"] .glass{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 9px rgba(20,46,102,.06);border-radius:999px}
+.scr[data-id="15"] button,S .press{transition:transform .12s,filter .15s,box-shadow .15s}
+.scr[data-id="15"] .press:active,S button:active{transform:scale(.97)}
+.scr[data-id="15"] .press:hover{filter:brightness(1.06)}
+
+.scr[data-id="15"] {--sbc:#111827}
+.scr[data-id="15"] .bg{position:absolute;inset:0;background:linear-gradient(180deg,#fff 42.796%,#e4edff 72.106%)}
+.scr[data-id="15"] .col{position:absolute;inset:0;display:flex;flex-direction:column}
+.scr[data-id="15"] .hd{height:64px;margin-top:50px;display:flex;align-items:center;gap:8px;padding:0 60px 0 16px;flex:none}
+.scr[data-id="15"] .hd .glass{width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.scr[data-id="15"] .hd h2{flex:1;margin:0;text-align:center;font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.36px;color:#0e1a2b}
+.scr[data-id="15"] .body{flex:1;min-height:0;padding:4px 24px 8px;display:flex;flex-direction:column;gap:18px}
+.scr[data-id="15"] .lab{display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:8px}
+.scr[data-id="15"] .lab b{font-family:Outfit,sans-serif;font-weight:700;color:#3070f5;letter-spacing:.52px}
+.scr[data-id="15"] .lab span{font-weight:600;color:#5b6b7f;letter-spacing:-.13px}
+.scr[data-id="15"] .bars{display:flex;gap:6px}
+.scr[data-id="15"] .bars i{flex:1;height:4px;border-radius:2px;background:#3070f5}
+.scr[data-id="15"] h1{margin:0;font-weight:700;font-size:16px;line-height:1.4;letter-spacing:-.32px;color:#0e1a2b;white-space:nowrap}
+.scr[data-id="15"] .card{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2f6bff 0%,#2f6bff 55%,#2e9ef2 80%,#3ee6c1 100%) border-box;border-radius:24px 24px 24px 6px;box-shadow:0 10px 12px rgba(47,107,255,.12);padding:20px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,box-shadow .2s}
+.scr[data-id="15"] .card.ok{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(#16b98a,#16b98a) border-box;box-shadow:0 10px 12px rgba(22,185,138,.16)}
+.scr[data-id="15"] .top{display:flex;align-items:center;justify-content:space-between}
+.scr[data-id="15"] .chip.glass{border-color:#d7dee9;box-shadow:none}
+.scr[data-id="15"] .chip{height:32px;padding:0 16px;display:flex;align-items:center;font-weight:600;font-size:14px;letter-spacing:-.28px;color:#0e1a2b}
+.scr[data-id="15"] .bm{width:40px;height:40px;background:rgba(255,255,255,.62);border:1px solid #d7dee9;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scr[data-id="15"] .bm.on{background:#2f6bff;border-color:#2f6bff}
+.scr[data-id="15"] .bm.on img{filter:brightness(0) invert(1)}
+.scr[data-id="15"] .en{margin:0;font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.44px;color:#0e1a2b}
+.scr[data-id="15"] .inp{height:48px;width:100%;border:1.5px solid #3070f5;border-radius:12px;background:#fff;text-align:center;font:700 20px/1.5 Pretendard,sans-serif;letter-spacing:-.4px;color:#1c2665;outline:none;padding:0 14px;caret-color:#3070f5;transition:border-color .2s,background .2s}
+.scr[data-id="15"] .card.ok .inp{border-color:#16b98a;background:#effcf7}
+.scr[data-id="15"] .inp::placeholder{color:#b3bccd}
+.scr[data-id="15"] .ko{margin:0;font-size:15px;line-height:1.5;letter-spacing:-.45px;color:#4d5770}
+.scr[data-id="15"] .fb{margin:-6px 0 0;font-size:14px;font-weight:600;color:#0f9f77;display:none}
+.scr[data-id="15"] .card.ok .fb{display:block}
+.scr[data-id="15"] .foot{display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:1.45;color:#4d5770}
+.scr[data-id="15"] .skip{height:32px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:-.28px;color:#4d5770;display:flex;align-items:center;cursor:pointer}
+.scr[data-id="15"] .skip:hover{background:#eff4f9}
+.scr[data-id="15"] .voice{background:#fff;border-radius:28px 28px 0 0;padding:24px 32px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.scr[data-id="15"] .voice p{margin:0;font-weight:500;font-size:14px;letter-spacing:-.14px;color:#5b6b7f}
+.scr[data-id="15"] .ctl{display:flex;align-items:center;justify-content:space-between;width:100%}
+.scr[data-id="15"] .sm{width:52px;height:52px;border-radius:26px;background:#eff4f9;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scr[data-id="15"] .sm:hover{background:#e3ebf5}
+.scr[data-id="15"] .halo{width:100px;height:100px;border-radius:50px;background:#edf3ff;position:relative;cursor:pointer}
+.scr[data-id="15"] .halo .btn{position:absolute;left:8px;top:8px;width:84px;height:84px;border-radius:42px;background:#1c2665;box-shadow:0 10px 24px rgba(47,107,255,.35);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.scr[data-id="15"] .halo:active .btn{transform:scale(.94)}
+.scr[data-id="15"] .halo.rec{animation:s15p 1.1s infinite}
+.scr[data-id="15"] .halo .btn img{width:34px;height:34px}
+.scr[data-id="15"] .halo .mic{display:none;filter:brightness(0) invert(1)}
+.scr[data-id="15"] .halo.mic-mode .kb{display:none}
+.scr[data-id="15"] .halo.mic-mode .mic{display:block}
+.scr[data-id="15"] .bot{background:#fff;padding:4px 16px 24px;flex:none}
+.scr[data-id="15"] .cta{height:56px;border-radius:999px;background:#eff4f9;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.32px;color:#fff;cursor:default;transition:background .2s,box-shadow .2s}
+.scr[data-id="15"] .cta.on{background:#1c2665;box-shadow:0 6px 8px rgba(0,0,0,.18);cursor:pointer}
+@keyframes s15p{0%,100%{box-shadow:0 0 0 0 rgba(47,107,255,.35)}50%{box-shadow:0 0 0 12px rgba(47,107,255,0)}}
+</style>
+<section class="scr" data-id="15" data-label="15 샘플 체험 리프레이징">
+<div class="bg"></div>
+<div class="sb"><span class="t">9:41</span><div class="dv"><i class="sig"><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:11px"></b></i><img src="assets/app/15-wifi.svg" width="17" height="12" alt=""><span class="bat"><b></b><u></u></span></div></div>
+<div class="col">
+  <div class="hd"><div class="glass press" data-back><img src="assets/app/15-back.svg" width="20" height="20" alt="뒤로"></div><h2>합의 시작하기</h2></div>
+  <div class="body">
+    <div><div class="lab"><b>REVIEW</b><span>리프레이징</span></div><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+    <h1>배운 표현으로 나만의 문장을 만들어 보세요</h1>
+    <div class="card" id="s15card">
+      <div class="top"><div class="chip glass">가/A</div><div class="bm" id="s15bm"><img src="assets/app/15-bookmark.svg" width="20" height="20" alt=""></div></div>
+      <p class="en">Could you send over</p>
+      <input class="inp" id="s15in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="정답 입력">
+      <p class="ko">[서류]를 보내주시겠어요?</p>
+      <p class="fb">잘하셨어요! 자연스러운 표현이에요.</p>
+      <div class="foot"><span id="s15cnt">0 / 10</span><span class="skip" data-go="16">넘어가기</span></div>
+    </div>
+  </div>
+  <div class="voice">
+    <p id="s15lab">정답을 입력해 보세요</p>
+    <div class="ctl">
+      <div class="sm" id="s15hint" title="힌트"><img src="assets/app/15-bulb.svg" width="24" height="24" alt="힌트"></div>
+      <div class="halo" id="s15halo"><div class="btn"><img class="kb" src="assets/app/15-keyboard.svg" alt="키보드"><img class="mic" src="assets/app/15-mic.svg" alt="마이크"></div></div>
+      <div class="sm" id="s15mic" title="음성 입력"><img src="assets/app/15-mic.svg" width="24" height="24" alt="마이크"></div>
+    </div>
+  </div>
+  <div class="bot"><div class="cta" id="s15cta">정답 확인</div></div>
+</div>
+</section>
+<script>
+var root=document.querySelector('.scr[data-id="15"]');
+var inp=root.querySelector('#s15in'),cta=root.querySelector('#s15cta'),card=root.querySelector('#s15card'),halo=root.querySelector('#s15halo'),lab=root.querySelector('#s15lab'),cnt=root.querySelector('#s15cnt');
+var ANS='the contract?',done=false,typing=null,micMode=false;
+function upd(){var n=inp.value.length;cnt.textContent=n+' / 10';if(!done)cta.classList.toggle('on',n>0)}
+function reset(){done=false;inp.value='';inp.readOnly=false;card.classList.remove('ok');cta.textContent='정답 확인';cta.classList.remove('on');micMode=false;halo.classList.remove('mic-mode','rec');lab.textContent='정답을 입력해 보세요';clearInterval(typing);upd()}
+function typeSim(txt){clearInterval(typing);inp.value='';var i=0;halo.classList.add('rec');typing=setInterval(function(){inp.value=txt.slice(0,++i);upd();if(i>=txt.length){clearInterval(typing);halo.classList.remove('rec');lab.textContent=micMode?'다시 말하려면 눌러 보세요':'정답을 입력해 보세요'}},70)}
+inp.addEventListener('input',upd);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter')cta.click()});
+halo.addEventListener('click',function(){if(done)return;if(micMode){lab.textContent='듣고 있어요…';typeSim(ANS)}else{inp.focus()}});
+root.querySelector('#s15mic').addEventListener('click',function(){if(done)return;micMode=!micMode;halo.classList.toggle('mic-mode',micMode);lab.textContent=micMode?'버튼을 눌러 말해 보세요':'정답을 입력해 보세요';if(!micMode)inp.focus()});
+root.querySelector('#s15hint').addEventListener('click',function(){if(done)return;inp.placeholder='the contract?';lab.textContent='힌트: 보내 달라고 요청하는 대상이에요'});
+root.querySelector('#s15bm').addEventListener('click',function(e){e.currentTarget.classList.toggle('on')});
+cta.addEventListener('click',function(){
+  if(done){go('16');return}
+  if(!inp.value.trim())return;
+  done=true;inp.readOnly=true;card.classList.add('ok');cta.textContent='다음으로';cta.classList.add('on');lab.textContent='정답이에요!';halo.classList.remove('rec');
+});
+document.addEventListener('screenshow',function(e){if(e.detail.id==='15')reset()});
+</script>

@@ -1,0 +1,98 @@
+<style>
+.scr.lx{background:linear-gradient(180deg,#fff 42.8%,#e4edff 72.1%);display:flex;flex-direction:column;font-family:"Pretendard",sans-serif;color:#0e1a2b}
+.scr.lx .sb{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 44px}
+.scr.lx .sb p{margin:0;font-weight:600;font-size:17px;line-height:1.5;letter-spacing:-.34px;color:#111827}
+.scr.lx .ds{display:flex;gap:7px;align-items:center}
+.scr.lx .sig{display:flex;gap:2px;height:12px;width:19px;align-items:flex-end}
+.scr.lx .sig i{display:block;width:3px;border-radius:4px;background:#0f172a}
+.scr.lx .bat{position:relative;width:27px;height:13px}
+.scr.lx .bat b{position:absolute;left:0;top:0;width:25px;height:13px;border:1px solid #0f172a;border-radius:4px;padding:2px}
+.scr.lx .bat b i{display:block;width:19px;height:7px;background:#0f172a;border-radius:2px}
+.scr.lx .bat u{position:absolute;left:25.5px;top:4.25px;width:1.5px;height:4.5px;background:#0f172a;opacity:.4;border-radius:0 1px 1px 0}
+.scr.lx .hd{flex:none;height:64px;display:flex;align-items:center;padding:0 60px 0 16px;gap:8px}
+.scr.lx .hd .ib{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 9px rgba(20,46,102,.06);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.scr.lx .hd .ib:active{transform:scale(.92)}
+.scr.lx .hd .ib img{width:20px;height:20px}
+.scr.lx .hd p{flex:1;margin:0;text-align:center;font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.36px}
+.scr.lx .bdy{flex:1;min-height:0;overflow:hidden;padding:4px 24px 8px;display:flex;flex-direction:column;gap:18px}
+.scr.lx .prg{display:flex;flex-direction:column;gap:8px}
+.scr.lx .prg .lbl{display:flex;gap:6px;align-items:center;font-size:13px;line-height:normal}
+.scr.lx .prg .lbl b{font-family:"Outfit",sans-serif;font-weight:700;color:#3070f5;letter-spacing:.52px}
+.scr.lx .prg .lbl span{font-weight:600;color:#5b6b7f;letter-spacing:-.13px}
+.scr.lx .bars{display:flex;gap:6px}
+.scr.lx .bars i{flex:1;height:4px;border-radius:2px;background:#e3eaf2}
+.scr.lx .bars i.on{background:#3070f5}
+.scr.lx .ttl{margin:0;font-weight:700;font-size:16px;line-height:1.4;letter-spacing:-.32px;white-space:nowrap}
+.scr.lx .voice{flex:none;background:#fff;border-radius:28px 28px 0 0;padding:24px 32px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scr.lx .voice .hint{margin:0;font-weight:500;font-size:14px;line-height:normal;color:#5b6b7f;letter-spacing:-.14px}
+.scr.lx .ctl{width:100%;display:flex;align-items:center;justify-content:space-between;height:100px}
+.scr.lx .sm{width:52px;height:52px;border-radius:26px;background:#eff4f9;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s}
+.scr.lx .sm:active{transform:scale(.9)}
+.scr.lx .sm:hover{background:#e3ebf6}
+.scr.lx .sm img{width:24px;height:24px}
+.scr.lx .halo{position:relative;width:100px;height:100px;border-radius:50px;background:#edf3ff;flex:none}
+.scr.lx .halo button{position:absolute;left:8px;top:8px;width:84px;height:84px;border-radius:42px;background:#1c2665;box-shadow:0 10px 24px rgba(47,107,255,.35);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.scr.lx .halo button:active{transform:scale(.94)}
+.scr.lx .halo.rec{animation:lxpulse 1s ease-in-out infinite}
+@keyframes lxpulse{0%,100%{box-shadow:0 0 0 0 rgba(47,107,255,.35)}50%{box-shadow:0 0 0 12px rgba(47,107,255,0)}}
+.scr.lx .bot{flex:none;background:#fff;padding:4px 16px 24px}
+.scr.lx .nx{width:100%;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;line-height:1.3;letter-spacing:-.32px;transition:background .25s,color .25s,transform .15s}
+.scr.lx .nx.tonal{background:#edf3ff;color:#3070f5}
+.scr.lx .nx.line{border:2px solid #3b82f6;color:#1d4ed8;background:#fff}
+.scr.lx .nx.dis{background:#eff4f9;color:#fff;pointer-events:none}
+.scr.lx .nx.ready{background:#2f6bff;color:#fff;border:0;box-shadow:0 8px 18px rgba(47,107,255,.3);cursor:pointer}
+.scr.lx .nx.ready:active{transform:scale(.98)}
+.scr.lx .toast{position:absolute;left:24px;right:24px;bottom:210px;background:#1c2665;color:#fff;border-radius:16px;padding:12px 16px;font-size:13px;line-height:1.45;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:5}
+.scr.lx .toast.show{opacity:1;transform:none}
+/* 12 */
+.scr[data-id="12"] .bdy{padding-top:0}
+.scr[data-id="12"] .conv{display:flex;flex-direction:column;gap:16px}
+.scr[data-id="12"] .ai{align-self:flex-start;background:#eff4f9;border-radius:24px 24px 24px 6px;padding:12px 20px;font-family:"Outfit",sans-serif;font-weight:600;font-size:16px;line-height:1.3;width:312px;max-width:100%}
+.scr[data-id="12"] .me{align-self:flex-end;background:#edf3ff;border-radius:24px 24px 6px 24px;padding:12px 20px;font-family:"Outfit",sans-serif;font-weight:600;font-size:16px;line-height:1.3;width:276px;max-width:100%}
+.scr[data-id="12"] .ins{margin:0;text-align:center;font-weight:500;font-size:13px;color:#5b6b7f;letter-spacing:-.13px}
+.scr[data-id="12"] .tgt{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2f6bff 0%,#2f6bff 55%,#2e9ef2 80%,#3ee6c1 100%) border-box;border-radius:24px 24px 6px 24px;box-shadow:0 10px 12px rgba(47,107,255,.12);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.scr[data-id="12"] .en{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scr[data-id="12"] .en p{margin:0;font-weight:700;font-size:20px;line-height:1.5;letter-spacing:-.4px}
+.scr[data-id="12"] .bl{height:40px;min-width:56px;padding:0 14px;border-radius:12px;background:#eff4f9;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#4d5770;letter-spacing:-.4px;transition:.25s}
+.scr[data-id="12"] .bl.act{background:#fff;border:1.5px solid #3070f5}
+.scr[data-id="12"] .bl.fill{background:#edf3ff;color:#2f6bff;border:0}
+.scr[data-id="12"] .tgt .ko{margin:0;width:180px;font-size:13px;line-height:1.45;letter-spacing:-.26px;color:#4d5770;opacity:.85}
+</style>
+<section class="scr lx" data-id="12" data-label="12 샘플 체험 가이드챗">
+  <div class="sb"><p>9:41</p><div class="ds"><div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></div><img src="assets/app/12-wifi.svg" width="17" height="12" alt="" /><div class="bat"><b><i></i></b><u></u></div></div></div>
+  <div class="hd"><button class="ib" data-back aria-label="뒤로"><img src="assets/app/12-back.svg" alt="" /></button><p>합의 시작하기</p></div>
+  <div class="bdy">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="prg"><div class="lbl"><b>STEP 1/4</b><span>가이드챗</span></div><div class="bars"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+      <p class="ttl">일정을 확인하고, 먼저 정할 항목을 제안해 보세요</p>
+    </div>
+    <div class="conv">
+      <div class="ai">Okay, what are the key milestones?</div>
+      <div class="me">The first milestone is the design phase in month one.</div>
+      <p class="ins">빈칸을 채워 내 차례 문장을 완성해 보세요</p>
+      <div class="tgt">
+        <div class="en"><div class="bl act" data-b="0">|</div><p>the design deadline</p><div class="bl" data-b="1" style="min-width:56px"></div><p>one week.</p></div>
+        <p class="ko">디자인 마감을 일주일 뒤로 미루시죠.</p>
+      </div>
+    </div>
+  </div>
+  <div class="voice"><p class="hint">문장 전체를 말해 보세요</p>
+    <div class="ctl"><button class="sm" data-act="hint" aria-label="힌트"><img src="assets/app/12-bulb.svg" alt="" /></button>
+      <div class="halo"><button data-act="mic" aria-label="말하기"><img src="assets/app/12-mic.svg" width="36" height="36" style="width:36.3px;height:36.3px" alt="" /></button></div>
+      <button class="sm" data-act="kbd" aria-label="타이핑"><img src="assets/app/12-kbd.svg" alt="" /></button></div></div>
+  <div class="bot"><div class="nx tonal" id="s12next">다음으로</div></div>
+  <div class="toast"></div>
+</section>
+<script>
+var sc=document.querySelector('.scr[data-id="12"]'),halo=sc.querySelector('.halo'),nx=sc.querySelector('#s12next'),toast=sc.querySelector('.toast');
+var bl=sc.querySelectorAll('.bl'),hint=sc.querySelector('.voice .hint'),done=false,tt;
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2200)}
+function reset(){done=false;halo.classList.remove('rec');bl[0].textContent='|';bl[0].className='bl act';bl[1].textContent='';bl[1].className='bl';bl[1].style.minWidth='56px';bl[0].style.minWidth='56px';
+  nx.className='nx tonal';nx.removeAttribute('data-go');hint.textContent='문장 전체를 말해 보세요'}
+function fill(){halo.classList.remove('rec');done=true;bl[0].textContent="Let's push";bl[0].className='bl fill';bl[1].textContent='back';bl[1].className='bl fill';
+  hint.textContent='좋아요! 문장이 완성됐어요';nx.className='nx ready';nx.setAttribute('data-go','13')}
+sc.querySelector('[data-act="mic"]').addEventListener('click',function(){if(done)return;halo.classList.add('rec');hint.textContent='듣고 있어요…';window.LangON.after(fill,1400)});
+sc.querySelector('[data-act="kbd"]').addEventListener('click',function(){if(!done){hint.textContent='입력 중…';window.LangON.after(fill,700)}});
+sc.querySelector('[data-act="hint"]').addEventListener('click',function(){say("힌트: Let's push + the design deadline + back + one week.")});
+document.addEventListener('screenshow',function(e){if(e.detail.id==='12')reset()});
+</script>
